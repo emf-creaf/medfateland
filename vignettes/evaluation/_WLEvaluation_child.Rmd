@@ -1,4 +1,4 @@
-### `r paste0(toupper(watershed), " watershed with ", toupper(model), " and version ", medfateland_version)`
+### `r paste0(toupper(watershed), " watershed with ", toupper(model), " and versions ", medfateland_version, "/", medfate_version)`
 
 #### Goodness-of-fit
 

@@ -28,14 +28,17 @@ medfate_version_vec <- character(0)
 model_vec <- character(0)
 watershed_vec <- character(0)
 for(medfateland_version in medfateland_versions) {
-  models <- list.files(file.path(evalDIR, "data", "output", medfateland_version))
-  for(model in models) {
-    watersheds <- list.files(file.path(evalDIR, "data", "output", medfateland_version, model))
-    for(watershed in watersheds) {
-      medfateland_version_vec <- c(medfateland_version_vec, medfateland_version)
-      model_vec <- c(model_vec, models)
-      watershed_vec <- c(watershed_vec, watershed)
-      medfate_version_vec <- c(medfate_version_vec, as.character(packageVersion("medfate")))
+  medfate_versions <- list.files(file.path(evalDIR, "data", "output", medfateland_version))
+  for(medfate_version in medfate_versions) {
+    models <- list.files(file.path(evalDIR, "data", "output", medfateland_version, medfate_version))
+    for(model in models) {
+      watersheds <- list.files(file.path(evalDIR, "data", "output", medfateland_version, medfate_version, model))
+      for(watershed in watersheds) {
+        medfateland_version_vec <- c(medfateland_version_vec, medfateland_version)
+        medfate_version_vec <- c(medfate_version_vec, medfate_version)
+        model_vec <- c(model_vec, models)
+        watershed_vec <- c(watershed_vec, watershed)
+      }
     }
   }
 }
@@ -50,25 +53,25 @@ df$Q_daily <- vector("list", nrow(df))
 df$Q_monthly <- vector("list", nrow(df))
 df$ComputationTimes <- vector("list", nrow(df))
 for(r in 1:nrow(df)) {
-  f_opt_spwb <- file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "calibration_options_spwb.yaml")
+  f_opt_spwb <- file.path(evalDIR, "data", "output", df$medfateland[r], df$medfate[r], df$model[r], df$watershed[r], "calibration_options_spwb.yaml")
   if(file.exists(f_opt_spwb)) {
      df$options_spwb[[r]] <- yaml::read_yaml(f_opt_spwb)
   }
-  f_opt_growth <- file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "calibration_options_growth.yaml")
+  f_opt_growth <- file.path(evalDIR, "data", "output", df$medfateland[r], df$medfate[r], df$model[r], df$watershed[r], "calibration_options_growth.yaml")
   if(file.exists(f_opt_growth)) {
      df$options_growth[[r]] <- yaml::read_yaml(f_opt_growth)
   }
-  f_par_spwb <- file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "calibration_params_spwb.yml")
+  f_par_spwb <- file.path(evalDIR, "data", "output", df$medfateland[r], df$medfate[r], df$model[r], df$watershed[r], "calibration_params_spwb.yml")
   if(file.exists(f_par_spwb)) {
      df$params_spwb[[r]] <- yaml::read_yaml(f_par_spwb)
   }
-  f_par_growth <- file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "calibration_params_growth.yml")
+  f_par_growth <- file.path(evalDIR, "data", "output", df$medfateland[r], df$medfate[r], df$model[r], df$watershed[r], "calibration_params_growth.yml")
   if(file.exists(f_par_growth)) {
      df$params_growth[[r]] <- yaml::read_yaml(f_par_growth)
   }
-  df$Q_daily[[r]] <- read.csv2(file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "Q_daily.csv"))
-  df$Q_monthly[[r]] <- read.csv2(file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "Q_monthly.csv"))
-  df$ComputationTimes[[r]] <- read.csv2(file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "computing_times.csv"))
+  df$Q_daily[[r]] <- read.csv2(file.path(evalDIR, "data", "output", df$medfateland[r], df$medfate[r], df$model[r], df$watershed[r], "Q_daily.csv"))
+  df$Q_monthly[[r]] <- read.csv2(file.path(evalDIR, "data", "output", df$medfateland[r], df$medfate[r], df$model[r], df$watershed[r], "Q_monthly.csv"))
+  df$ComputationTimes[[r]] <- read.csv2(file.path(evalDIR, "data", "output", df$medfateland[r], df$medfate[r], df$model[r], df$watershed[r], "computing_times.csv"))
 }
 ```
 
@@ -203,6 +206,7 @@ df_params_spwb |>
 ```{r, results='asis', warning = FALSE, message=FALSE, echo = FALSE}
 for(i in 1:nrow(df)) {
    medfateland_version <- df$medfateland[i] 
+   medfate_version <- df$medfate[i] 
    model <- df$model[i]
    watershed <- df$watershed[i]
    options <- df$options_spwb[[i]]
