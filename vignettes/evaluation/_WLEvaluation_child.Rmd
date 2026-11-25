@@ -120,7 +120,7 @@ rmse_monthly_eval_growth<-hydroGOF::rmse(Q_monthly_eval$Qcal_growth,Q_monthly_ev
 
 validation_coefficients<- data.frame(Scale = c("Daily", "Daily", "Daily","Daily","Monthly", "Monthly", "Monthly", "Monthly"),
                                      Period =  c("Calibration","Calibration","Evaluation","Evaluation","Calibration","Calibration","Evaluation","Evaluation"),
-                                     Model = c("spwb", "growth", "spwb", "growth","spwb", "growth", "spwb", "growth"),
+                                     "Local model" = c("spwb", "growth", "spwb", "growth","spwb", "growth", "spwb", "growth"),
                                      NSE = NA,
                                      KGE = NA,
                                      d = NA,
@@ -189,6 +189,8 @@ p1 <-ggplot(Q_daily |>
        , aes(x=Date))+
   geom_line(aes(y = Q, col = type), linewidth = 0.5, alpha = 0.8)+
   geom_vline(xintercept = as.Date(options$calibration_end), col = "darkgray", linetype = "dashed")+
+  annotate("text", label = "Calibration", x = as.Date(options$calibration_end) - 600, y= max(c(Q_daily$Qobs, Q_daily$Qcal_spwb), na.rm=TRUE), col="darkgray")+
+  annotate("text", label = "Evaluation", x = as.Date(options$calibration_end) + 600, y= max(c(Q_daily$Qobs, Q_daily$Qcal_spwb), na.rm=TRUE), col="darkgray")+
   scale_y_continuous("Q (m3/s)")+
   scale_color_discrete(NULL, palette = c("black", "blue"))+
   theme_bw()+
@@ -201,6 +203,8 @@ p2<-ggplot(Q_daily |>
        , aes(x=Date))+
   geom_line(aes(y = Q, col = type), linewidth = 0.5, alpha = 0.8)+
   geom_vline(xintercept = as.Date(options$calibration_end), col = "darkgray", linetype = "dashed")+
+  annotate("text", label = "Calibration", x = as.Date(options$calibration_end) - 600, y= max(c(Q_daily$Qobs, Q_daily$Qcal_growth), na.rm=TRUE), col="darkgray")+
+  annotate("text", label = "Evaluation", x = as.Date(options$calibration_end) + 600, y= max(c(Q_daily$Qobs, Q_daily$Qcal_growth), na.rm=TRUE), col="darkgray")+
   scale_y_continuous("Q (m3/s)")+
   scale_color_discrete(NULL, palette = c("black", "green"))+
   theme_bw()+
@@ -219,6 +223,8 @@ p1 <-ggplot(Q_monthly |>
        , aes(x=Date))+
   geom_line(aes(y = Q, col = type), linewidth = 0.5, alpha = 0.8)+
   geom_vline(xintercept = as.Date(options$calibration_end), col = "darkgray", linetype = "dashed")+
+  annotate("text", label = "Calibration", x = as.Date(options$calibration_end) - 600, y= max(c(Q_monthly$Qobs, Q_monthly$Qcal_spwb), na.rm=TRUE), col="darkgray")+
+  annotate("text", label = "Evaluation", x = as.Date(options$calibration_end) + 600, y= max(c(Q_monthly$Qobs, Q_monthly$Qcal_spwb), na.rm=TRUE), col="darkgray")+
   scale_y_continuous("Q (m3/s)")+
   scale_color_discrete(NULL, palette = c("black", "blue"))+
   theme_bw()+
@@ -231,6 +237,8 @@ p2<-ggplot(Q_monthly |>
        , aes(x=Date))+
   geom_line(aes(y = Q, col = type), linewidth = 0.5, alpha = 0.8)+
   geom_vline(xintercept = as.Date(options$calibration_end), col = "darkgray", linetype = "dashed")+
+  annotate("text", label = "Calibration", x = as.Date(options$calibration_end) - 600, y= max(c(Q_monthly$Qobs, Q_monthly$Qcal_growth), na.rm=TRUE), col="darkgray")+
+  annotate("text", label = "Evaluation", x = as.Date(options$calibration_end) + 600, y= max(c(Q_monthly$Qobs, Q_monthly$Qcal_growth), na.rm=TRUE), col="darkgray")+
   scale_y_continuous("Q (m3/s)")+
   scale_color_discrete(NULL, palette = c("black", "green"))+
   theme_bw()+
@@ -243,6 +251,8 @@ p3<-ggplot(Q_monthly |>
        , aes(x=Date))+
   geom_line(aes(y = Q, col = type), linewidth = 0.5, alpha = 0.8)+
   geom_vline(xintercept = as.Date(options$calibration_end), col = "darkgray", linetype = "dashed")+
+  annotate("text", label = "Calibration", x = as.Date(options$calibration_end) - 600, y= max(c(Q_monthly$Qcal_spwb, Q_monthly$Qcal_growth), na.rm=TRUE), col="darkgray")+
+  annotate("text", label = "Evaluation", x = as.Date(options$calibration_end) + 600, y= max(c(Q_monthly$Qcal_spwb, Q_monthly$Qcal_growth), na.rm=TRUE), col="darkgray")+
   scale_y_continuous("Q (m3/s)")+
   scale_color_discrete(NULL, palette = c("green","blue"))+
   theme_bw()+

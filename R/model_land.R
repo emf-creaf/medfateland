@@ -618,6 +618,9 @@
       cli::cli_li(paste0("Snowpack balance",
                          " content (mm): ", round(finalSnowContent - initialSnowContent,2),
                          " fluxes (mm): ", round(snowpack_wb,2)))
+      cli::cli_li(paste0("Snowpack fluxes (mm)",
+                         " Snowfall: ", round(Snowsum,2),
+                         " Snowmelt: ",round(Snowmeltsum,2)))
     }
     SoilInterceptionsum <- sum(SoilLandscapeBalance$Interception, na.rm=T)
     SoilInfiltrationsum <- sum(SoilLandscapeBalance$Infiltration, na.rm=T)
@@ -640,6 +643,15 @@
       cli::cli_li(paste0("Soil balance",
                          " content (mm): ", round(finalSoilContent - initialSoilContent,2),
                          " fluxes (mm): ",round(soil_wb,2)))
+      cli::cli_li(paste0("Soil inputs (mm)",
+                         " Infiltration: ", round(SoilInfiltrationsum,2),
+                         " Capillarity rise: ",round(SoilCapillarityRisesum,2),
+                         " Interflow balance: ",round(SoilInterflowBalancesum,2)))
+      cli::cli_li(paste0("Soil outputs (mm)",
+                         " Drainage: ", round(SoilDeepDrainagesum,2),
+                         " Soil evaporation: ",round(SoilSoilEvaporationsum,2),
+                         " Saturation excess: ",round(SoilSaturationExcesssum,2),
+                         " Root uptake: ",round(SoilHerbTranspirationsum + SoilTranspirationsum,2)))
     }
     
     aquifer_wb <- DeepDrainagesum - AquiferExfiltrationsum - CapillarityRisesum - DeepAquiferLosssum + NegativeAquiferCorrectionsum

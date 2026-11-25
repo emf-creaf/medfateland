@@ -24,6 +24,7 @@ evalDIR = "~/mcaceres_work/model_development/medfate_evaluation/WatershedLevelEv
 ```{r, echo = FALSE}
 medfateland_versions <- list.files(file.path(evalDIR, "data", "output"))
 medfateland_version_vec <- character(0)
+medfate_version_vec <- character(0)
 model_vec <- character(0)
 watershed_vec <- character(0)
 for(medfateland_version in medfateland_versions) {
@@ -34,20 +35,37 @@ for(medfateland_version in medfateland_versions) {
       medfateland_version_vec <- c(medfateland_version_vec, medfateland_version)
       model_vec <- c(model_vec, models)
       watershed_vec <- c(watershed_vec, watershed)
+      medfate_version_vec <- c(medfate_version_vec, as.character(packageVersion("medfate")))
     }
   }
 }
 df <- tibble::tibble(medfateland = medfateland_version_vec, 
-                     medfate = NA,
+                     medfate = medfate_version_vec,
                      model = model_vec, watershed = watershed_vec) 
-df$options <- vector("list", nrow(df))
-df$Params <- vector("list", nrow(df))
+df$options_spwb <- vector("list", nrow(df))
+df$options_growth <- vector("list", nrow(df))
+df$params_spwb <- vector("list", nrow(df))
+df$params_growth <- vector("list", nrow(df))
 df$Q_daily <- vector("list", nrow(df))
 df$Q_monthly <- vector("list", nrow(df))
 df$ComputationTimes <- vector("list", nrow(df))
 for(r in 1:nrow(df)) {
-  df$options[[r]] <- yaml::read_yaml(file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "calibration_options.yaml"))
-  df$Params[[r]] <- yaml::read_yaml(file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "calibrated.yaml"))
+  f_opt_spwb <- file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "calibration_options_spwb.yaml")
+  if(file.exists(f_opt_spwb)) {
+     df$options_spwb[[r]] <- yaml::read_yaml(f_opt_spwb)
+  }
+  f_opt_growth <- file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "calibration_options_growth.yaml")
+  if(file.exists(f_opt_growth)) {
+     df$options_growth[[r]] <- yaml::read_yaml(f_opt_growth)
+  }
+  f_par_spwb <- file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "calibration_params_spwb.yml")
+  if(file.exists(f_par_spwb)) {
+     df$params_spwb[[r]] <- yaml::read_yaml(f_par_spwb)
+  }
+  f_par_growth <- file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "calibration_params_growth.yml")
+  if(file.exists(f_par_growth)) {
+     df$params_growth[[r]] <- yaml::read_yaml(f_par_growth)
+  }
   df$Q_daily[[r]] <- read.csv2(file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "Q_daily.csv"))
   df$Q_monthly[[r]] <- read.csv2(file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "Q_monthly.csv"))
   df$ComputationTimes[[r]] <- read.csv2(file.path(evalDIR, "data", "output", df$medfateland[r], df$model[r], df$watershed[r], "computing_times.csv"))
@@ -58,20 +76,25 @@ for(r in 1:nrow(df)) {
 
 ### Goal
 
-The aim of this article is to provide an assessment of the performance of `spwb_land()` for the prediction of watershed outflow. To this aim, we simulate hydrological processes in a set of benchmark watersheds and compare the model predictions of watershed outflow, after parameter calibration, against measurements obtained using river gauges at watershed outlets. 
+The aim of this article is to provide an assessment of the predictive performance of `spwb_land()` and `growth_land()` for the prediction of watershed outflow. To this aim, we simulate hydrological processes in a set of benchmark watersheds and compare the model predictions of watershed outflow against measurements obtained using river gauges at watershed outlets. Simulations are performed after calibrating watershed-level hydrological parameters with a subset of observations. The vignette also includes estimates of computation time for each watershed under different models and control parameters.
 
 ### Calibration and simulation
 
 For each watershed, the following procedure has been conducted:
 
-  1. Initial warm-up simulation with default parameters for a specified number of years
-  2. Calibration of watershed parameters for a specific period (warm-up + analysis) using a genetic algorithm and Kling–Gupta efficiency (KGE) as optimization function.
-  4. Simulation with calibrated watershed parameters.
-  
+  1. Initial warm-up simulation with default parameters for a specified number of years, aimed to fill the aquifer and equilibrate soils.
+  2. Calibration of watershed parameters for a specific period (warm-up + analysis) using a genetic algorithm and Kling–Gupta efficiency (KGE) as optimization function. Calibration is conducted with the same function (either `spwb_land()` or `growth_land()` to be used in evaluation).
+  4. Simulation with calibrated watershed parameters for the whole period, that includes both the calibration period and a later period used for independent evaluation.
+
+Both in the calibration procedure and the final simulations with calibrated parameters, the vegetation input has been aggregated into size classes, for computational simplicity.
   
 ### Evaluation
 
-For each watershed, simulation results are compared to observed watershed outflow, differentiating between the period used for calibration and a posterior period used for independent evaluation. Note that the performance can decrease for the evaluation period because of vegetation growth not included in simulations, which may have reduced observed watershed outflow.
+For each watershed, simulation results are compared to observed watershed outflow, differentiating between the period used for calibration and a posterior period used for independent evaluation. 
+
+**Time series**
+
+A comparison of observed vs. simulated (with `spwb_land()` or `growth_land()`) time series is shown, at the daily and monthly scales.
 
 **Goodness-of-fit statistics**
 
@@ -88,42 +111,88 @@ The following goodness of fit statistics are calculated using package `hydroGOF`
 The density distribution and percentiles of daily discharge are compared between observations and predictions, for both the calibration and evaluation periods. 
 
 
+### Computation times
 
-## Watershed (TETIS) parameters
+For each watershed, we provide a table of computation times in seconds corresponding to 30-day simulations of watershed processes, with either `spwb_land()` or `growth_land()`. Different combinations of control parameters are tested for `transpirationMode` (either Granier or Sureau), `rhizosphereOverlap` (either total or partial) or `soilDomains` (either single or dual). Different degrees of vegetation detail are also tested: (a) tree-level original inventory records; (b) aggregation of trees and shrubs into size classes; (c) simplification to the dominant tree/shrub species.
 
-The following table contains the period of calibration and the set of TETIS parameters employed in  simulations on all watersheds after calibration:
+## Calibrated watershed parameters
+
+The following table contains the period of calibration and the set of TETIS parameters resulting from calibration exercises with either `spwb_land()` or `growth_land()`:
 
 ```{r, echo = FALSE}
-df_params <- df |> 
-  dplyr::select(-Q_daily, -Q_monthly) 
-df_params$Calibration_start <- NA
-df_params$Calibration_end <- NA
-df_params$R_localflow <- NA
-df_params$R_interflow <- NA
-df_params$R_baseflow <- NA
-df_params$n_interflow <- NA
-df_params$n_baseflow <- NA
-df_params$n_manning <- NA
-df_params$num_daily_substeps <- NA
-df_params$rock_max_infiltration <- NA
-df_params$deep_aquifer_loss <- NA
-for(i in 1:nrow(df_params)) {
-  df_params$Calibration_start[i] <- df_params$options[[i]]$calibration_start
-  df_params$Calibration_end[i] <- df_params$options[[i]]$calibration_end
-  df_params$medfateland[i] <- df_params$Params[[i]]$medfateland_version
-  df_params$medfate[i] <- df_params$Params[[i]]$medfate_version
-  df_params$R_localflow[i] <- df_params$Params[[i]]$tetis_parameters$R_localflow
-  df_params$R_interflow[i] <- df_params$Params[[i]]$tetis_parameters$R_interflow
-  df_params$R_baseflow[i] <- df_params$Params[[i]]$tetis_parameters$R_baseflow
-  df_params$n_interflow[i] <- df_params$Params[[i]]$tetis_parameters$n_interflow
-  df_params$n_baseflow[i] <- df_params$Params[[i]]$tetis_parameters$n_baseflow
-  df_params$n_manning[i] <- df_params$Params[[i]]$tetis_parameters$n_manning
-  df_params$num_daily_substeps[i] <- df_params$Params[[i]]$tetis_parameters$num_daily_substeps
-  df_params$rock_max_infiltration[i] <- df_params$Params[[i]]$tetis_parameters$rock_max_infiltration
-  df_params$deep_aquifer_loss[i] <- df_params$Params[[i]]$tetis_parameters$deep_aquifer_loss
+df_params_spwb <- df |> 
+  dplyr::select(-Q_daily, -Q_monthly, -options_growth, -params_growth, -ComputationTimes)
+df_params_spwb$local_model <- "spwb"
+df_params_spwb$Calibration_start <- NA
+df_params_spwb$Calibration_end <- NA
+df_params_spwb$R_localflow <- NA
+df_params_spwb$R_interflow <- NA
+df_params_spwb$R_baseflow <- NA
+df_params_spwb$n_interflow <- NA
+df_params_spwb$n_baseflow <- NA
+df_params_spwb$n_manning <- NA
+df_params_spwb$num_daily_substeps <- NA
+df_params_spwb$rock_max_infiltration <- NA
+df_params_spwb$deep_aquifer_loss <- NA
+for(i in 1:nrow(df_params_spwb)) {
+  if(!is.null(df_params_spwb$options_spwb[[i]])) {
+    df_params_spwb$Calibration_start[i] <- df_params_spwb$options_spwb[[i]]$calibration_start
+    df_params_spwb$Calibration_end[i] <- df_params_spwb$options_spwb[[i]]$calibration_end
+  }
+  if(!is.null(df_params_spwb$params_spwb[[i]])) {
+    df_params_spwb$R_localflow[i] <- df_params_spwb$params_spwb[[i]]$tetis_parameters$R_localflow
+    df_params_spwb$R_interflow[i] <- df_params_spwb$params_spwb[[i]]$tetis_parameters$R_interflow
+    df_params_spwb$R_baseflow[i] <- df_params_spwb$params_spwb[[i]]$tetis_parameters$R_baseflow
+    df_params_spwb$n_interflow[i] <- df_params_spwb$params_spwb[[i]]$tetis_parameters$n_interflow
+    df_params_spwb$n_baseflow[i] <- df_params_spwb$params_spwb[[i]]$tetis_parameters$n_baseflow
+    df_params_spwb$n_manning[i] <- df_params_spwb$params_spwb[[i]]$tetis_parameters$n_manning
+    df_params_spwb$num_daily_substeps[i] <- df_params_spwb$params_spwb[[i]]$tetis_parameters$num_daily_substeps
+    df_params_spwb$rock_max_infiltration[i] <- df_params_spwb$params_spwb[[i]]$tetis_parameters$rock_max_infiltration
+    df_params_spwb$deep_aquifer_loss[i] <- df_params_spwb$params_spwb[[i]]$tetis_parameters$deep_aquifer_loss
+  }
 }
-df_params |>
-  dplyr::select(-Params, -options, -ComputationTimes) |>
+
+df_params_spwb <- df_params_spwb |>
+  dplyr::select(-params_spwb, -options_spwb)
+
+df_params_growth <- df |> 
+  dplyr::select(-Q_daily, -Q_monthly, -options_spwb, -params_spwb, -ComputationTimes)
+df_params_growth$local_model <- "growth"
+df_params_growth$Calibration_start <- NA
+df_params_growth$Calibration_end <- NA
+df_params_growth$R_localflow <- NA
+df_params_growth$R_interflow <- NA
+df_params_growth$R_baseflow <- NA
+df_params_growth$n_interflow <- NA
+df_params_growth$n_baseflow <- NA
+df_params_growth$n_manning <- NA
+df_params_growth$num_daily_substeps <- NA
+df_params_growth$rock_max_infiltration <- NA
+df_params_growth$deep_aquifer_loss <- NA
+for(i in 1:nrow(df_params_growth)) {
+  if(!is.null(df_params_growth$options_growth[[i]])) {
+    df_params_growth$Calibration_start[i] <- df_params_growth$options_growth[[i]]$calibration_start
+    df_params_growth$Calibration_end[i] <- df_params_growth$options_growth[[i]]$calibration_end
+  }
+  if(!is.null(df_params_growth$params_growth[[i]])) {
+    df_params_growth$R_localflow[i] <- df_params_growth$params_growth[[i]]$tetis_parameters$R_localflow
+    df_params_growth$R_interflow[i] <- df_params_growth$params_growth[[i]]$tetis_parameters$R_interflow
+    df_params_growth$R_baseflow[i] <- df_params_growth$params_growth[[i]]$tetis_parameters$R_baseflow
+    df_params_growth$n_interflow[i] <- df_params_growth$params_growth[[i]]$tetis_parameters$n_interflow
+    df_params_growth$n_baseflow[i] <- df_params_growth$params_growth[[i]]$tetis_parameters$n_baseflow
+    df_params_growth$n_manning[i] <- df_params_growth$params_growth[[i]]$tetis_parameters$n_manning
+    df_params_growth$num_daily_substeps[i] <- df_params_growth$params_growth[[i]]$tetis_parameters$num_daily_substeps
+    df_params_growth$rock_max_infiltration[i] <- df_params_growth$params_growth[[i]]$tetis_parameters$rock_max_infiltration
+    df_params_growth$deep_aquifer_loss[i] <- df_params_growth$params_growth[[i]]$tetis_parameters$deep_aquifer_loss
+  }
+}
+
+df_params_growth <- df_params_growth |>
+  dplyr::select(-params_growth, -options_growth)
+
+df_params_spwb |>
+  dplyr::bind_rows(df_params_growth) |>
+  dplyr::arrange(medfateland, medfate,watershed, model, local_model) |>
   kableExtra::kbl() |>
   kableExtra::kable_styling()
 ```
@@ -132,12 +201,11 @@ df_params |>
 ## Evaluation results
 
 ```{r, results='asis', warning = FALSE, message=FALSE, echo = FALSE}
-# for(i in 1:nrow(df)) {
-i=2
+for(i in 1:nrow(df)) {
    medfateland_version <- df$medfateland[i] 
    model <- df$model[i]
    watershed <- df$watershed[i]
-   options <- df$options[[i]]
+   options <- df$options_spwb[[i]]
    Q_daily <- df$Q_daily[[i]] |>
     dplyr::mutate(Date = as.Date(Date))
   Q_monthly <- df$Q_monthly[[i]] |>
@@ -145,7 +213,7 @@ i=2
   computation_times <- df$ComputationTimes[[i]]
   res <- knitr::knit_child('_WLEvaluation_child.Rmd', quiet = TRUE)
   cat(res, sep = '\n')
-# }
+}
 ```
 
 
