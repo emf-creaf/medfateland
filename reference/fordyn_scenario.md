@@ -296,10 +296,10 @@ fs_12 <- fordyn_scenario(example_subset, SpParamsMED, meteo = examplemeteo,
 #> 
 #> ── Simulation of a management/fire scenario with fordyn ────────────────────────
 #> ℹ Checking sf input
-#> ✔ Checking sf input [8ms]
+#> ✔ Checking sf input [4ms]
 #> 
 #> ℹ Checking meteo object input
-#> ✔ Checking meteo object input [16ms]
+#> ✔ Checking meteo object input [8ms]
 #> 
 #> 
 #> ── Scenario parameters ──
@@ -323,16 +323,16 @@ fs_12 <- fordyn_scenario(example_subset, SpParamsMED, meteo = examplemeteo,
 #> • Seed bank dynamics and seed dispersal...
 #> • Calling fordyn_spatial...
 #> ℹ Checking sf input
-#> ✔ Checking sf input [11ms]
+#> ✔ Checking sf input [6ms]
 #> 
 #> ℹ Checking meteo object input
-#> ✔ Checking meteo object input [18ms]
+#> ✔ Checking meteo object input [8ms]
 #> 
 #> ℹ Creating 3 input objects for model 'fordyn'
-#> ✔ Creating 3 input objects for model 'fordyn' [193ms]
+#> ✔ Creating 3 input objects for model 'fordyn' [109ms]
 #> 
 #> ℹ Performing 'fordyn' simulations on 3 locations
-#> ✔ Performing 'fordyn' simulations on 3 locations [25ms]
+#> ✔ Performing 'fordyn' simulations on 3 locations [4ms]
 #> 
 #> ✔ No simulation errors detected
 #> • Final volume: 12185 m3

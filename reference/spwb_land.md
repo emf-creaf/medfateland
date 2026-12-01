@@ -505,13 +505,13 @@ res <- spwb_land(r, example_watershed, SpParamsMED, examplemeteo,
 #> ── INPUT CHECKING ──
 #> 
 #> ℹ Checking raster topology
-#> ✔ Checking raster topology [12ms]
+#> ✔ Checking raster topology [8ms]
 #> 
 #> ℹ Checking 'sf' data columns
-#> ✔ Checking 'sf' data columns [41ms]
+#> ✔ Checking 'sf' data columns [25ms]
 #> 
 #> ℹ Determining neighbors and overland routing for TETIS
-#> ✔ Determining neighbors and overland routing for TETIS [23ms]
+#> ✔ Determining neighbors and overland routing for TETIS [15ms]
 #> 
 #> • Hydrological model: TETIS
 #> • Number of grid cells: 120 Number of target cells: 66
@@ -527,7 +527,7 @@ res <- spwb_land(r, example_watershed, SpParamsMED, examplemeteo,
 #> ── INITIALISATION ──
 #> 
 #> ℹ Creating 66 state objects for model 'spwb'.
-#> ✔ Creating 66 state objects for model 'spwb'. [7ms]
+#> ✔ Creating 66 state objects for model 'spwb'. [17ms]
 #> 
 #> • Transpiration mode [Granier: 65, Sperry: 0, Sureau: 0]
 #> • Soil domains [buckets: 0, single: 65, dual: 0]
@@ -535,13 +535,13 @@ res <- spwb_land(r, example_watershed, SpParamsMED, examplemeteo,
 #> 
 #> ── WHOLE-WATERSHED SIMULATION ──
 #> 
-#> Daily simulations ■■■■■■■■■■■■■■■                   48% | ETA:  1s
-#> Daily simulations ■■■■■■■■■■■■■■■■■■■■■■■■■■        84% | ETA:  0s
-#> Daily simulations ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% | ETA:  0s
-#> Daily simulations ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■    97% | ETA:  0s
-#> Daily simulations ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> • Snowpack balance content (mm): 0 fluxes (mm): 0
+#> • Snowpack fluxes (mm) Snowfall: 19.19 Snowmelt: 19.19
 #> • Soil balance content (mm): -0.89 fluxes (mm): -0.89
+#> • Soil inputs (mm) Infiltration: 134.64 Capillarity rise: 0 Interflow balance:
+#> 0
+#> • Soil outputs (mm) Drainage: 4.07 Soil evaporation: 4.83 Saturation excess:
+#> 67.28 Root uptake: 59.34
 #> • Aquifer balance content (mm): 5.85 fluxes (mm): 5.85
 #> • Aquifer fluxes (mm) Drainage input: 5.85 Exfiltration: 0 Capillary rise: 0
 #> Negative aquifer correction: 0 Deep loss: 0
@@ -581,7 +581,7 @@ example_simplified <- initialize_landscape(example_watershed, SpParams = SpParam
                                            local_control = defaultControl(soilDomains = "single"), 
                                            reduce_to_dominant = TRUE)
 #> ℹ Creating 66 state objects for model 'spwb'.
-#> ✔ Creating 66 state objects for model 'spwb'. [6ms]
+#> ✔ Creating 66 state objects for model 'spwb'. [4ms]
 #> 
 #> • Transpiration mode [Granier: 65, Sperry: 0, Sureau: 0]
 #> • Soil domains [buckets: 0, single: 65, dual: 0]
@@ -597,10 +597,10 @@ res_simplified <- spwb_land(r, example_simplified, SpParamsMED, examplemeteo,
 #> ── INPUT CHECKING ──
 #> 
 #> ℹ Checking raster topology
-#> ✔ Checking raster topology [6ms]
+#> ✔ Checking raster topology [7ms]
 #> 
 #> ℹ Checking 'sf' data columns
-#> ✔ Checking 'sf' data columns [25ms]
+#> ✔ Checking 'sf' data columns [24ms]
 #> 
 #> ℹ Determining neighbors and overland routing for TETIS
 #> ✔ Determining neighbors and overland routing for TETIS [13ms]
@@ -625,13 +625,13 @@ res_simplified <- spwb_land(r, example_simplified, SpParamsMED, examplemeteo,
 #> 
 #> ── WHOLE-WATERSHED SIMULATION ──
 #> 
-#> Daily simulations ■■■■■■■■■■■■■■■                   47% | ETA:  1s
-#> Daily simulations ■■■■■■■■■■■■■■■■                  50% | ETA:  1s
-#> Daily simulations ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     93% | ETA:  0s
-#> Daily simulations ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■    98% | ETA:  0s
-#> Daily simulations ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> • Snowpack balance content (mm): 0 fluxes (mm): 0
+#> • Snowpack fluxes (mm) Snowfall: 19.19 Snowmelt: 19.19
 #> • Soil balance content (mm): -0.26 fluxes (mm): -0.26
+#> • Soil inputs (mm) Infiltration: 134.95 Capillarity rise: 0 Interflow balance:
+#> 0
+#> • Soil outputs (mm) Drainage: 4.08 Soil evaporation: 4.93 Saturation excess:
+#> 69.21 Root uptake: 57
 #> • Aquifer balance content (mm): 5.86 fluxes (mm): 5.86
 #> • Aquifer fluxes (mm) Drainage input: 5.86 Exfiltration: 0 Capillary rise: 0
 #> Negative aquifer correction: 0 Deep loss: 0

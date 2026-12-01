@@ -309,16 +309,16 @@ res <- spwb_spatial(example_subset, SpParamsMED, examplemeteo, dates = dates)
 #> 
 #> ── Simulation of model 'spwb' ──────────────────────────────────────────────────
 #> ℹ Checking sf input
-#> ✔ Checking sf input [11ms]
+#> ✔ Checking sf input [6ms]
 #> 
 #> ℹ Checking meteo object input
-#> ✔ Checking meteo object input [16ms]
+#> ✔ Checking meteo object input [9ms]
 #> 
 #> ℹ Creating 2 input objects for model 'spwb'
-#> ✔ Creating 2 input objects for model 'spwb' [75ms]
+#> ✔ Creating 2 input objects for model 'spwb' [38ms]
 #> 
 #> ℹ Performing 'spwb' simulations on 2 locations
-#> ✔ Performing 'spwb' simulations on 2 locations [6ms]
+#> ✔ Performing 'spwb' simulations on 2 locations [4ms]
 #> 
 #> ✔ No simulation errors detected
   
@@ -327,16 +327,16 @@ res_noman <- fordyn_spatial(example_subset, SpParamsMED, examplemeteo)
 #> 
 #> ── Simulation of model 'fordyn' ────────────────────────────────────────────────
 #> ℹ Checking sf input
-#> ✔ Checking sf input [10ms]
+#> ✔ Checking sf input [5ms]
 #> 
 #> ℹ Checking meteo object input
-#> ✔ Checking meteo object input [17ms]
+#> ✔ Checking meteo object input [8ms]
 #> 
 #> ℹ Creating 2 input objects for model 'fordyn'
-#> ✔ Creating 2 input objects for model 'fordyn' [167ms]
+#> ✔ Creating 2 input objects for model 'fordyn' [216ms]
 #> 
 #> ℹ Performing 'fordyn' simulations on 2 locations
-#> ✔ Performing 'fordyn' simulations on 2 locations [7ms]
+#> ✔ Performing 'fordyn' simulations on 2 locations [4ms]
 #> 
 #> ✔ No simulation errors detected
 

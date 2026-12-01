@@ -234,7 +234,7 @@ res <- spwb_spatial(example_ifn, SpParamsMED, examplemeteo,
 
     ## ℹ Checking sf input
 
-    ## ✔ Checking sf input [13ms]
+    ## ✔ Checking sf input [7ms]
 
     ## 
 
@@ -252,19 +252,19 @@ res <- spwb_spatial(example_ifn, SpParamsMED, examplemeteo,
 
     ## ℹ Preparing data for parallelization
 
-    ## ✔ Preparing data for parallelization [27ms]
+    ## ✔ Preparing data for parallelization [14ms]
 
     ## 
 
     ## ℹ Launching parallel computation (cores = 21; chunk size = 4)
 
-    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [9.5s]
+    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [9.7s]
 
     ## 
 
     ## ℹ Retrieval of results
 
-    ## ✔ Retrieval of results [30ms]
+    ## ✔ Retrieval of results [15ms]
 
     ## 
 
@@ -477,7 +477,7 @@ res_2 <- spwb_spatial(example_ifn, SpParamsMED, examplemeteo,
 
     ## ℹ Checking sf input
 
-    ## ✔ Checking sf input [5ms]
+    ## ✔ Checking sf input [6ms]
 
     ## 
 
@@ -495,19 +495,19 @@ res_2 <- spwb_spatial(example_ifn, SpParamsMED, examplemeteo,
 
     ## ℹ Preparing data for parallelization
 
-    ## ✔ Preparing data for parallelization [26ms]
+    ## ✔ Preparing data for parallelization [13ms]
 
     ## 
 
     ## ℹ Launching parallel computation (cores = 21; chunk size = 4)
 
-    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [9.6s]
+    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [9.7s]
 
     ## 
 
     ## ℹ Retrieval of results
 
-    ## ✔ Retrieval of results [19ms]
+    ## ✔ Retrieval of results [13ms]
 
     ## 
 
@@ -639,31 +639,31 @@ res_3 <- spwb_spatial(example_ifn, SpParamsMED, examplemeteo,
 
     ## ℹ Checking meteo object input
 
-    ## ✔ Checking meteo object input [14ms]
+    ## ✔ Checking meteo object input [8ms]
 
     ## 
 
     ## ℹ Creating 100 input objects for model 'spwb'
 
-    ## ✔ Creating 100 input objects for model 'spwb' [1.5s]
+    ## ✔ Creating 100 input objects for model 'spwb' [1.4s]
 
     ## 
 
     ## ℹ Preparing data for parallelization
 
-    ## ✔ Preparing data for parallelization [13ms]
+    ## ✔ Preparing data for parallelization [19ms]
 
     ## 
 
     ## ℹ Launching parallel computation (cores = 21; chunk size = 4)
 
-    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [9.2s]
+    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [10.8s]
 
     ## 
 
     ## ℹ Retrieval of results
 
-    ## ✔ Retrieval of results [22ms]
+    ## ✔ Retrieval of results [13ms]
 
     ## 
 
@@ -752,13 +752,13 @@ res_3 <- spwb_spatial(example_ifn_mod, SpParamsMED, examplemeteo,
     ## ℹ Checking meteo object input✔ Checking meteo object input [11ms]
     ## 
     ## ℹ Preparing data for parallelization
-    ## ✔ Preparing data for parallelization [30ms]
+    ## ✔ Preparing data for parallelization [25ms]
     ## 
     ## ℹ Launching parallel computation (cores = 21; chunk size = 4)
-    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [9.6s]
+    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [10.5s]
     ## 
     ## ℹ Retrieval of results
-    ## ✔ Retrieval of results [26ms]
+    ## ✔ Retrieval of results [20ms]
     ## 
     ## ✔ No simulation errors detected
 
@@ -814,7 +814,7 @@ res_4 <- spwb_spatial(example_ifn_mod, SpParamsMED, meteo = interpolator,
 
     ## ℹ Checking sf input
 
-    ## ✔ Checking sf input [8ms]
+    ## ✔ Checking sf input [10ms]
 
     ## 
 
@@ -822,14 +822,13 @@ res_4 <- spwb_spatial(example_ifn_mod, SpParamsMED, meteo = interpolator,
 
     ## ℹ All input objects are already available for 'spwb'
 
-    ## ℹ Checking meteo object input✔ Checking meteo object input [14ms]
+    ## ℹ Checking meteo object input✔ Checking meteo object input [17ms]
     ## 
     ## ℹ Performing 'spwb' simulations on 100 locations
-    ## ✔ Performing 'spwb' simulations on 100 locations [10ms]
+    ## ✔ Performing 'spwb' simulations on 100 locations [11ms]
     ## 
-    ## Stands ■■■                                6% | ETA: 18s
-    ## Stands ■■■■■■■■■■■                       35% | ETA:  8s
-    ## Stands ■■■■■■■■■■■■■■■■■■■■■             65% | ETA:  4s
-    ## Stands ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     93% | ETA:  1s
+    ## Stands ■■■                                8% | ETA: 12s
+    ## Stands ■■■■■■■■■■■                       34% | ETA:  7s
+    ## Stands ■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  3s
     ## Stands ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
     ## ✔ No simulation errors detected

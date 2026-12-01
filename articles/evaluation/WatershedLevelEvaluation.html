@@ -79,7 +79,7 @@
                         <h4 data-toc-skip class="author">Miquel De
 Cáceres / María González</h4>
             
-            <h4 data-toc-skip class="date">2026-11-20</h4>
+            <h4 data-toc-skip class="date">2026-12-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/emf-creaf/medfateland/blob/HEAD/vignettes/evaluation/WatershedLevelEvaluation.Rmd" class="external-link"><code>vignettes/evaluation/WatershedLevelEvaluation.Rmd</code></a></small>
       <div class="d-none name"><code>WatershedLevelEvaluation.Rmd</code></div>
@@ -111,10 +111,11 @@ for each watershed under different models and control parameters.</p>
 <li>Initial warm-up simulation with default parameters for a specified
 number of years, aimed to fill the aquifer and equilibrate soils.</li>
 <li>Calibration of watershed parameters for a specific period (warm-up +
-analysis) using a genetic algorithm and Kling–Gupta efficiency (KGE) as
-optimization function. Calibration is conducted with the same function
-(either <code><a href="../../reference/spwb_land.html">spwb_land()</a></code> or <code><a href="../../reference/spwb_land.html">growth_land()</a></code> to be
-used in evaluation).</li>
+analysis) using a genetic algorithm and Kling–Gupta efficiency (KGE) or
+a combination of KGE and Nash-Sutcliffe Efficiency (NSE) (the later
+after log transformation) as optimization function. Calibration is
+conducted with the same function (either <code><a href="../../reference/spwb_land.html">spwb_land()</a></code> or
+<code><a href="../../reference/spwb_land.html">growth_land()</a></code> to be used in evaluation).</li>
 <li>Simulation with calibrated watershed parameters for the whole
 period, that includes both the calibration period and a later period
 used for independent evaluation.</li>
@@ -161,20 +162,356 @@ model error (i.e. the square root of mean squared errors).</li>
 compared between observations and predictions, for both the calibration
 and evaluation periods.</p>
 </div>
-<div class="section level3">
-<h3 id="computation-times">Computation times<a class="anchor" aria-label="anchor" href="#computation-times"></a>
-</h3>
-<p>For each watershed, we provide a table of computation times in
-seconds corresponding to 30-day simulations of watershed processes, with
-either <code><a href="../../reference/spwb_land.html">spwb_land()</a></code> or <code><a href="../../reference/spwb_land.html">growth_land()</a></code>. Different
-combinations of control parameters are tested for
-<code>transpirationMode</code> (either Granier or Sureau),
-<code>rhizosphereOverlap</code> (either total or partial) or
-<code>soilDomains</code> (either single or dual). Different degrees of
-vegetation detail are also tested: (a) tree-level original inventory
-records; (b) aggregation of trees and shrubs into size classes; (c)
-simplification to the dominant tree/shrub species.</p>
 </div>
+<div class="section level2">
+<h2 id="calibration-options">Calibration options<a class="anchor" aria-label="anchor" href="#calibration-options"></a>
+</h2>
+<table class="table table" style="margin-left: auto; margin-right: auto;">
+<thead><tr>
+<th style="text-align:left;">
+medfateland_ver
+</th>
+<th style="text-align:left;">
+medfate_ver
+</th>
+<th style="text-align:left;">
+watershed
+</th>
+<th style="text-align:left;">
+watershed_model
+</th>
+<th style="text-align:left;">
+local_model
+</th>
+<th style="text-align:left;">
+ga_metric
+</th>
+<th style="text-align:right;">
+ga_population
+</th>
+<th style="text-align:right;">
+ga_iterations
+</th>
+<th style="text-align:left;">
+warmup_start
+</th>
+<th style="text-align:left;">
+warmup_end
+</th>
+<th style="text-align:left;">
+calibration_start
+</th>
+<th style="text-align:left;">
+calibration_end
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+3.0.1
+</td>
+<td style="text-align:left;">
+5.2.1
+</td>
+<td style="text-align:left;">
+aiguadora
+</td>
+<td style="text-align:left;">
+tetis
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+31
+</td>
+<td style="text-align:right;">
+20
+</td>
+<td style="text-align:left;">
+2000-01-01
+</td>
+<td style="text-align:left;">
+2001-12-31
+</td>
+<td style="text-align:left;">
+2000-08-22
+</td>
+<td style="text-align:left;">
+2010-08-22
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+3.0.1
+</td>
+<td style="text-align:left;">
+5.2.1
+</td>
+<td style="text-align:left;">
+aiguadora
+</td>
+<td style="text-align:left;">
+tetis
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+31
+</td>
+<td style="text-align:right;">
+20
+</td>
+<td style="text-align:left;">
+2000-01-01
+</td>
+<td style="text-align:left;">
+2001-12-31
+</td>
+<td style="text-align:left;">
+2000-08-22
+</td>
+<td style="text-align:left;">
+2010-08-22
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+3.0.1
+</td>
+<td style="text-align:left;">
+5.2.1
+</td>
+<td style="text-align:left;">
+aiguadora
+</td>
+<td style="text-align:left;">
+tetis
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+31
+</td>
+<td style="text-align:right;">
+20
+</td>
+<td style="text-align:left;">
+2000-01-01
+</td>
+<td style="text-align:left;">
+2001-12-31
+</td>
+<td style="text-align:left;">
+2000-08-22
+</td>
+<td style="text-align:left;">
+2010-08-22
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+3.0.1
+</td>
+<td style="text-align:left;">
+5.2.1
+</td>
+<td style="text-align:left;">
+aiguadora
+</td>
+<td style="text-align:left;">
+tetis
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+31
+</td>
+<td style="text-align:right;">
+20
+</td>
+<td style="text-align:left;">
+2000-01-01
+</td>
+<td style="text-align:left;">
+2001-12-31
+</td>
+<td style="text-align:left;">
+2000-08-22
+</td>
+<td style="text-align:left;">
+2010-08-22
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+3.0.1
+</td>
+<td style="text-align:left;">
+5.2.1
+</td>
+<td style="text-align:left;">
+siurana
+</td>
+<td style="text-align:left;">
+tetis
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+31
+</td>
+<td style="text-align:right;">
+20
+</td>
+<td style="text-align:left;">
+2000-01-01
+</td>
+<td style="text-align:left;">
+2001-12-31
+</td>
+<td style="text-align:left;">
+2000-01-01
+</td>
+<td style="text-align:left;">
+2009-12-31
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+3.0.1
+</td>
+<td style="text-align:left;">
+5.2.1
+</td>
+<td style="text-align:left;">
+siurana
+</td>
+<td style="text-align:left;">
+tetis
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+31
+</td>
+<td style="text-align:right;">
+20
+</td>
+<td style="text-align:left;">
+2000-01-01
+</td>
+<td style="text-align:left;">
+2001-12-31
+</td>
+<td style="text-align:left;">
+2000-01-01
+</td>
+<td style="text-align:left;">
+2009-12-31
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+3.0.1
+</td>
+<td style="text-align:left;">
+5.2.1
+</td>
+<td style="text-align:left;">
+siurana
+</td>
+<td style="text-align:left;">
+tetis
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+31
+</td>
+<td style="text-align:right;">
+20
+</td>
+<td style="text-align:left;">
+2000-01-01
+</td>
+<td style="text-align:left;">
+2001-12-31
+</td>
+<td style="text-align:left;">
+2000-01-01
+</td>
+<td style="text-align:left;">
+2009-12-31
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+3.0.1
+</td>
+<td style="text-align:left;">
+5.2.1
+</td>
+<td style="text-align:left;">
+siurana
+</td>
+<td style="text-align:left;">
+tetis
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+31
+</td>
+<td style="text-align:right;">
+20
+</td>
+<td style="text-align:left;">
+2000-01-01
+</td>
+<td style="text-align:left;">
+2001-12-31
+</td>
+<td style="text-align:left;">
+2000-01-01
+</td>
+<td style="text-align:left;">
+2009-12-31
+</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="calibrated-watershed-parameters">Calibrated watershed parameters<a class="anchor" aria-label="anchor" href="#calibrated-watershed-parameters"></a>
@@ -191,19 +528,16 @@ medfateland
 medfate
 </th>
 <th style="text-align:left;">
-model
+watershed
 </th>
 <th style="text-align:left;">
-watershed
+model
 </th>
 <th style="text-align:left;">
 local_model
 </th>
 <th style="text-align:left;">
-Calibration_start
-</th>
-<th style="text-align:left;">
-Calibration_end
+ga_metric
 </th>
 <th style="text-align:right;">
 R_localflow
@@ -212,25 +546,19 @@ R_localflow
 R_interflow
 </th>
 <th style="text-align:right;">
-R_baseflow
+n_interflow
 </th>
 <th style="text-align:right;">
-n_interflow
+R_baseflow
 </th>
 <th style="text-align:right;">
 n_baseflow
 </th>
 <th style="text-align:right;">
-n_manning
-</th>
-<th style="text-align:right;">
-num_daily_substeps
-</th>
-<th style="text-align:right;">
-rock_max_infiltration
-</th>
-<th style="text-align:right;">
 deep_aquifer_loss
+</th>
+<th style="text-align:right;">
+n_manning
 </th>
 </tr></thead>
 <tbody>
@@ -242,46 +570,37 @@ deep_aquifer_loss
 5.2.1
 </td>
 <td style="text-align:left;">
-tetis
+aiguadora
 </td>
 <td style="text-align:left;">
-aiguadora
+tetis
 </td>
 <td style="text-align:left;">
 growth
 </td>
 <td style="text-align:left;">
-2000-08-22
-</td>
-<td style="text-align:left;">
-2010-08-22
+kge
 </td>
 <td style="text-align:right;">
-3.6159824
+0.4918287
 </td>
 <td style="text-align:right;">
-3.832074
+4.895309
 </td>
 <td style="text-align:right;">
-0.312165
+0.2528567
 </td>
 <td style="text-align:right;">
-0.0816264
+1.812842
 </td>
 <td style="text-align:right;">
-1.8170505
+1.4852713
 </td>
 <td style="text-align:right;">
-0.0906169
+3.7181725
 </td>
 <td style="text-align:right;">
-24
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-4.3222517
+0.0569373
 </td>
 </tr>
 <tr>
@@ -290,98 +609,39 @@ growth
 </td>
 <td style="text-align:left;">
 5.2.1
-</td>
-<td style="text-align:left;">
-tetis
 </td>
 <td style="text-align:left;">
 aiguadora
 </td>
 <td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-2000-08-22
-</td>
-<td style="text-align:left;">
-2010-08-22
-</td>
-<td style="text-align:right;">
-0.3695427
-</td>
-<td style="text-align:right;">
-1.995859
-</td>
-<td style="text-align:right;">
-2.335199
-</td>
-<td style="text-align:right;">
-0.0980868
-</td>
-<td style="text-align:right;">
-0.8831705
-</td>
-<td style="text-align:right;">
-0.0332626
-</td>
-<td style="text-align:right;">
-24
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-3.4474143
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
 tetis
-</td>
-<td style="text-align:left;">
-siurana
 </td>
 <td style="text-align:left;">
 growth
 </td>
 <td style="text-align:left;">
-2000-01-01
-</td>
-<td style="text-align:left;">
-2009-12-31
+kge_nse_log
 </td>
 <td style="text-align:right;">
-0.5011519
+4.8219200
 </td>
 <td style="text-align:right;">
-4.080921
+6.748715
 </td>
 <td style="text-align:right;">
-3.678624
+0.1833258
 </td>
 <td style="text-align:right;">
-0.0480280
+1.569945
 </td>
 <td style="text-align:right;">
-1.4437293
+1.5158306
 </td>
 <td style="text-align:right;">
-0.0709350
+2.5391960
 </td>
 <td style="text-align:right;">
-24
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-1.4499759
+0.0633430
 </td>
 </tr>
 <tr>
@@ -392,46 +652,242 @@ growth
 5.2.1
 </td>
 <td style="text-align:left;">
-tetis
+aiguadora
 </td>
 <td style="text-align:left;">
-siurana
+tetis
 </td>
 <td style="text-align:left;">
 spwb
 </td>
 <td style="text-align:left;">
-2000-01-01
+kge
+</td>
+<td style="text-align:right;">
+0.4344998
+</td>
+<td style="text-align:right;">
+4.184316
+</td>
+<td style="text-align:right;">
+0.2261675
+</td>
+<td style="text-align:right;">
+2.468155
+</td>
+<td style="text-align:right;">
+1.3601384
+</td>
+<td style="text-align:right;">
+3.0916237
+</td>
+<td style="text-align:right;">
+0.0535287
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+3.0.1
 </td>
 <td style="text-align:left;">
-2009-12-31
+5.2.1
+</td>
+<td style="text-align:left;">
+aiguadora
+</td>
+<td style="text-align:left;">
+tetis
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge_nse_log
 </td>
 <td style="text-align:right;">
-0.5641670
+0.8696372
 </td>
 <td style="text-align:right;">
-4.838113
+3.816396
 </td>
 <td style="text-align:right;">
-2.429330
+0.1213282
 </td>
 <td style="text-align:right;">
-0.0212023
+3.021543
 </td>
 <td style="text-align:right;">
-1.7348234
+0.9098548
 </td>
 <td style="text-align:right;">
-0.0251805
+3.4863936
 </td>
 <td style="text-align:right;">
-24
+0.0603164
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+3.0.1
+</td>
+<td style="text-align:left;">
+5.2.1
+</td>
+<td style="text-align:left;">
+siurana
+</td>
+<td style="text-align:left;">
+tetis
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge
 </td>
 <td style="text-align:right;">
-10
+1.5131640
 </td>
 <td style="text-align:right;">
-0.8616281
+3.535607
+</td>
+<td style="text-align:right;">
+0.0198818
+</td>
+<td style="text-align:right;">
+1.716381
+</td>
+<td style="text-align:right;">
+1.2639145
+</td>
+<td style="text-align:right;">
+1.6271475
+</td>
+<td style="text-align:right;">
+0.0607637
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+3.0.1
+</td>
+<td style="text-align:left;">
+5.2.1
+</td>
+<td style="text-align:left;">
+siurana
+</td>
+<td style="text-align:left;">
+tetis
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+0.5988175
+</td>
+<td style="text-align:right;">
+3.359291
+</td>
+<td style="text-align:right;">
+0.0515161
+</td>
+<td style="text-align:right;">
+4.277423
+</td>
+<td style="text-align:right;">
+0.6675775
+</td>
+<td style="text-align:right;">
+1.6488784
+</td>
+<td style="text-align:right;">
+0.0700929
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+3.0.1
+</td>
+<td style="text-align:left;">
+5.2.1
+</td>
+<td style="text-align:left;">
+siurana
+</td>
+<td style="text-align:left;">
+tetis
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+0.4100967
+</td>
+<td style="text-align:right;">
+3.022368
+</td>
+<td style="text-align:right;">
+0.0234764
+</td>
+<td style="text-align:right;">
+0.544885
+</td>
+<td style="text-align:right;">
+1.4218110
+</td>
+<td style="text-align:right;">
+1.1660104
+</td>
+<td style="text-align:right;">
+0.0800557
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+3.0.1
+</td>
+<td style="text-align:left;">
+5.2.1
+</td>
+<td style="text-align:left;">
+siurana
+</td>
+<td style="text-align:left;">
+tetis
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+0.6658823
+</td>
+<td style="text-align:right;">
+1.552805
+</td>
+<td style="text-align:right;">
+0.0150257
+</td>
+<td style="text-align:right;">
+1.583283
+</td>
+<td style="text-align:right;">
+0.4028180
+</td>
+<td style="text-align:right;">
+0.6068048
+</td>
+<td style="text-align:right;">
+0.0631002
 </td>
 </tr>
 </tbody>
@@ -441,21 +897,25 @@ spwb
 <h2 id="evaluation-results">Evaluation results<a class="anchor" aria-label="anchor" href="#evaluation-results"></a>
 </h2>
 <div class="section level3">
-<h3 id="aiguadora-watershed-with-tetis-and-version-3-0-1">AIGUADORA watershed with TETIS and version 3.0.1<a class="anchor" aria-label="anchor" href="#aiguadora-watershed-with-tetis-and-version-3-0-1"></a>
+<h3 id="aiguadora-watershed-with-tetis-and-versions-3-0-15-2-1">AIGUADORA watershed with TETIS and versions 3.0.1/5.2.1<a class="anchor" aria-label="anchor" href="#aiguadora-watershed-with-tetis-and-versions-3-0-15-2-1"></a>
 </h3>
 <div class="section level4">
 <h4 id="goodness-of-fit">Goodness-of-fit<a class="anchor" aria-label="anchor" href="#goodness-of-fit"></a>
 </h4>
+<p><em>Daily</em></p>
 <table class="table table" style="margin-left: auto; margin-right: auto;">
 <thead><tr>
-<th style="text-align:left;">
-Scale
-</th>
 <th style="text-align:left;">
 Period
 </th>
 <th style="text-align:left;">
 Local.model
+</th>
+<th style="text-align:left;">
+ga_metric
+</th>
+<th style="text-align:right;">
+n
 </th>
 <th style="text-align:right;">
 NSE
@@ -464,222 +924,620 @@ NSE
 KGE
 </th>
 <th style="text-align:right;">
-d
+NSE_log
 </th>
 <th style="text-align:right;">
-VE
+R2
+</th>
+<th style="text-align:right;">
+r
 </th>
 <th style="text-align:right;">
 RMSE
+</th>
+<th style="text-align:right;">
+PBIAS
 </th>
 </tr></thead>
 <tbody>
 <tr>
 <td style="text-align:left;">
-Daily
+Calibration
 </td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+2535
+</td>
+<td style="text-align:right;">
+0.5746716
+</td>
+<td style="text-align:right;">
+0.7886580
+</td>
+<td style="text-align:right;">
+0.4911637
+</td>
+<td style="text-align:right;">
+0.6470193
+</td>
+<td style="text-align:right;">
+0.8043751
+</td>
+<td style="text-align:right;">
+0.5008897
+</td>
+<td style="text-align:right;">
+3.3841269
+</td>
+</tr>
+<tr>
 <td style="text-align:left;">
 Calibration
 </td>
 <td style="text-align:left;">
 spwb
 </td>
-<td style="text-align:right;">
-0.606
+<td style="text-align:left;">
+kge_nse_log
 </td>
 <td style="text-align:right;">
-0.801
+2535
 </td>
 <td style="text-align:right;">
-0.730
+0.5438472
 </td>
 <td style="text-align:right;">
-0.508
+0.7611773
 </td>
 <td style="text-align:right;">
-0.517
+0.6333175
+</td>
+<td style="text-align:right;">
+0.6365866
+</td>
+<td style="text-align:right;">
+0.7978638
+</td>
+<td style="text-align:right;">
+0.5066245
+</td>
+<td style="text-align:right;">
+8.0985383
 </td>
 </tr>
 <tr>
-<td style="text-align:left;">
-Daily
-</td>
-<td style="text-align:left;">
-Calibration
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:right;">
-0.545
-</td>
-<td style="text-align:right;">
-0.770
-</td>
-<td style="text-align:right;">
-0.696
-</td>
-<td style="text-align:right;">
-0.446
-</td>
-<td style="text-align:right;">
-0.556
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Daily
-</td>
 <td style="text-align:left;">
 Evaluation
 </td>
 <td style="text-align:left;">
 spwb
 </td>
-<td style="text-align:right;">
--0.558
+<td style="text-align:left;">
+kge
 </td>
 <td style="text-align:right;">
-0.304
+1815
 </td>
 <td style="text-align:right;">
-0.489
+0.2613311
 </td>
 <td style="text-align:right;">
-0.149
+0.4009175
 </td>
 <td style="text-align:right;">
-0.845
+-0.1128927
+</td>
+<td style="text-align:right;">
+0.3469570
+</td>
+<td style="text-align:right;">
+0.5890305
+</td>
+<td style="text-align:right;">
+0.8083706
+</td>
+<td style="text-align:right;">
+-33.3629216
 </td>
 </tr>
 <tr>
-<td style="text-align:left;">
-Daily
-</td>
-<td style="text-align:left;">
-Evaluation
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:right;">
--0.525
-</td>
-<td style="text-align:right;">
-0.293
-</td>
-<td style="text-align:right;">
-0.474
-</td>
-<td style="text-align:right;">
-0.124
-</td>
-<td style="text-align:right;">
-0.836
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Monthly
-</td>
-<td style="text-align:left;">
-Calibration
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:right;">
-0.722
-</td>
-<td style="text-align:right;">
-0.789
-</td>
-<td style="text-align:right;">
-0.761
-</td>
-<td style="text-align:right;">
-0.612
-</td>
-<td style="text-align:right;">
-0.280
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Monthly
-</td>
-<td style="text-align:left;">
-Calibration
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:right;">
-0.683
-</td>
-<td style="text-align:right;">
-0.831
-</td>
-<td style="text-align:right;">
-0.737
-</td>
-<td style="text-align:right;">
-0.573
-</td>
-<td style="text-align:right;">
-0.299
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Monthly
-</td>
 <td style="text-align:left;">
 Evaluation
 </td>
 <td style="text-align:left;">
 spwb
 </td>
-<td style="text-align:right;">
-0.188
+<td style="text-align:left;">
+kge_nse_log
 </td>
 <td style="text-align:right;">
-0.477
+1815
 </td>
 <td style="text-align:right;">
-0.548
+0.2332996
 </td>
 <td style="text-align:right;">
-0.357
+0.3889623
 </td>
 <td style="text-align:right;">
-0.422
+-0.1033944
+</td>
+<td style="text-align:right;">
+0.3178340
+</td>
+<td style="text-align:right;">
+0.5637677
+</td>
+<td style="text-align:right;">
+0.8259856
+</td>
+<td style="text-align:right;">
+-32.1225867
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-Monthly
+Calibration
 </td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+2535
+</td>
+<td style="text-align:right;">
+0.5527110
+</td>
+<td style="text-align:right;">
+0.7818161
+</td>
+<td style="text-align:right;">
+0.4478088
+</td>
+<td style="text-align:right;">
+0.6173368
+</td>
+<td style="text-align:right;">
+0.7857079
+</td>
+<td style="text-align:right;">
+0.5297717
+</td>
+<td style="text-align:right;">
+-0.9775232
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Calibration
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+2535
+</td>
+<td style="text-align:right;">
+0.4089140
+</td>
+<td style="text-align:right;">
+0.7142903
+</td>
+<td style="text-align:right;">
+0.5747191
+</td>
+<td style="text-align:right;">
+0.5556327
+</td>
+<td style="text-align:right;">
+0.7454077
+</td>
+<td style="text-align:right;">
+0.5613124
+</td>
+<td style="text-align:right;">
+-1.9474802
+</td>
+</tr>
+<tr>
 <td style="text-align:left;">
 Evaluation
 </td>
 <td style="text-align:left;">
 growth
 </td>
-<td style="text-align:right;">
-0.130
+<td style="text-align:left;">
+kge
 </td>
 <td style="text-align:right;">
-0.468
+1815
 </td>
 <td style="text-align:right;">
-0.555
+0.2506020
 </td>
 <td style="text-align:right;">
-0.367
+0.3631623
 </td>
 <td style="text-align:right;">
-0.437
+-0.0707030
+</td>
+<td style="text-align:right;">
+0.3419938
+</td>
+<td style="text-align:right;">
+0.5848024
+</td>
+<td style="text-align:right;">
+0.8567742
+</td>
+<td style="text-align:right;">
+-36.4899696
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Evaluation
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+1815
+</td>
+<td style="text-align:right;">
+0.2726843
+</td>
+<td style="text-align:right;">
+0.3744939
+</td>
+<td style="text-align:right;">
+0.0289922
+</td>
+<td style="text-align:right;">
+0.3737592
+</td>
+<td style="text-align:right;">
+0.6113585
+</td>
+<td style="text-align:right;">
+0.8357039
+</td>
+<td style="text-align:right;">
+-38.0092304
+</td>
+</tr>
+</tbody>
+</table>
+<p><em>Monthly</em></p>
+<table class="table table" style="margin-left: auto; margin-right: auto;">
+<thead><tr>
+<th style="text-align:left;">
+Period
+</th>
+<th style="text-align:left;">
+Local.model
+</th>
+<th style="text-align:left;">
+ga_metric
+</th>
+<th style="text-align:right;">
+n
+</th>
+<th style="text-align:right;">
+NSE
+</th>
+<th style="text-align:right;">
+KGE
+</th>
+<th style="text-align:right;">
+NSE_log
+</th>
+<th style="text-align:right;">
+R2
+</th>
+<th style="text-align:right;">
+r
+</th>
+<th style="text-align:right;">
+RMSE
+</th>
+<th style="text-align:right;">
+PBIAS
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Calibration
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+94
+</td>
+<td style="text-align:right;">
+0.5968724
+</td>
+<td style="text-align:right;">
+0.7603315
+</td>
+<td style="text-align:right;">
+0.4952149
+</td>
+<td style="text-align:right;">
+0.7110413
+</td>
+<td style="text-align:right;">
+0.8432327
+</td>
+<td style="text-align:right;">
+0.2850280
+</td>
+<td style="text-align:right;">
+1.381288
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Calibration
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+94
+</td>
+<td style="text-align:right;">
+0.5273158
+</td>
+<td style="text-align:right;">
+0.6878978
+</td>
+<td style="text-align:right;">
+0.6534997
+</td>
+<td style="text-align:right;">
+0.7089803
+</td>
+<td style="text-align:right;">
+0.8420097
+</td>
+<td style="text-align:right;">
+0.2885186
+</td>
+<td style="text-align:right;">
+5.676401
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Evaluation
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+60
+</td>
+<td style="text-align:right;">
+0.2041431
+</td>
+<td style="text-align:right;">
+0.5497726
+</td>
+<td style="text-align:right;">
+-0.1024165
+</td>
+<td style="text-align:right;">
+0.5015179
+</td>
+<td style="text-align:right;">
+0.7081793
+</td>
+<td style="text-align:right;">
+0.4484212
+</td>
+<td style="text-align:right;">
+-33.618429
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Evaluation
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+60
+</td>
+<td style="text-align:right;">
+0.1054915
+</td>
+<td style="text-align:right;">
+0.5416052
+</td>
+<td style="text-align:right;">
+-0.1135309
+</td>
+<td style="text-align:right;">
+0.4575521
+</td>
+<td style="text-align:right;">
+0.6764260
+</td>
+<td style="text-align:right;">
+0.4466472
+</td>
+<td style="text-align:right;">
+-32.461276
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Calibration
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+94
+</td>
+<td style="text-align:right;">
+0.5721163
+</td>
+<td style="text-align:right;">
+0.7759264
+</td>
+<td style="text-align:right;">
+0.4200522
+</td>
+<td style="text-align:right;">
+0.6689999
+</td>
+<td style="text-align:right;">
+0.8179242
+</td>
+<td style="text-align:right;">
+0.3074932
+</td>
+<td style="text-align:right;">
+-2.784646
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Calibration
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+94
+</td>
+<td style="text-align:right;">
+0.5913197
+</td>
+<td style="text-align:right;">
+0.7921622
+</td>
+<td style="text-align:right;">
+0.5908053
+</td>
+<td style="text-align:right;">
+0.6690393
+</td>
+<td style="text-align:right;">
+0.8179482
+</td>
+<td style="text-align:right;">
+0.3097090
+</td>
+<td style="text-align:right;">
+-3.456355
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Evaluation
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+60
+</td>
+<td style="text-align:right;">
+0.1729461
+</td>
+<td style="text-align:right;">
+0.4998214
+</td>
+<td style="text-align:right;">
+-0.1345922
+</td>
+<td style="text-align:right;">
+0.4770211
+</td>
+<td style="text-align:right;">
+0.6906671
+</td>
+<td style="text-align:right;">
+0.4959062
+</td>
+<td style="text-align:right;">
+-36.719494
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Evaluation
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+60
+</td>
+<td style="text-align:right;">
+0.2213095
+</td>
+<td style="text-align:right;">
+0.4788176
+</td>
+<td style="text-align:right;">
+0.0116420
+</td>
+<td style="text-align:right;">
+0.4994634
+</td>
+<td style="text-align:right;">
+0.7067272
+</td>
+<td style="text-align:right;">
+0.5172341
+</td>
+<td style="text-align:right;">
+-38.153599
 </td>
 </tr>
 </tbody>
@@ -689,40 +1547,59 @@ growth
 <h4 id="time-series">Time series<a class="anchor" aria-label="anchor" href="#time-series"></a>
 </h4>
 <p><em>Daily</em></p>
-<p><img src="WatershedLevelEvaluation_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="WatershedLevelEvaluation_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="" width="960"></p>
+<p><em>Daily (sqrt transform)</em></p>
+<p><img src="WatershedLevelEvaluation_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="" width="960"></p>
 <p><em>Monthly</em></p>
-<p><img src="WatershedLevelEvaluation_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="WatershedLevelEvaluation_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="" width="960"></p>
 </div>
 <div class="section level4">
 <h4 id="hydrological-analysis-daily-scale">Hydrological analysis (daily scale)<a class="anchor" aria-label="anchor" href="#hydrological-analysis-daily-scale"></a>
 </h4>
 <p><em>Density distribution</em></p>
-<p><img src="WatershedLevelEvaluation_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="" width="768"></p>
-<p><em>Percentiles</em></p>
+<p><img src="WatershedLevelEvaluation_files/figure-html/unnamed-chunk-18-1.png" class="r-plt" alt="" width="960"></p>
+<p><em>Percentiles (calibration period)</em></p>
 <table class="table table" style="margin-left: auto; margin-right: auto;">
 <thead><tr>
 <th style="text-align:left;">
 </th>
 <th style="text-align:right;">
-Observed.calibration
+Obs
 </th>
 <th style="text-align:right;">
-spwb.calibration
+spwb.kge.
 </th>
 <th style="text-align:right;">
-growth.calibration
+spwb.kge_nse_log.
 </th>
 <th style="text-align:right;">
-Observed.Evaluation
+growth.kge.
 </th>
 <th style="text-align:right;">
-spwb.Evaluation
-</th>
-<th style="text-align:right;">
-growth.Evaluation
+growth.kge_nse_log.
 </th>
 </tr></thead>
 <tbody>
+<tr>
+<td style="text-align:left;">
+0.1%
+</td>
+<td style="text-align:right;">
+0.0300
+</td>
+<td style="text-align:right;">
+0.02936
+</td>
+<td style="text-align:right;">
+0.00654
+</td>
+<td style="text-align:right;">
+0.02866
+</td>
+<td style="text-align:right;">
+0.02799
+</td>
+</tr>
 <tr>
 <td style="text-align:left;">
 1%
@@ -731,19 +1608,16 @@ growth.Evaluation
 0.0300
 </td>
 <td style="text-align:right;">
-0.02789
+0.04319
 </td>
 <td style="text-align:right;">
-0.00000
+0.02406
 </td>
 <td style="text-align:right;">
-0.0600
+0.05113
 </td>
 <td style="text-align:right;">
-0.05877
-</td>
-<td style="text-align:right;">
-0.00000
+0.04003
 </td>
 </tr>
 <tr>
@@ -754,19 +1628,16 @@ growth.Evaluation
 0.0500
 </td>
 <td style="text-align:right;">
-0.04342
+0.08478
 </td>
 <td style="text-align:right;">
-0.00000
+0.04281
 </td>
 <td style="text-align:right;">
-0.0700
+0.07903
 </td>
 <td style="text-align:right;">
-0.09634
-</td>
-<td style="text-align:right;">
-0.00000
+0.05496
 </td>
 </tr>
 <tr>
@@ -777,19 +1648,16 @@ growth.Evaluation
 0.0600
 </td>
 <td style="text-align:right;">
-0.07847
+0.10782
 </td>
 <td style="text-align:right;">
-0.00061
+0.06640
 </td>
 <td style="text-align:right;">
-0.0900
+0.10714
 </td>
 <td style="text-align:right;">
-0.13814
-</td>
-<td style="text-align:right;">
-0.00912
+0.06889
 </td>
 </tr>
 <tr>
@@ -800,19 +1668,16 @@ growth.Evaluation
 0.0800
 </td>
 <td style="text-align:right;">
-0.10964
+0.13283
 </td>
 <td style="text-align:right;">
-0.01217
+0.08921
 </td>
 <td style="text-align:right;">
-0.1000
+0.13261
 </td>
 <td style="text-align:right;">
-0.17118
-</td>
-<td style="text-align:right;">
-0.01572
+0.08817
 </td>
 </tr>
 <tr>
@@ -823,19 +1688,16 @@ growth.Evaluation
 0.1000
 </td>
 <td style="text-align:right;">
-0.17045
+0.17988
 </td>
 <td style="text-align:right;">
-0.03068
+0.15833
 </td>
 <td style="text-align:right;">
-0.1300
+0.16795
 </td>
 <td style="text-align:right;">
-0.21674
-</td>
-<td style="text-align:right;">
-0.04417
+0.14312
 </td>
 </tr>
 <tr>
@@ -846,19 +1708,16 @@ growth.Evaluation
 0.2600
 </td>
 <td style="text-align:right;">
-0.28925
+0.29049
 </td>
 <td style="text-align:right;">
-0.26758
+0.32989
 </td>
 <td style="text-align:right;">
-0.2700
+0.29528
 </td>
 <td style="text-align:right;">
-0.32096
-</td>
-<td style="text-align:right;">
-0.32848
+0.34961
 </td>
 </tr>
 <tr>
@@ -869,19 +1728,16 @@ growth.Evaluation
 0.5700
 </td>
 <td style="text-align:right;">
-0.55599
+0.59629
 </td>
 <td style="text-align:right;">
-0.61639
+0.55443
 </td>
 <td style="text-align:right;">
-0.5400
+0.65597
 </td>
 <td style="text-align:right;">
-0.63777
-</td>
-<td style="text-align:right;">
-0.67359
+0.64653
 </td>
 </tr>
 <tr>
@@ -892,19 +1748,16 @@ growth.Evaluation
 0.9300
 </td>
 <td style="text-align:right;">
-0.87896
+0.90723
 </td>
 <td style="text-align:right;">
-0.92983
+0.83009
 </td>
 <td style="text-align:right;">
-0.8500
+0.99572
 </td>
 <td style="text-align:right;">
-0.97909
-</td>
-<td style="text-align:right;">
-1.02191
+0.99510
 </td>
 </tr>
 <tr>
@@ -915,19 +1768,16 @@ growth.Evaluation
 1.2400
 </td>
 <td style="text-align:right;">
-1.16132
+1.17756
 </td>
 <td style="text-align:right;">
-1.28442
+1.08845
 </td>
 <td style="text-align:right;">
-1.1700
+1.25851
 </td>
 <td style="text-align:right;">
-1.29088
-</td>
-<td style="text-align:right;">
-1.39332
+1.32737
 </td>
 </tr>
 <tr>
@@ -938,19 +1788,16 @@ growth.Evaluation
 1.8500
 </td>
 <td style="text-align:right;">
-1.86324
+1.72774
 </td>
 <td style="text-align:right;">
-2.06505
+1.65637
 </td>
 <td style="text-align:right;">
-1.7660
+1.85477
 </td>
 <td style="text-align:right;">
-2.02002
-</td>
-<td style="text-align:right;">
-2.37650
+1.95481
 </td>
 </tr>
 <tr>
@@ -961,1595 +1808,320 @@ growth.Evaluation
 3.7998
 </td>
 <td style="text-align:right;">
-4.01228
+3.50482
 </td>
 <td style="text-align:right;">
-3.95803
+3.62244
 </td>
 <td style="text-align:right;">
-3.3616
+3.49597
 </td>
 <td style="text-align:right;">
-4.85995
+3.57981
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+99.9%
 </td>
 <td style="text-align:right;">
-4.50680
+8.6532
+</td>
+<td style="text-align:right;">
+8.08570
+</td>
+<td style="text-align:right;">
+7.74057
+</td>
+<td style="text-align:right;">
+7.80147
+</td>
+<td style="text-align:right;">
+6.38110
 </td>
 </tr>
 </tbody>
 </table>
-</div>
-<div class="section level4">
-<h4 id="computation-times-1">Computation times<a class="anchor" aria-label="anchor" href="#computation-times-1"></a>
-</h4>
+<p><em>Percentiles (evaluation period)</em></p>
 <table class="table table" style="margin-left: auto; margin-right: auto;">
 <thead><tr>
 <th style="text-align:left;">
-medfateland_ver
-</th>
-<th style="text-align:left;">
-medfate_ver
-</th>
-<th style="text-align:left;">
-watershed
-</th>
-<th style="text-align:left;">
-model
-</th>
-<th style="text-align:left;">
-transpirationMode
-</th>
-<th style="text-align:left;">
-soilDomains
-</th>
-<th style="text-align:left;">
-rhizosphereOverlap
-</th>
-<th style="text-align:left;">
-input
 </th>
 <th style="text-align:right;">
-days
+Obs
 </th>
 <th style="text-align:right;">
-Elapsed_time_sec
+spwb.kge.
+</th>
+<th style="text-align:right;">
+spwb.kge_nse_log.
+</th>
+<th style="text-align:right;">
+growth.kge.
+</th>
+<th style="text-align:right;">
+growth.kge_nse_log.
 </th>
 </tr></thead>
 <tbody>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
+0.1%
 </td>
 <td style="text-align:right;">
-30
+0.04000
 </td>
 <td style="text-align:right;">
-8.415
+0.07506
+</td>
+<td style="text-align:right;">
+0.04686
+</td>
+<td style="text-align:right;">
+0.05456
+</td>
+<td style="text-align:right;">
+0.05550
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
+1%
 </td>
 <td style="text-align:right;">
-30
+0.06000
 </td>
 <td style="text-align:right;">
-7.896
+0.08715
+</td>
+<td style="text-align:right;">
+0.06532
+</td>
+<td style="text-align:right;">
+0.07626
+</td>
+<td style="text-align:right;">
+0.07501
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
+5%
 </td>
 <td style="text-align:right;">
-30
+0.07000
 </td>
 <td style="text-align:right;">
-8.326
+0.13231
+</td>
+<td style="text-align:right;">
+0.10065
+</td>
+<td style="text-align:right;">
+0.11749
+</td>
+<td style="text-align:right;">
+0.09744
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
+10%
 </td>
 <td style="text-align:right;">
-30
+0.09000
 </td>
 <td style="text-align:right;">
-8.383
+0.16835
+</td>
+<td style="text-align:right;">
+0.13158
+</td>
+<td style="text-align:right;">
+0.14759
+</td>
+<td style="text-align:right;">
+0.11949
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
+15%
 </td>
 <td style="text-align:right;">
-30
+0.10000
 </td>
 <td style="text-align:right;">
-9.386
+0.19477
+</td>
+<td style="text-align:right;">
+0.17085
+</td>
+<td style="text-align:right;">
+0.17178
+</td>
+<td style="text-align:right;">
+0.13871
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
+25%
 </td>
 <td style="text-align:right;">
-30
+0.13000
 </td>
 <td style="text-align:right;">
-9.390
+0.23777
+</td>
+<td style="text-align:right;">
+0.25346
+</td>
+<td style="text-align:right;">
+0.21276
+</td>
+<td style="text-align:right;">
+0.19895
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
+50%
 </td>
 <td style="text-align:right;">
-30
+0.27000
 </td>
 <td style="text-align:right;">
-8.703
+0.38236
+</td>
+<td style="text-align:right;">
+0.41063
+</td>
+<td style="text-align:right;">
+0.38872
+</td>
+<td style="text-align:right;">
+0.43625
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
+75%
 </td>
 <td style="text-align:right;">
-30
+0.54000
 </td>
 <td style="text-align:right;">
-9.312
+0.72940
+</td>
+<td style="text-align:right;">
+0.64935
+</td>
+<td style="text-align:right;">
+0.79534
+</td>
+<td style="text-align:right;">
+0.77077
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
+85%
 </td>
 <td style="text-align:right;">
-30
+0.85000
 </td>
 <td style="text-align:right;">
-16.937
+1.05451
+</td>
+<td style="text-align:right;">
+0.96380
+</td>
+<td style="text-align:right;">
+1.14805
+</td>
+<td style="text-align:right;">
+1.15473
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
+90%
 </td>
 <td style="text-align:right;">
-30
+1.17000
 </td>
 <td style="text-align:right;">
-18.531
+1.35403
+</td>
+<td style="text-align:right;">
+1.26024
+</td>
+<td style="text-align:right;">
+1.47643
+</td>
+<td style="text-align:right;">
+1.52437
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
+95%
 </td>
 <td style="text-align:right;">
-30
+1.76600
 </td>
 <td style="text-align:right;">
-38.278
+2.02022
+</td>
+<td style="text-align:right;">
+1.94354
+</td>
+<td style="text-align:right;">
+2.18099
+</td>
+<td style="text-align:right;">
+2.39369
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
+99%
 </td>
 <td style="text-align:right;">
-30
+3.36160
 </td>
 <td style="text-align:right;">
-42.809
+4.47462
+</td>
+<td style="text-align:right;">
+4.59537
+</td>
+<td style="text-align:right;">
+4.69310
+</td>
+<td style="text-align:right;">
+4.42269
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
+99.9%
 </td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-37.027
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-37.192
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-126.179
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-126.138
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-318.616
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-317.690
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-37.842
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-37.896
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-164.389
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-167.807
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-655.261
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-661.018
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-9.218
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-8.939
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-9.907
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-9.891
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-12.258
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-12.380
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-9.727
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-9.899
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-19.282
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-20.636
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-42.363
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-46.391
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-93.533
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-94.081
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-395.877
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-417.029
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-1235.768
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-1788.023
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-174.430
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-176.027
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-788.704
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
-</td>
 <td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-781.141
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
+5.15324
 </td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
 <td style="text-align:right;">
-30
+8.50325
 </td>
 <td style="text-align:right;">
-2294.495
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-aiguadora
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
+8.83557
 </td>
 <td style="text-align:right;">
-30
+8.42303
 </td>
 <td style="text-align:right;">
-2232.885
+8.03447
 </td>
 </tr>
 </tbody>
@@ -2557,21 +2129,25 @@ original inventory
 </div>
 </div>
 <div class="section level3">
-<h3 id="siurana-watershed-with-tetis-and-version-3-0-1">SIURANA watershed with TETIS and version 3.0.1<a class="anchor" aria-label="anchor" href="#siurana-watershed-with-tetis-and-version-3-0-1"></a>
+<h3 id="siurana-watershed-with-tetis-and-versions-3-0-15-2-1">SIURANA watershed with TETIS and versions 3.0.1/5.2.1<a class="anchor" aria-label="anchor" href="#siurana-watershed-with-tetis-and-versions-3-0-15-2-1"></a>
 </h3>
 <div class="section level4">
 <h4 id="goodness-of-fit-1">Goodness-of-fit<a class="anchor" aria-label="anchor" href="#goodness-of-fit-1"></a>
 </h4>
+<p><em>Daily</em></p>
 <table class="table table" style="margin-left: auto; margin-right: auto;">
 <thead><tr>
-<th style="text-align:left;">
-Scale
-</th>
 <th style="text-align:left;">
 Period
 </th>
 <th style="text-align:left;">
 Local.model
+</th>
+<th style="text-align:left;">
+ga_metric
+</th>
+<th style="text-align:right;">
+n
 </th>
 <th style="text-align:right;">
 NSE
@@ -2580,222 +2156,620 @@ NSE
 KGE
 </th>
 <th style="text-align:right;">
-d
+NSE_log
 </th>
 <th style="text-align:right;">
-VE
+R2
+</th>
+<th style="text-align:right;">
+r
 </th>
 <th style="text-align:right;">
 RMSE
+</th>
+<th style="text-align:right;">
+PBIAS
 </th>
 </tr></thead>
 <tbody>
 <tr>
 <td style="text-align:left;">
-Daily
+Calibration
 </td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+3653
+</td>
+<td style="text-align:right;">
+0.5025024
+</td>
+<td style="text-align:right;">
+0.7422347
+</td>
+<td style="text-align:right;">
+0.1742384
+</td>
+<td style="text-align:right;">
+0.5564753
+</td>
+<td style="text-align:right;">
+0.7459727
+</td>
+<td style="text-align:right;">
+0.4033396
+</td>
+<td style="text-align:right;">
+3.782575
+</td>
+</tr>
+<tr>
 <td style="text-align:left;">
 Calibration
 </td>
 <td style="text-align:left;">
 spwb
 </td>
-<td style="text-align:right;">
-0.413
+<td style="text-align:left;">
+kge_nse_log
 </td>
 <td style="text-align:right;">
-0.717
+3653
 </td>
 <td style="text-align:right;">
-0.694
+0.4092353
 </td>
 <td style="text-align:right;">
-0.292
+0.7074986
 </td>
 <td style="text-align:right;">
-0.429
+0.2456042
+</td>
+<td style="text-align:right;">
+0.5428522
+</td>
+<td style="text-align:right;">
+0.7367851
+</td>
+<td style="text-align:right;">
+0.3903586
+</td>
+<td style="text-align:right;">
+-7.764815
 </td>
 </tr>
 <tr>
-<td style="text-align:left;">
-Daily
-</td>
-<td style="text-align:left;">
-Calibration
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:right;">
-0.442
-</td>
-<td style="text-align:right;">
-0.723
-</td>
-<td style="text-align:right;">
-0.697
-</td>
-<td style="text-align:right;">
-0.298
-</td>
-<td style="text-align:right;">
-0.418
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Daily
-</td>
 <td style="text-align:left;">
 Evaluation
 </td>
 <td style="text-align:left;">
 spwb
 </td>
-<td style="text-align:right;">
-0.533
+<td style="text-align:left;">
+kge
 </td>
 <td style="text-align:right;">
-0.739
+4018
 </td>
 <td style="text-align:right;">
-0.535
+0.5014051
 </td>
 <td style="text-align:right;">
--0.072
+0.4601030
 </td>
 <td style="text-align:right;">
-0.678
+0.4477983
+</td>
+<td style="text-align:right;">
+0.5471600
+</td>
+<td style="text-align:right;">
+0.7397027
+</td>
+<td style="text-align:right;">
+0.7748673
+</td>
+<td style="text-align:right;">
+-46.324890
 </td>
 </tr>
 <tr>
-<td style="text-align:left;">
-Daily
-</td>
-<td style="text-align:left;">
-Evaluation
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:right;">
-0.438
-</td>
-<td style="text-align:right;">
-0.700
-</td>
-<td style="text-align:right;">
-0.525
-</td>
-<td style="text-align:right;">
--0.097
-</td>
-<td style="text-align:right;">
-0.744
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Monthly
-</td>
-<td style="text-align:left;">
-Calibration
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:right;">
-0.830
-</td>
-<td style="text-align:right;">
-0.856
-</td>
-<td style="text-align:right;">
-0.798
-</td>
-<td style="text-align:right;">
-0.588
-</td>
-<td style="text-align:right;">
-0.110
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Monthly
-</td>
-<td style="text-align:left;">
-Calibration
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:right;">
-0.797
-</td>
-<td style="text-align:right;">
-0.833
-</td>
-<td style="text-align:right;">
-0.801
-</td>
-<td style="text-align:right;">
-0.595
-</td>
-<td style="text-align:right;">
-0.120
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Monthly
-</td>
 <td style="text-align:left;">
 Evaluation
 </td>
 <td style="text-align:left;">
 spwb
 </td>
-<td style="text-align:right;">
-0.232
+<td style="text-align:left;">
+kge_nse_log
 </td>
 <td style="text-align:right;">
-0.376
+4018
 </td>
 <td style="text-align:right;">
-0.540
+0.4766419
 </td>
 <td style="text-align:right;">
-0.112
+0.4380344
 </td>
 <td style="text-align:right;">
-0.279
+-0.2902711
+</td>
+<td style="text-align:right;">
+0.5889902
+</td>
+<td style="text-align:right;">
+0.7674570
+</td>
+<td style="text-align:right;">
+0.6878808
+</td>
+<td style="text-align:right;">
+-50.971728
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-Monthly
+Calibration
 </td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+3653
+</td>
+<td style="text-align:right;">
+0.4551864
+</td>
+<td style="text-align:right;">
+0.7278300
+</td>
+<td style="text-align:right;">
+0.3040567
+</td>
+<td style="text-align:right;">
+0.5406628
+</td>
+<td style="text-align:right;">
+0.7352977
+</td>
+<td style="text-align:right;">
+0.4019465
+</td>
+<td style="text-align:right;">
+-5.725494
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Calibration
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+3653
+</td>
+<td style="text-align:right;">
+0.4138136
+</td>
+<td style="text-align:right;">
+0.7182820
+</td>
+<td style="text-align:right;">
+0.2280449
+</td>
+<td style="text-align:right;">
+0.5362169
+</td>
+<td style="text-align:right;">
+0.7322683
+</td>
+<td style="text-align:right;">
+0.3957619
+</td>
+<td style="text-align:right;">
+-3.107733
+</td>
+</tr>
+<tr>
 <td style="text-align:left;">
 Evaluation
 </td>
 <td style="text-align:left;">
 growth
 </td>
-<td style="text-align:right;">
-0.265
+<td style="text-align:left;">
+kge
 </td>
 <td style="text-align:right;">
-0.431
+4018
 </td>
 <td style="text-align:right;">
-0.524
+0.4956789
 </td>
 <td style="text-align:right;">
-0.080
+0.4507825
 </td>
 <td style="text-align:right;">
-0.273
+0.2404045
+</td>
+<td style="text-align:right;">
+0.5788622
+</td>
+<td style="text-align:right;">
+0.7608299
+</td>
+<td style="text-align:right;">
+0.7091465
+</td>
+<td style="text-align:right;">
+-49.436864
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Evaluation
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+4018
+</td>
+<td style="text-align:right;">
+0.3807143
+</td>
+<td style="text-align:right;">
+0.4566062
+</td>
+<td style="text-align:right;">
+-0.2094568
+</td>
+<td style="text-align:right;">
+0.5197178
+</td>
+<td style="text-align:right;">
+0.7209146
+</td>
+<td style="text-align:right;">
+0.7381985
+</td>
+<td style="text-align:right;">
+-46.262355
+</td>
+</tr>
+</tbody>
+</table>
+<p><em>Monthly</em></p>
+<table class="table table" style="margin-left: auto; margin-right: auto;">
+<thead><tr>
+<th style="text-align:left;">
+Period
+</th>
+<th style="text-align:left;">
+Local.model
+</th>
+<th style="text-align:left;">
+ga_metric
+</th>
+<th style="text-align:right;">
+n
+</th>
+<th style="text-align:right;">
+NSE
+</th>
+<th style="text-align:right;">
+KGE
+</th>
+<th style="text-align:right;">
+NSE_log
+</th>
+<th style="text-align:right;">
+R2
+</th>
+<th style="text-align:right;">
+r
+</th>
+<th style="text-align:right;">
+RMSE
+</th>
+<th style="text-align:right;">
+PBIAS
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Calibration
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:right;">
+0.9057766
+</td>
+<td style="text-align:right;">
+0.8567068
+</td>
+<td style="text-align:right;">
+0.3819776
+</td>
+<td style="text-align:right;">
+0.9137610
+</td>
+<td style="text-align:right;">
+0.9559085
+</td>
+<td style="text-align:right;">
+0.0944517
+</td>
+<td style="text-align:right;">
+3.712426
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Calibration
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:right;">
+0.8945675
+</td>
+<td style="text-align:right;">
+0.8749342
+</td>
+<td style="text-align:right;">
+0.6914340
+</td>
+<td style="text-align:right;">
+0.8979462
+</td>
+<td style="text-align:right;">
+0.9476002
+</td>
+<td style="text-align:right;">
+0.0946765
+</td>
+<td style="text-align:right;">
+-7.734742
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Evaluation
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+132
+</td>
+<td style="text-align:right;">
+0.5947680
+</td>
+<td style="text-align:right;">
+0.4030462
+</td>
+<td style="text-align:right;">
+0.5582337
+</td>
+<td style="text-align:right;">
+0.7297486
+</td>
+<td style="text-align:right;">
+0.8542532
+</td>
+<td style="text-align:right;">
+0.3095113
+</td>
+<td style="text-align:right;">
+-46.459785
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Evaluation
+</td>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+132
+</td>
+<td style="text-align:right;">
+0.5467300
+</td>
+<td style="text-align:right;">
+0.3934199
+</td>
+<td style="text-align:right;">
+0.1081966
+</td>
+<td style="text-align:right;">
+0.7295093
+</td>
+<td style="text-align:right;">
+0.8541132
+</td>
+<td style="text-align:right;">
+0.3028183
+</td>
+<td style="text-align:right;">
+-51.108180
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Calibration
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:right;">
+0.8898867
+</td>
+<td style="text-align:right;">
+0.8449339
+</td>
+<td style="text-align:right;">
+0.4932621
+</td>
+<td style="text-align:right;">
+0.8976848
+</td>
+<td style="text-align:right;">
+0.9474623
+</td>
+<td style="text-align:right;">
+0.1024443
+</td>
+<td style="text-align:right;">
+-5.755955
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Calibration
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:right;">
+0.8867372
+</td>
+<td style="text-align:right;">
+0.9227772
+</td>
+<td style="text-align:right;">
+0.7451905
+</td>
+<td style="text-align:right;">
+0.8874171
+</td>
+<td style="text-align:right;">
+0.9420282
+</td>
+<td style="text-align:right;">
+0.0937877
+</td>
+<td style="text-align:right;">
+-3.075666
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Evaluation
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge
+</td>
+<td style="text-align:right;">
+132
+</td>
+<td style="text-align:right;">
+0.5126178
+</td>
+<td style="text-align:right;">
+0.3831072
+</td>
+<td style="text-align:right;">
+0.3742131
+</td>
+<td style="text-align:right;">
+0.6628334
+</td>
+<td style="text-align:right;">
+0.8141458
+</td>
+<td style="text-align:right;">
+0.3251487
+</td>
+<td style="text-align:right;">
+-49.577897
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Evaluation
+</td>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+kge_nse_log
+</td>
+<td style="text-align:right;">
+132
+</td>
+<td style="text-align:right;">
+0.5656499
+</td>
+<td style="text-align:right;">
+0.4551979
+</td>
+<td style="text-align:right;">
+0.1537441
+</td>
+<td style="text-align:right;">
+0.7002783
+</td>
+<td style="text-align:right;">
+0.8368263
+</td>
+<td style="text-align:right;">
+0.2739450
+</td>
+<td style="text-align:right;">
+-46.402403
 </td>
 </tr>
 </tbody>
@@ -2805,40 +2779,59 @@ growth
 <h4 id="time-series-1">Time series<a class="anchor" aria-label="anchor" href="#time-series-1"></a>
 </h4>
 <p><em>Daily</em></p>
-<p><img src="WatershedLevelEvaluation_files/figure-html/unnamed-chunk-28-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="WatershedLevelEvaluation_files/figure-html/unnamed-chunk-36-1.png" class="r-plt" alt="" width="960"></p>
+<p><em>Daily (sqrt transform)</em></p>
+<p><img src="WatershedLevelEvaluation_files/figure-html/unnamed-chunk-37-1.png" class="r-plt" alt="" width="960"></p>
 <p><em>Monthly</em></p>
-<p><img src="WatershedLevelEvaluation_files/figure-html/unnamed-chunk-29-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="WatershedLevelEvaluation_files/figure-html/unnamed-chunk-38-1.png" class="r-plt" alt="" width="960"></p>
 </div>
 <div class="section level4">
 <h4 id="hydrological-analysis-daily-scale-1">Hydrological analysis (daily scale)<a class="anchor" aria-label="anchor" href="#hydrological-analysis-daily-scale-1"></a>
 </h4>
 <p><em>Density distribution</em></p>
-<p><img src="WatershedLevelEvaluation_files/figure-html/unnamed-chunk-30-1.png" class="r-plt" alt="" width="768"></p>
-<p><em>Percentiles</em></p>
+<p><img src="WatershedLevelEvaluation_files/figure-html/unnamed-chunk-40-1.png" class="r-plt" alt="" width="960"></p>
+<p><em>Percentiles (calibration period)</em></p>
 <table class="table table" style="margin-left: auto; margin-right: auto;">
 <thead><tr>
 <th style="text-align:left;">
 </th>
 <th style="text-align:right;">
-Observed.calibration
+Obs
 </th>
 <th style="text-align:right;">
-spwb.calibration
+spwb.kge.
 </th>
 <th style="text-align:right;">
-growth.calibration
+spwb.kge_nse_log.
 </th>
 <th style="text-align:right;">
-Observed.Evaluation
+growth.kge.
 </th>
 <th style="text-align:right;">
-spwb.Evaluation
-</th>
-<th style="text-align:right;">
-growth.Evaluation
+growth.kge_nse_log.
 </th>
 </tr></thead>
 <tbody>
+<tr>
+<td style="text-align:left;">
+0.1%
+</td>
+<td style="text-align:right;">
+0.00000
+</td>
+<td style="text-align:right;">
+0.00000
+</td>
+<td style="text-align:right;">
+0.00183
+</td>
+<td style="text-align:right;">
+0.00000
+</td>
+<td style="text-align:right;">
+0.00064
+</td>
+</tr>
 <tr>
 <td style="text-align:left;">
 1%
@@ -2850,16 +2843,13 @@ growth.Evaluation
 0.00000
 </td>
 <td style="text-align:right;">
-0.00000
+0.00243
 </td>
 <td style="text-align:right;">
 0.00000
 </td>
 <td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00461
+0.00198
 </td>
 </tr>
 <tr>
@@ -2873,16 +2863,13 @@ growth.Evaluation
 0.00000
 </td>
 <td style="text-align:right;">
-0.00184
+0.00390
 </td>
 <td style="text-align:right;">
 0.00000
 </td>
 <td style="text-align:right;">
-0.00166
-</td>
-<td style="text-align:right;">
-0.02027
+0.00646
 </td>
 </tr>
 <tr>
@@ -2896,16 +2883,13 @@ growth.Evaluation
 0.00000
 </td>
 <td style="text-align:right;">
-0.00708
+0.00518
 </td>
 <td style="text-align:right;">
-0.00731
+0.00000
 </td>
 <td style="text-align:right;">
-0.00437
-</td>
-<td style="text-align:right;">
-0.02404
+0.00983
 </td>
 </tr>
 <tr>
@@ -2919,16 +2903,13 @@ growth.Evaluation
 0.00000
 </td>
 <td style="text-align:right;">
-0.01197
+0.00755
 </td>
 <td style="text-align:right;">
-0.01500
+0.00000
 </td>
 <td style="text-align:right;">
-0.00643
-</td>
-<td style="text-align:right;">
-0.02708
+0.01160
 </td>
 </tr>
 <tr>
@@ -2939,19 +2920,16 @@ growth.Evaluation
 0.02310
 </td>
 <td style="text-align:right;">
-0.00172
+0.00000
 </td>
 <td style="text-align:right;">
-0.01935
+0.01627
 </td>
 <td style="text-align:right;">
-0.02500
+0.00177
 </td>
 <td style="text-align:right;">
-0.01208
-</td>
-<td style="text-align:right;">
-0.03522
+0.01617
 </td>
 </tr>
 <tr>
@@ -2962,19 +2940,16 @@ growth.Evaluation
 0.05120
 </td>
 <td style="text-align:right;">
-0.01286
+0.02179
 </td>
 <td style="text-align:right;">
-0.03991
+0.05103
 </td>
 <td style="text-align:right;">
-0.05050
+0.03865
 </td>
 <td style="text-align:right;">
-0.08641
-</td>
-<td style="text-align:right;">
-0.08877
+0.04269
 </td>
 </tr>
 <tr>
@@ -2985,19 +2960,16 @@ growth.Evaluation
 0.12500
 </td>
 <td style="text-align:right;">
-0.11884
+0.10082
 </td>
 <td style="text-align:right;">
-0.12142
+0.16730
 </td>
 <td style="text-align:right;">
-0.12000
+0.12892
 </td>
 <td style="text-align:right;">
-0.20379
-</td>
-<td style="text-align:right;">
-0.20415
+0.13578
 </td>
 </tr>
 <tr>
@@ -3008,19 +2980,16 @@ growth.Evaluation
 0.21990
 </td>
 <td style="text-align:right;">
-0.21843
+0.20508
 </td>
 <td style="text-align:right;">
-0.21527
+0.26120
 </td>
 <td style="text-align:right;">
-0.19241
+0.28612
 </td>
 <td style="text-align:right;">
-0.35346
-</td>
-<td style="text-align:right;">
-0.36086
+0.21855
 </td>
 </tr>
 <tr>
@@ -3031,19 +3000,16 @@ growth.Evaluation
 0.32996
 </td>
 <td style="text-align:right;">
-0.32890
+0.30770
 </td>
 <td style="text-align:right;">
-0.34216
+0.36782
 </td>
 <td style="text-align:right;">
-0.27199
+0.41926
 </td>
 <td style="text-align:right;">
-0.52346
-</td>
-<td style="text-align:right;">
-0.58793
+0.33855
 </td>
 </tr>
 <tr>
@@ -3054,19 +3020,16 @@ growth.Evaluation
 0.67227
 </td>
 <td style="text-align:right;">
-0.59707
+0.69148
 </td>
 <td style="text-align:right;">
-0.71914
+0.69883
 </td>
 <td style="text-align:right;">
-0.50707
+0.75557
 </td>
 <td style="text-align:right;">
-1.08479
-</td>
-<td style="text-align:right;">
-1.13670
+0.65745
 </td>
 </tr>
 <tr>
@@ -3077,1595 +3040,320 @@ growth.Evaluation
 2.06434
 </td>
 <td style="text-align:right;">
-2.81922
+2.62466
 </td>
 <td style="text-align:right;">
-2.70664
+2.49509
 </td>
 <td style="text-align:right;">
-1.94395
+2.45735
 </td>
 <td style="text-align:right;">
-4.02188
+2.61791
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+99.9%
 </td>
 <td style="text-align:right;">
-3.88606
+7.35764
+</td>
+<td style="text-align:right;">
+7.07053
+</td>
+<td style="text-align:right;">
+6.28001
+</td>
+<td style="text-align:right;">
+7.57556
+</td>
+<td style="text-align:right;">
+6.44912
 </td>
 </tr>
 </tbody>
 </table>
-</div>
-<div class="section level4">
-<h4 id="computation-times-2">Computation times<a class="anchor" aria-label="anchor" href="#computation-times-2"></a>
-</h4>
+<p><em>Percentiles (evaluation period)</em></p>
 <table class="table table" style="margin-left: auto; margin-right: auto;">
 <thead><tr>
 <th style="text-align:left;">
-medfateland_ver
-</th>
-<th style="text-align:left;">
-medfate_ver
-</th>
-<th style="text-align:left;">
-watershed
-</th>
-<th style="text-align:left;">
-model
-</th>
-<th style="text-align:left;">
-transpirationMode
-</th>
-<th style="text-align:left;">
-soilDomains
-</th>
-<th style="text-align:left;">
-rhizosphereOverlap
-</th>
-<th style="text-align:left;">
-input
 </th>
 <th style="text-align:right;">
-days
+Obs
 </th>
 <th style="text-align:right;">
-Elapsed_time_sec
+spwb.kge.
+</th>
+<th style="text-align:right;">
+spwb.kge_nse_log.
+</th>
+<th style="text-align:right;">
+growth.kge.
+</th>
+<th style="text-align:right;">
+growth.kge_nse_log.
 </th>
 </tr></thead>
 <tbody>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
+0.1%
 </td>
 <td style="text-align:right;">
-30
+0.00000
 </td>
 <td style="text-align:right;">
-4.127
+0.00000
+</td>
+<td style="text-align:right;">
+0.00633
+</td>
+<td style="text-align:right;">
+0.00000
+</td>
+<td style="text-align:right;">
+0.00679
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
+1%
 </td>
 <td style="text-align:right;">
-30
+0.00000
 </td>
 <td style="text-align:right;">
-3.971
+0.00000
+</td>
+<td style="text-align:right;">
+0.00881
+</td>
+<td style="text-align:right;">
+0.00000
+</td>
+<td style="text-align:right;">
+0.01340
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
+5%
 </td>
 <td style="text-align:right;">
-30
+0.00000
 </td>
 <td style="text-align:right;">
-4.407
+0.00021
+</td>
+<td style="text-align:right;">
+0.02300
+</td>
+<td style="text-align:right;">
+0.00185
+</td>
+<td style="text-align:right;">
+0.02133
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
+10%
 </td>
 <td style="text-align:right;">
-30
+0.00731
 </td>
 <td style="text-align:right;">
-4.526
+0.00237
+</td>
+<td style="text-align:right;">
+0.03340
+</td>
+<td style="text-align:right;">
+0.00616
+</td>
+<td style="text-align:right;">
+0.02787
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
+15%
 </td>
 <td style="text-align:right;">
-30
+0.01500
 </td>
 <td style="text-align:right;">
-4.718
+0.00701
+</td>
+<td style="text-align:right;">
+0.04213
+</td>
+<td style="text-align:right;">
+0.01243
+</td>
+<td style="text-align:right;">
+0.03273
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
+25%
 </td>
 <td style="text-align:right;">
-30
+0.02500
 </td>
 <td style="text-align:right;">
-4.825
+0.02431
+</td>
+<td style="text-align:right;">
+0.06478
+</td>
+<td style="text-align:right;">
+0.03823
+</td>
+<td style="text-align:right;">
+0.04924
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
+50%
 </td>
 <td style="text-align:right;">
-30
+0.05050
 </td>
 <td style="text-align:right;">
-4.446
+0.06048
+</td>
+<td style="text-align:right;">
+0.12122
+</td>
+<td style="text-align:right;">
+0.09786
+</td>
+<td style="text-align:right;">
+0.11998
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
+75%
 </td>
 <td style="text-align:right;">
-30
+0.12000
 </td>
 <td style="text-align:right;">
-4.675
+0.23345
+</td>
+<td style="text-align:right;">
+0.29521
+</td>
+<td style="text-align:right;">
+0.31015
+</td>
+<td style="text-align:right;">
+0.24250
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
+85%
 </td>
 <td style="text-align:right;">
-30
+0.19241
 </td>
 <td style="text-align:right;">
-13.869
+0.40080
+</td>
+<td style="text-align:right;">
+0.47754
+</td>
+<td style="text-align:right;">
+0.50298
+</td>
+<td style="text-align:right;">
+0.41853
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
+90%
 </td>
 <td style="text-align:right;">
-30
+0.27199
 </td>
 <td style="text-align:right;">
-15.710
+0.63235
+</td>
+<td style="text-align:right;">
+0.70107
+</td>
+<td style="text-align:right;">
+0.72070
+</td>
+<td style="text-align:right;">
+0.61766
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
+95%
 </td>
 <td style="text-align:right;">
-30
+0.50707
 </td>
 <td style="text-align:right;">
-20.953
+1.28423
+</td>
+<td style="text-align:right;">
+1.27297
+</td>
+<td style="text-align:right;">
+1.29264
+</td>
+<td style="text-align:right;">
+1.21657
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
+99%
 </td>
 <td style="text-align:right;">
-30
+1.94395
 </td>
 <td style="text-align:right;">
-23.457
+4.77785
+</td>
+<td style="text-align:right;">
+3.92549
+</td>
+<td style="text-align:right;">
+3.74379
+</td>
+<td style="text-align:right;">
+3.77179
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-3.0.1
+99.9%
 </td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-18.773
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-18.985
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-98.253
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-98.448
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-152.710
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-152.636
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-19.123
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-19.406
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-156.816
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-159.049
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-305.405
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-spwb
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-310.397
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-4.575
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-4.557
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-5.753
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-5.882
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-6.723
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-6.524
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-5.168
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-5.725
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-15.585
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-17.356
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-23.124
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Granier
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-25.805
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-54.677
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-54.864
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-421.179
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-422.184
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-657.263
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-total
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-657.151
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-55.108
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-dominant species
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-55.465
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-479.278
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-size classes
-</td>
 <td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-480.236
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
+9.93253
 </td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-single
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
-</td>
 <td style="text-align:right;">
-30
+14.34004
 </td>
 <td style="text-align:right;">
-824.497
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-3.0.1
-</td>
-<td style="text-align:left;">
-5.2.1
-</td>
-<td style="text-align:left;">
-siurana
-</td>
-<td style="text-align:left;">
-growth
-</td>
-<td style="text-align:left;">
-Sureau
-</td>
-<td style="text-align:left;">
-dual
-</td>
-<td style="text-align:left;">
-partial
-</td>
-<td style="text-align:left;">
-original inventory
+13.05639
 </td>
 <td style="text-align:right;">
-30
+14.26009
 </td>
 <td style="text-align:right;">
-875.495
+12.04884
 </td>
 </tr>
 </tbody>
