@@ -162,3 +162,61 @@ test_that("Can simulate with fordyn over landscape when wildland cells have no c
 #   expect_s3_class(growth_land(r, yws_growth, meteo = interpolator, summary_frequency = "month",
 #                               SpParams = SpParamsMED, progress = FALSE), "growth_land")
 # })
+
+test_that("Leaf area of cut trees and shrub density are reduced by management in fordyn_land",{
+  skip_on_cran()
+  f <- emptyforest(ntree = 2, nshrub = 1)
+  f$treeData$Species <- "Quercus ilex"
+  f$treeData$DBH <- c(10, 20)
+  f$treeData$Height <- c(600, 850)
+  f$treeData$N <- c(600, 200)
+  f$shrubData$Species <- "Erica multiflora"
+  f$shrubData$Cover <- 30
+  f$shrubData$Height <- 80
+  f$treeData$Z50 <- f$shrubData$Z50 <- 300
+  f$treeData$Z95 <- f$shrubData$Z95 <- 1500
+  yws_man <- yws[1:3,]
+  cell <- which(yws_man$land_cover_type=="wildland")
+  yws_man$management_arguments <- vector("list", nrow(yws_man))
+  for(i in cell) {
+    yws_man$forest[[i]] <- f
+    # Single intervention at the end of the first year
+    args <- defaultManagementArguments()
+    args$type <- "irregular"
+    args$targetTreeSpecies <- "all"
+    args$thinning <- "systematic"
+    args$thinningMetric <- "BA"
+    args$thinningThreshold <- 1
+    args$thinningPerc <- 50
+    args$minThinningInterval <- 1000
+    args$yearsSinceThinning <- 1000
+    args$understoryMaximumCover <- 5
+    yws_man$management_arguments[[i]] <- args
+  }
+  # Last days of one year and first days of the following one
+  meteo <- rbind(examplemeteo[356:365,], examplemeteo[1:10,])
+  meteo$dates <- seq(as.Date("2001-12-22"), as.Date("2002-01-10"), by = "day")
+  control <- defaultControl()
+  control$allowRecruitment <- FALSE
+  control$allowResprouting <- FALSE
+  above <- function(days, management_function) {
+    g <- fordyn_land(r, yws_man, meteo = meteo[days,], SpParams = SpParamsMED, local_control = control,
+                     dispersal_control = NULL, management_function = management_function, progress = FALSE)
+    g$sf$state[[cell[1]]]$above
+  }
+  uncut <- above(1:10, NULL)
+  cut <- above(1:10, defaultManagementFunction)
+  isTree <- is.na(uncut$Cover)
+  expect_equal(sum(isTree), 2)
+  prop <- cut$N/uncut$N
+  expect_equal(prop[isTree], c(0.5, 0.5), tolerance = 0.01)
+  expect_equal(prop[!isTree], cut$Cover[!isTree]/uncut$Cover[!isTree])
+  expect_equal(cut$Cover[!isTree], 5)
+  # Leaf area per individual does not change
+  expect_equal(cut$LAI_live, uncut$LAI_live*prop)
+  expect_equal(cut$LAI_expanded, uncut$LAI_expanded*prop)
+  # Shrub cover is not recovered, and tree leaf area remains lower, at the beginning of next year
+  cut_next <- above(1:20, defaultManagementFunction)
+  expect_lt(cut_next$Cover[!isTree], 5.5)
+  expect_lt(sum(cut_next$LAI_expanded[isTree]), 0.6*sum(uncut$LAI_expanded[isTree]))
+})

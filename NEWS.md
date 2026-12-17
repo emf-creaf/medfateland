@@ -4,6 +4,8 @@
 * Incorporation of mean soil porosity in interflow calculations
 * Improvement of function update_landscape() to control updated columns
 * Bug correction: plantation in fordyn_land
+* Bug correction: leaf area of cut trees is now removed in fordyn_land
+* Bug correction: shrub clearing in fordyn_land now reduces shrub density and leaf area in addition to cover, so that cover is not recovered the following year
 * Bug correction: spwb-initialized objects in fordyn_spatial
 
 # medfateland 3.0.0
