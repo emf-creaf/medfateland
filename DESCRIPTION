@@ -1,8 +1,8 @@
 Package: medfateland
 Type: Package
 Title: Mediterranean Landscape Simulation
-Version: 3.0.1
-Date: 2026-11-16
+Version: 3.0.2
+Date: 2026-12-29
 Authors@R: c(
 	person('Miquel', 'De Cáceres', role=c('aut','cre'),
 	email='miquelcaceres@gmail.com'),
@@ -50,4 +50,4 @@ NeedsCompilation: yes
 LazyData: true
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

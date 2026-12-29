@@ -4,6 +4,7 @@
 ^NEWS\.md$
 ^README\.md$
 ^README\.Rmd$
+^CLAUDE\.md$
 ^data-raw/*$
 ^modeltests/*$
 ^docs/*$

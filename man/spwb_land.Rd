@@ -117,7 +117,7 @@ parameter \code{soilDomains} is set to \code{"single"}, meaning a single-domain 
 \item{watershed_control}{A list of watershed control parameters (see \code{\link{default_watershed_control}}). Importantly, the sub-model used
 for lateral water flows - either \enc{Francés}{Frances} et al. (2007) or \enc{Caviedes-Voullième}{Caviedes-Voullieme} et al. (2023) - is specified there.}
 
-\item{parallelize}{Boolean flag to try parallelization (only works with subwatersheds, see details).}
+\item{parallelize}{Boolean flag to try parallelization of state initialization and, if subwatersheds are defined, of simulations (see details).}
 
 \item{num_cores}{Integer with the number of cores to be used for parallel computation (by default it will use all clusters minus one).}
 
@@ -207,7 +207,7 @@ distributed hydrological model.
 When running \code{fordyn_land}, the input 'sf' object has to be in a Universal Transverse Mercator (UTM) coordinate system (or any other projection using meters as length unit)
 for appropriate behavior of dispersal sub-model.
 
-Due to the large communication overload, parallel computation is only allowed for TETIS in combination with definition of subwatersheds (see flag of TETIS parameters in \code{\link{default_watershed_control}}).
+Due to the large communication overload, parallel computation of simulations is only allowed for TETIS in combination with definition of subwatersheds (see flag of TETIS parameters in \code{\link{default_watershed_control}}).
 
 When dealing with large data sets, weather data included in the 'sf' object will likely be very data hungry. In those cases, it is
 recommended to resort on weather interpolation (see \code{\link{spwb_spatial}}). Weather interpolation can be done using a coarser resolution

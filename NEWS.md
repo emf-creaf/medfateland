@@ -1,3 +1,7 @@
+# medfateland 3.0.2
+* New parameters 'parallelize', 'num_cores' and 'chunk_size' in function initialize_landscape(). Parallelization is also used for initialization in *_land functions if requested.
+* Bug correction: root depth parameters (Z50, Z95) of planted shrubs in fordyn_land
+
 # medfateland 3.0.1
 * Allows parsing deadwood if present in forestable data
 * Default rhizosphereOverlap set to total in watershed simulations

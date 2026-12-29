@@ -880,7 +880,8 @@
   if(header_footer) cli::cli_h2("INITIALISATION")
   
   y <- initialize_landscape(y, SpParams = SpParams, local_control = local_control, 
-                            model = local_model, replace = FALSE, progress = progress)
+                            model = local_model, replace = FALSE, progress = progress,
+                            parallelize = parallelize, num_cores = num_cores)
 
 
   if(watershed_model =="serghei") {
@@ -1137,7 +1138,7 @@
 #'                          for lateral water flows - either \enc{Francés}{Frances} et al. (2007) or \enc{Caviedes-Voullième}{Caviedes-Voullieme} et al. (2023) - is specified there.
 #' @param management_function A function that implements forest management actions (see \code{\link[medfate]{fordyn}}).
 #' of such lists, one per spatial unit.
-#' @param parallelize Boolean flag to try parallelization (only works with subwatersheds, see details).
+#' @param parallelize Boolean flag to try parallelization of state initialization and, if subwatersheds are defined, of simulations (see details).
 #' @param num_cores Integer with the number of cores to be used for parallel computation (by default it will use all clusters minus one).
 #' @param progress Boolean flag to display progress information for simulations.
 #'  
@@ -1204,7 +1205,7 @@
 #' When running \code{fordyn_land}, the input 'sf' object has to be in a Universal Transverse Mercator (UTM) coordinate system (or any other projection using meters as length unit)
 #' for appropriate behavior of dispersal sub-model.
 #'
-#' Due to the large communication overload, parallel computation is only allowed for TETIS in combination with definition of subwatersheds (see flag of TETIS parameters in \code{\link{default_watershed_control}}).
+#' Due to the large communication overload, parallel computation of simulations is only allowed for TETIS in combination with definition of subwatersheds (see flag of TETIS parameters in \code{\link{default_watershed_control}}).
 #' 
 #' When dealing with large data sets, weather data included in the 'sf' object will likely be very data hungry. In those cases, it is 
 #' recommended to resort on weather interpolation (see \code{\link{spwb_spatial}}). Weather interpolation can be done using a coarser resolution
@@ -1475,7 +1476,8 @@ fordyn_land <- function(r, sf, SpParams, meteo = NULL, dates = NULL,
       sf$forest[[i]] <- forest
     }
   }
-  sf <- initialize_landscape(sf, SpParams, local_control = local_control, model = "growth", progress = progress)
+  sf <- initialize_landscape(sf, SpParams, local_control = local_control, model = "growth", progress = progress,
+                             parallelize = parallelize, num_cores = num_cores)
   
   LandscapeBalance <- NULL 
   SoilLandscapeBalance <- NULL
@@ -1645,8 +1647,8 @@ fordyn_land <- function(r, sf, SpParams, meteo = NULL, dates = NULL,
             }
             if(nrow(planted_forest$shrubData)>0) {
               for(j in 1:nrow(planted_forest$shrubData)) {
-                planted_forest$shrubData$Z50[j] <- species_parameter(planted_forest$shrubData$Species[j], SpParams,"Z95")
-                planted_forest$shrubData$Z95[j] <- exp(log(planted_forest$shrubData$Z95[j])/1.4)
+                planted_forest$shrubData$Z95[j] <- species_parameter(planted_forest$shrubData$Species[j], SpParams,"Z95")
+                planted_forest$shrubData$Z50[j] <- exp(log(planted_forest$shrubData$Z95[j])/1.4)
               }
             }
           

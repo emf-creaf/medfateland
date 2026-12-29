@@ -13,6 +13,9 @@ initialize_landscape(
   merge_shrubs = FALSE,
   reduce_to_dominant = FALSE,
   replace = FALSE,
+  parallelize = FALSE,
+  num_cores = detectCores() - 1,
+  chunk_size = NULL,
   progress = TRUE
 )
 }
@@ -42,6 +45,12 @@ See function \code{\link[medfate]{forest_reduceToDominant}}.}
 
 \item{replace}{Boolean flag to replace existing initialized states}
 
+\item{parallelize}{Boolean flag to try parallelization of the creation of state objects (see details).}
+
+\item{num_cores}{Integer with the number of cores to be used for parallel computation (by default it will use all cores minus one).}
+
+\item{chunk_size}{Integer indicating the size of chunks to be sent to different processes (by default, chunks are defined so that each core processes around four of them).}
+
 \item{progress}{Boolean flag to display progress information.}
 }
 \value{
@@ -57,6 +66,9 @@ Initialization is normally dealt automatically when calling simulation functions
 
 Options \code{merge_shrubs}, \code{merge_trees} and \code{reduce_to_dominant} have been implemented to allow simplification of forests during watershed simulations
 where focus is on runoff (e.g. calibration of watershed parameters or burnin periods). Elements identified as \code{result_cell} will not be simplified.
+
+Parallelization is only advantageous when a large number of state objects (e.g. several hundreds) has to be created, because launching the parallel processes
+takes some seconds. Results are the same with or without parallelization.
 
 IMPORTANT: the control options in \code{local_control} will have a strong effect on computation time for watershed simulations  (e.g. \code{\link{spwb_land}})
 }

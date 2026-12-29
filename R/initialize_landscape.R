@@ -1,3 +1,28 @@
+# Creates the state object of a single stand (called serially or from parallel workers)
+.f_initialize <- function(xi, SpParams, local_control, model,
+                          merge_trees = FALSE, merge_shrubs = FALSE, reduce_to_dominant = FALSE) {
+  if(xi$land_cover_type %in% c("rock", "artificial", "water")) {
+    return(medfate:::.nswbInput(xi$land_cover_type, xi$snowpack))
+  }
+  local_control_i <- xi$local_control
+  if(is.null(local_control_i)) local_control_i <- local_control
+  s <- xi$soil
+  if(inherits(s, "data.frame")) {
+    s <- medfate::soil(s, VG_PTF = local_control$VG_PTF)
+  }
+  if(xi$land_cover_type == "agriculture") {
+    return(medfate::aspwbInput(crop_factor = xi$crop_factor, control = local_control_i, soil = s))
+  }
+  f <- xi$forest
+  if(!xi$result_cell) { # Result cells are not simplified
+    if(merge_trees) f <- medfate::forest_mergeTrees(f)
+    if(merge_shrubs) f <- medfate::forest_mergeShrubs(f)
+    if(reduce_to_dominant) f <- medfate::forest_reduceToDominant(f, SpParams)
+  }
+  if(model == "spwb") return(medfate::spwbInput(f, s, SpParams, local_control_i))
+  return(medfate::growthInput(f, s, SpParams, local_control_i))
+}
+
 #' Initialization of model inputs for spatially-distributed forest stands
 #' 
 #' Initializes state for local models \code{\link[medfate]{spwb}} or \code{\link[medfate]{growth}}. 
@@ -19,6 +44,9 @@
 #' @param reduce_to_dominant Boolean flag to simplify forest to the tree and shrub cohorts with largest leaf area index. The leaf area index of the whole tree (respectively, shrub) layer will be attributed to the selected cohort.
 #'                 See function \code{\link[medfate]{forest_reduceToDominant}}. 
 #' @param replace Boolean flag to replace existing initialized states
+#' @param parallelize Boolean flag to try parallelization of the creation of state objects (see details).
+#' @param num_cores Integer with the number of cores to be used for parallel computation (by default it will use all cores minus one).
+#' @param chunk_size Integer indicating the size of chunks to be sent to different processes (by default, chunks are defined so that each core processes around four of them).
 #' @param progress Boolean flag to display progress information.
 #' 
 #' @returns Replaces or adds column 'state' whose elements are \code{\link[medfate]{spwbInput}} or \code{\link[medfate]{growthInput}} objects 
@@ -30,6 +58,9 @@
 #' 
 #' Options \code{merge_shrubs}, \code{merge_trees} and \code{reduce_to_dominant} have been implemented to allow simplification of forests during watershed simulations 
 #' where focus is on runoff (e.g. calibration of watershed parameters or burnin periods). Elements identified as \code{result_cell} will not be simplified.
+#' 
+#' Parallelization is only advantageous when a large number of state objects (e.g. several hundreds) has to be created, because launching the parallel processes 
+#' takes some seconds. Results are the same with or without parallelization.
 #' 
 #' IMPORTANT: the control options in \code{local_control} will have a strong effect on computation time for watershed simulations  (e.g. \code{\link{spwb_land}})
 #' 
@@ -65,7 +96,9 @@ initialize_landscape<- function(x, SpParams, local_control, model = "spwb",
                                 merge_trees = FALSE,
                                 merge_shrubs = FALSE,
                                 reduce_to_dominant = FALSE, 
-                                replace = FALSE, progress = TRUE) {
+                                replace = FALSE,
+                                parallelize = FALSE, num_cores = detectCores()-1, chunk_size = NULL,
+                                progress = TRUE) {
   match.arg(model, c("spwb", "growth"))
   if(!inherits(x, "sf")) cli::cli_abort("'x' has to be an object of class 'sf'.")
   if(!("forest" %in% names(x))) cli::cli_abort("Column 'forest' must be defined.")
@@ -171,59 +204,62 @@ initialize_landscape<- function(x, SpParams, local_control, model = "spwb",
     }
     w_init = which(init)
     if(length(w_init)>0) {
-      if(progress) { 
-        cli::cli_progress_step(paste0("Creating ", length(w_init), " state objects for model '", model, "'."))
-        cli::cli_progress_bar(name = "Stands", total = n)
-      }
+      # Check soils and assemble the information needed for each stand
+      XI <- vector("list", length(w_init))
       for(w in 1:length(w_init)) {
-        i = w_init[w]
-        s = soillist[[i]]
-        local_control_i <- NULL
-        if("local_control" %in% names(x)) {
-          if(!is.null(x$local_control[[i]])) {
-            if(inherits(x$local_control[[i]], "list")) local_control_i <- x$local_control[[i]]
-          }
-        }
-        if(is.null(local_control_i)) local_control_i <- local_control
+        i <- w_init[w]
+        s <- soillist[[i]]
         if(any(is.na(s$clay))) cli::cli_abort(paste0("Missing 'clay' values in soil #", i, ". Please correct."))
         if(any(is.na(s$sand))) cli::cli_abort(paste0("Missing 'sand' values in soil #", i, ". Please correct."))
         if(any(is.na(s$bd))) cli::cli_abort(paste0("Missing 'bd' values in soil #", i, ". Please correct."))
         if(any(is.na(s$rfc))) cli::cli_abort(paste0("Missing 'rfc' values in soil #", i, ". Please correct."))
-        if(inherits(s, "data.frame")) {
-          s <- soil(s, VG_PTF = local_control$VG_PTF)
+        local_control_i <- NULL
+        if("local_control" %in% names(x)) {
+          if(inherits(x$local_control[[i]], "list")) local_control_i <- x$local_control[[i]]
         }
-        
-        if(landcover[i] == "wildland") {
-          f <- forestlist[[i]]
-          if(inherits(f, "forest") && inherits(s, "soil")) {
-            if(merge_trees && (!result_cell[i]))  {
-              f <- medfate::forest_mergeTrees(f)
-            }
-            if(merge_shrubs && (!result_cell[i]))  {
-              f <- medfate::forest_mergeShrubs(f)
-            }
-            if(reduce_to_dominant && (!result_cell[i])) {
-              f <- medfate::forest_reduceToDominant(f, SpParams)
-            }
-            if(model=="spwb") {
-              xlist[[i]] <- medfate::spwbInput(f, s, SpParams, local_control_i)
-            } else if(model=="growth") {
-              xlist[[i]] <- medfate::growthInput(f, s, SpParams, local_control_i)
-            }
-            soil_domains[i] <- local_control_i$soilDomains
-            transp_mode[i] <- local_control_i$transpirationMode
-            rhizo_overlap[i] <- local_control_i$rhizosphereOverlap
-            
-          }
-        } else if(landcover[i] == "agriculture") {
-          xlist[[i]] <- medfate::aspwbInput(crop_factor = cropfactor[i], control = local_control_i, soil = s)
+        XI[[w]] <- list(land_cover_type = landcover[i],
+                        forest = forestlist[[i]], soil = s,
+                        crop_factor = cropfactor[i], snowpack = snowpack[i],
+                        result_cell = result_cell[i],
+                        local_control = local_control_i)
+        if(landcover[i] %in% c("wildland", "agriculture")) {
+          if(is.null(local_control_i)) local_control_i <- local_control
           soil_domains[i] <- local_control_i$soilDomains
           transp_mode[i] <- local_control_i$transpirationMode
           rhizo_overlap[i] <- local_control_i$rhizosphereOverlap
-        } else if(landcover[i] %in% c("rock", "artificial", "water")) {
-          xlist[[i]] <- medfate:::.nswbInput(landcover[i], snowpack[i])
         }
-        if(progress) cli::cli_progress_update()
+      }
+      # Only cells with soil are worth processing in parallel
+      w_parallel <- integer(0)
+      if(parallelize) {
+        w_parallel <- which(landcover[w_init] %in% c("wildland", "agriculture"))
+        num_cores <- min(num_cores, length(w_parallel))
+        if(num_cores < 2) w_parallel <- integer(0)
+      }
+      if(length(w_parallel)>0) {
+        if(is.null(chunk_size)) chunk_size <- max(1, floor(length(w_parallel)/(4*num_cores)))
+        if(progress) cli::cli_progress_step(paste0("Creating ", length(w_init), " state objects for model '", model, "' (cores = ", num_cores, "; chunk size = ", chunk_size,")."))
+        cl <- parallel::makeCluster(num_cores)
+        tryCatch({
+          xlist[w_init[w_parallel]] <- parallel::parLapplyLB(cl, XI[w_parallel], .f_initialize,
+                                                             SpParams = SpParams, local_control = local_control, model = model,
+                                                             merge_trees = merge_trees, merge_shrubs = merge_shrubs,
+                                                             reduce_to_dominant = reduce_to_dominant,
+                                                             chunk.size = chunk_size)
+        },
+        finally = {
+          parallel::stopCluster(cl)
+        })
+      } else if(progress) {
+        cli::cli_progress_step(paste0("Creating ", length(w_init), " state objects for model '", model, "'."))
+        cli::cli_progress_bar(name = "Stands", total = n)
+      }
+      for(w in setdiff(seq_along(w_init), w_parallel)) {
+        xlist[[w_init[w]]] <- .f_initialize(XI[[w]], 
+                                            SpParams = SpParams, local_control = local_control, model = model,
+                                            merge_trees = merge_trees, merge_shrubs = merge_shrubs,
+                                            reduce_to_dominant = reduce_to_dominant)
+        if(progress && length(w_parallel)==0) cli::cli_progress_update()
       }
       if(progress) cli::cli_progress_done()
     } else {

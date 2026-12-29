@@ -34,3 +34,38 @@ test_that("Can build from forestables",{
   expect_s3_class(parse_forestable(ifn4_example_deadwood[1:4,], keepUnfilteredCopy = TRUE), "sf")
 })
 
+
+test_that("Parallel and serial initialization give the same result",{
+  testthat::skip_on_cran()
+  data("example_watershed")
+  data("SpParamsMED")
+  x <- example_watershed
+  x$crop_factor <- NA
+  x$crop_factor[x$land_cover_type=="agriculture"] <- 0.75
+  x$result_cell <- FALSE
+  x$result_cell[c(3,6,9)] <- TRUE
+  for(model in c("spwb", "growth")) {
+    for(reduce in c(FALSE, TRUE)) {
+      serial <- initialize_landscape(x, SpParams = SpParamsMED, local_control = defaultControl(),
+                                     model = model, reduce_to_dominant = reduce, progress = FALSE)
+      parallel <- initialize_landscape(x, SpParams = SpParamsMED, local_control = defaultControl(),
+                                       model = model, reduce_to_dominant = reduce, progress = FALSE,
+                                       parallelize = TRUE, num_cores = 2)
+      expect_identical(parallel$state, serial$state)
+    }
+  }
+})
+
+test_that("Missing soil values are reported when initializing",{
+  data("example_watershed")
+  data("SpParamsMED")
+  x <- example_watershed
+  x$crop_factor <- 0.75
+  i <- which(x$land_cover_type=="wildland")[2]
+  x$soil[[i]]$clay[1] <- NA
+  for(parallelize in c(FALSE, TRUE)) {
+    expect_error(initialize_landscape(x, SpParams = SpParamsMED, local_control = defaultControl(), progress = FALSE,
+                                      parallelize = parallelize, num_cores = 2),
+                 paste0("soil #", i))
+  }
+})
