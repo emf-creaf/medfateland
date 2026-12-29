@@ -1,6 +1,10 @@
 # medfateland 3.0.2
 * New parameters 'parallelize', 'num_cores' and 'chunk_size' in function initialize_landscape(). Parallelization is also used for initialization in *_land functions if requested.
+* Initialization of missing state objects is also parallelized in '*_spatial' and '*_spatial_day' functions, and in fordyn_scenario(), if requested.
 * Bug correction: root depth parameters (Z50, Z95) of planted shrubs in fordyn_land
+* Bug correction: updated state objects are now returned by *_spatial_day functions when using parallelization
+* Bug correction: *_spatial_day functions no longer fail when some elements cannot be simulated (e.g. rock)
+* Bug correction: control parameter 'VG_PTF' is now used in '*_spatial' and '*_spatial_day' functions when soils are data frames
 
 # medfateland 3.0.1
 * Allows parsing deadwood if present in forestable data

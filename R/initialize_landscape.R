@@ -23,6 +23,31 @@
   return(medfate::growthInput(f, s, SpParams, local_control_i))
 }
 
+# Creates the state objects of a list of stands, using cluster 'cl' if supplied
+.create_states <- function(XI, cl = NULL, chunk_size = NULL,
+                           SpParams, local_control, model,
+                           merge_trees = FALSE, merge_shrubs = FALSE, reduce_to_dominant = FALSE,
+                           progress_update = NULL) {
+  if(!is.null(cl) && length(XI) > 1) {
+    # Several chunks per process, because cost depends on the number of plant cohorts
+    if(is.null(chunk_size)) chunk_size <- max(1, floor(length(XI)/(4*length(cl))))
+    return(parallel::parLapplyLB(cl, XI, .f_initialize,
+                                 SpParams = SpParams, local_control = local_control, model = model,
+                                 merge_trees = merge_trees, merge_shrubs = merge_shrubs,
+                                 reduce_to_dominant = reduce_to_dominant,
+                                 chunk.size = chunk_size))
+  }
+  states <- vector("list", length(XI))
+  for(w in seq_along(XI)) {
+    states[[w]] <- .f_initialize(XI[[w]],
+                                 SpParams = SpParams, local_control = local_control, model = model,
+                                 merge_trees = merge_trees, merge_shrubs = merge_shrubs,
+                                 reduce_to_dominant = reduce_to_dominant)
+    if(!is.null(progress_update)) progress_update()
+  }
+  return(states)
+}
+
 #' Initialization of model inputs for spatially-distributed forest stands
 #' 
 #' Initializes state for local models \code{\link[medfate]{spwb}} or \code{\link[medfate]{growth}}. 
@@ -237,29 +262,31 @@ initialize_landscape<- function(x, SpParams, local_control, model = "spwb",
         if(num_cores < 2) w_parallel <- integer(0)
       }
       if(length(w_parallel)>0) {
-        if(is.null(chunk_size)) chunk_size <- max(1, floor(length(w_parallel)/(4*num_cores)))
-        if(progress) cli::cli_progress_step(paste0("Creating ", length(w_init), " state objects for model '", model, "' (cores = ", num_cores, "; chunk size = ", chunk_size,")."))
+        if(progress) cli::cli_progress_step(paste0("Creating ", length(w_init), " state objects for model '", model, "' (cores = ", num_cores, ")."))
         cl <- parallel::makeCluster(num_cores)
         tryCatch({
-          xlist[w_init[w_parallel]] <- parallel::parLapplyLB(cl, XI[w_parallel], .f_initialize,
-                                                             SpParams = SpParams, local_control = local_control, model = model,
-                                                             merge_trees = merge_trees, merge_shrubs = merge_shrubs,
-                                                             reduce_to_dominant = reduce_to_dominant,
-                                                             chunk.size = chunk_size)
+          xlist[w_init[w_parallel]] <- .create_states(XI[w_parallel], cl = cl, chunk_size = chunk_size,
+                                                      SpParams = SpParams, local_control = local_control, model = model,
+                                                      merge_trees = merge_trees, merge_shrubs = merge_shrubs,
+                                                      reduce_to_dominant = reduce_to_dominant)
         },
         finally = {
           parallel::stopCluster(cl)
         })
-      } else if(progress) {
-        cli::cli_progress_step(paste0("Creating ", length(w_init), " state objects for model '", model, "'."))
-        cli::cli_progress_bar(name = "Stands", total = n)
-      }
-      for(w in setdiff(seq_along(w_init), w_parallel)) {
-        xlist[[w_init[w]]] <- .f_initialize(XI[[w]], 
-                                            SpParams = SpParams, local_control = local_control, model = model,
-                                            merge_trees = merge_trees, merge_shrubs = merge_shrubs,
-                                            reduce_to_dominant = reduce_to_dominant)
-        if(progress && length(w_parallel)==0) cli::cli_progress_update()
+      } 
+      w_serial <- setdiff(seq_along(w_init), w_parallel)
+      if(length(w_serial)>0) {
+        progress_update <- NULL
+        if(progress && length(w_parallel)==0) {
+          cli::cli_progress_step(paste0("Creating ", length(w_init), " state objects for model '", model, "'."))
+          pb <- cli::cli_progress_bar(name = "Stands", total = n)
+          progress_update <- function() cli::cli_progress_update(id = pb)
+        }
+        xlist[w_init[w_serial]] <- .create_states(XI[w_serial],
+                                                  SpParams = SpParams, local_control = local_control, model = model,
+                                                  merge_trees = merge_trees, merge_shrubs = merge_shrubs,
+                                                  reduce_to_dominant = reduce_to_dominant,
+                                                  progress_update = progress_update)
       }
       if(progress) cli::cli_progress_done()
     } else {

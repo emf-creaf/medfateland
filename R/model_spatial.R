@@ -126,7 +126,7 @@
     } 
   } else if(model=="fordyn") {
     if(inherits(s, "data.frame")) {
-      s <- soil(s)
+      s <- soil(s, VG_PTF = local_control$VG_PTF)
     }
     if(inherits(f, "forest") && inherits(s, "soil")) {
       mf <- management_function
@@ -358,6 +358,15 @@
   forestlist_out = vector("list",n)
   managementlist_out = vector("list",n)
 
+  # The same cluster is used for initialization and simulations
+  cl <- NULL
+  if(parallelize) {
+    num_cores <- min(num_cores, n)
+    if(progress) cli::cli_progress_step(paste0("Launching ", num_cores, " parallel processes"))
+    cl <- parallel::makeCluster(num_cores)
+    on.exit(if(!is.null(cl)) parallel::stopCluster(cl), add = TRUE)
+  }
+
   if(model %in% c("spwb", "growth", "fordyn")) {
     init<-rep(FALSE, n)
     for(i in 1:n) {
@@ -381,34 +390,22 @@
       if(progress) { 
         cli::cli_progress_step(paste0("Creating ", length(w_init), " input objects for model '", model, "'"))
       }
+      XI_init <- vector("list", length(w_init))
       for(w in 1:length(w_init)) {
-        i = w_init[w]
-        s = soillist[[i]]
+        i <- w_init[w]
         local_control_i <- NULL
         if("local_control" %in% names(y)) {
-          if(!is.null(y$local_control[[i]])) {
-            if(inherits(y$local_control[[i]], "list")) local_control_i <- y$local_control[[i]]
-          }
+          if(inherits(y$local_control[[i]], "list")) local_control_i <- y$local_control[[i]]
         }
-        if(is.null(local_control_i)) local_control_i <- local_control
-        local_control_i$verbose <- local_verbose
-        
-        if(inherits(s, "data.frame")) {
-          s <- soil(s)
-        }
-        if(landcover[i] == "wildland") {
-          f = forestlist[[i]]
-          if(inherits(f, "forest") && inherits(s, "soil")) {
-            if(model=="spwb") {
-              xlist[[i]] = medfate::spwbInput(f, s, SpParams, local_control_i)
-            } else if(model %in% c("growth", "fordyn")) {
-              xlist[[i]] = medfate::growthInput(f, s, SpParams, local_control_i)
-            }
-          }
-        } else if(landcover[i] == "agriculture") {
-          xlist[[i]] <- medfate::aspwbInput(crop_factor = cropfactor[i], control = local_control_i, soil = s)
-        }
+        if(!is.null(local_control_i)) local_control_i$verbose <- local_verbose
+        XI_init[[w]] <- list(land_cover_type = landcover[i],
+                             forest = forestlist[[i]], soil = soillist[[i]],
+                             crop_factor = cropfactor[i], result_cell = FALSE,
+                             local_control = local_control_i)
       }
+      xlist[w_init] <- .create_states(XI_init, cl = cl, chunk_size = chunk_size,
+                                      SpParams = SpParams, local_control = local_control, 
+                                      model = ifelse(model=="spwb", "spwb", "growth"))
       if(progress) {
         cli::cli_progress_done()
       }
@@ -445,7 +442,6 @@
     if(progress) {
       cli::cli_progress_step("Preparing data for parallelization")
     }
-    num_cores <- min(num_cores, n)
     if(is.null(chunk_size)) chunk_size = max(2, floor(n/num_cores))
         
     XI = vector("list", n)
@@ -460,7 +456,6 @@
                      management_args = managementlist[[i]])
     }
     if(progress) cli::cli_progress_step(paste0("Launching parallel computation (cores = ", num_cores, "; chunk size = ", chunk_size,")"))
-    cl<-parallel::makeCluster(num_cores)
     reslist_parallel <- parallel::parLapplyLB(cl, XI, .f_spatial, 
                                              meteo = meteo, dates = dates, model = model,
                                              SpParams = SpParams, local_control = local_control, 
@@ -470,6 +465,7 @@
                                              summary_function = summary_function, summary_arguments = summary_arguments,
                                              chunk.size = chunk_size)
     parallel::stopCluster(cl)
+    cl <- NULL
     if(progress) {
       cli::cli_progress_step("Retrieval of results")
     }
@@ -573,7 +569,7 @@
 #' @param keep_results Boolean flag to indicate that point/cell simulation results are to be returned (set to \code{FALSE} and use summary functions for large data sets).
 #' @param summary_function An appropriate function to calculate summaries (e.g., \code{\link[medfate]{summary.spwb}}).
 #' @param summary_arguments List with additional arguments for the summary function.
-#' @param parallelize Boolean flag to try parallelization (will use all clusters minus one).
+#' @param parallelize Boolean flag to try parallelization, both of the initialization of missing state objects and of simulations (by default it will use all cores minus one).
 #' @param num_cores Integer with the number of cores to be used for parallel computation.
 #' @param chunk_size Integer indicating the size of chuncks to be sent to different processes (by default, the number of spatial elements divided by the number of cores).
 #' @param progress Boolean flag to display progress information of simulations.

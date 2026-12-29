@@ -98,7 +98,7 @@ fordyn_spatial(
 
 \item{summary_arguments}{List with additional arguments for the summary function.}
 
-\item{parallelize}{Boolean flag to try parallelization (will use all clusters minus one).}
+\item{parallelize}{Boolean flag to try parallelization, both of the initialization of missing state objects and of simulations (by default it will use all cores minus one).}
 
 \item{num_cores}{Integer with the number of cores to be used for parallel computation.}
 
