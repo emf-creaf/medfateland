@@ -5,6 +5,8 @@
 * Bug correction: updated state objects are now returned by *_spatial_day functions when using parallelization
 * Bug correction: *_spatial_day functions no longer fail when some elements cannot be simulated (e.g. rock)
 * Bug correction: control parameter 'VG_PTF' is now used in '*_spatial' and '*_spatial_day' functions when soils are data frames
+* Function dispersal() is much faster, particularly for large numbers of stands. The dispersal kernel is now integrated exactly, which slightly modifies seed bank percentages, and results with 'stochastic_resampling = TRUE' differ from previous versions for the same random seed.
+* Bug correction: dispersal() no longer fails when no stand produces seeds or when a single distance step is used
 
 # medfateland 3.0.1
 * Allows parsing deadwood if present in forestable data

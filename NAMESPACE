@@ -82,8 +82,10 @@ importFrom(parallel,
 importFrom(rlang,duplicate)
 importFrom(stars,st_get_dimension_values)
 importFrom(stats,
+  pgamma,
   rlnorm,
   rpois,
+  runif,
   sd,
   var
 )
