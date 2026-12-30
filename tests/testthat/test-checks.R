@@ -44,18 +44,22 @@ for(i in 1:2) {
                            Z50 = 100, Z95 = 300)
   f$shrubData <- data.frame(Species = "Quercus coccifera", Cover = c(10, 20, 30),
                             Height = c(50, 60, 70), Z50 = 100, Z95 = 300)
+  f$herbData <- data.frame(Species = "Herbaceous C3", Cover = c(10, 20, 30),
+                           Height = c(15, 20, 25), Z50 = 100, Z95 = 300)
   example_records$forest[[i]] <- f
 }
-zero_columns <- c("zero_tree_dbh", "zero_tree_height", "zero_tree_density", "zero_shrub_cover", "zero_shrub_height")
+zero_columns <- c("zero_tree_dbh", "zero_tree_height", "zero_tree_density", "zero_shrub_cover", "zero_shrub_height",
+                  "zero_herb_cover", "zero_herb_height")
 
-test_that("zero values are reported and filtered for each attribute", {
+test_that("zero and negative values are reported and filtered for each attribute", {
   expect_false(any(as.matrix(check_forests(example_records, verbose = FALSE))))
   cases <- list(c("treeData", "DBH"), c("treeData", "Height"), c("treeData", "N"),
-                c("shrubData", "Cover"), c("shrubData", "Height"))
-  for(j in seq_along(cases)) {
+                c("shrubData", "Cover"), c("shrubData", "Height"),
+                c("herbData", "Cover"), c("herbData", "Height"))
+  for(value in c(0, -1)) for(j in seq_along(cases)) {
     tab <- cases[[j]][1]
     x <- example_records
-    x$forest[[1]][[tab]][[cases[[j]][2]]][2] <- 0
+    x$forest[[1]][[tab]][[cases[[j]][2]]][2] <- value
     out <- check_forests(x, verbose = FALSE)
     expect_equal(names(out)[unlist(out[1, ])], zero_columns[j])
     expect_false(any(unlist(out[2, ])))
@@ -100,4 +104,39 @@ test_that("stands are kept when all records are filtered", {
 
 test_that("invalid zero_action is rejected", {
   expect_error(check_forests(example_records, zero_action = "default"))
+})
+
+test_that("missing and wrong herb values are reported and filtered", {
+  herb_name <- SpParamsMED$Name[SpParamsMED$GrowthForm=="Herb"][1]
+  x <- example_records
+  for(i in 1:2) x$forest[[i]]$herbData$Species <- herb_name
+  expect_false(any(as.matrix(check_forests(x, SpParams = SpParamsMED, verbose = FALSE))))
+  cases <- list(herb_species = list("Species", NA), wrong_herb_species = list("Species", "kk"), 
+                herb_cover = list("Cover", NA), herb_height = list("Height", NA))
+  for(column in names(cases)) {
+    x_wrong <- x
+    x_wrong$forest[[1]]$herbData[[cases[[column]][[1]]]][2] <- cases[[column]][[2]]
+    out <- check_forests(x_wrong, SpParams = SpParamsMED, verbose = FALSE)
+    expect_equal(names(out)[unlist(out[1, ])], column)
+    expect_false(any(unlist(out[2, ])))
+    y <- check_forests(x_wrong, SpParams = SpParamsMED, missing_action = "filter", verbose = FALSE)
+    expected <- x
+    expected$forest[[1]]$herbData <- expected$forest[[1]]$herbData[-2, ]
+    expect_equal(y, expected, ignore_attr = "row.names")
+  }
+})
+
+test_that("filtered forests can be initialized", {
+  x <- example_ifn[1:2, ]
+  f <- example_records$forest[[1]]
+  f$herbData$Species <- SpParamsMED$Name[SpParamsMED$GrowthForm=="Herb"][1]
+  f$treeData$N[1] <- -1
+  f$shrubData$Height[1] <- 0
+  f$herbData$Cover[1] <- -1
+  f$herbData$Height[2] <- NA
+  x$forest[[1]] <- f
+  init <- function(x) initialize_landscape(x, SpParamsMED, defaultControl(), model = "growth", progress = FALSE)
+  if(utils::packageVersion("medfate") >= "5.3.0") expect_error(init(x), "row #1\\.")
+  y <- check_forests(x, missing_action = "filter", zero_action = "filter", verbose = FALSE)
+  expect_s3_class(init(y)$state[[1]], "growthInput")
 })

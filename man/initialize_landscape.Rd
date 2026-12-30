@@ -64,6 +64,9 @@ Initializes state for local models \code{\link[medfate]{spwb}} or \code{\link[me
 Initialization is normally dealt automatically when calling simulation functions \code{\link{spwb_spatial}},  \code{\link{growth_spatial}},
 \code{\link{spwb_spatial_day}} or \code{\link{growth_spatial_day}}. However, function \code{initialize_landscape}  allows separating initialization from model simulations.
 
+Initialization stops with an error if a \code{\link[medfate]{forest}} object contains missing, zero or negative values in the attributes of plant cohorts. The error message
+indicates the row of \code{x} where the problem was found. Function \code{\link{check_forests}} can be used to detect, and optionally filter, these values in all rows.
+
 Options \code{merge_shrubs}, \code{merge_trees} and \code{reduce_to_dominant} have been implemented to allow simplification of forests during watershed simulations
 where focus is on runoff (e.g. calibration of watershed parameters or burnin periods). Elements identified as \code{result_cell} will not be simplified.
 
@@ -95,7 +98,7 @@ example_ifn_init <- initialize_landscape(example_ifn, SpParamsMED,
 }
 \seealso{
 \code{\link{spwb_spatial}}, \code{\link{spwb_spatial_day}},
-\code{\link{update_landscape}}
+\code{\link{update_landscape}}, \code{\link{check_forests}}
 }
 \author{
 Miquel De \enc{Cáceres}{Caceres} Ainsa, CREAF

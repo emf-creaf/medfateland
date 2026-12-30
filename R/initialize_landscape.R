@@ -14,13 +14,23 @@
     return(medfate::aspwbInput(crop_factor = xi$crop_factor, control = local_control_i, soil = s))
   }
   f <- xi$forest
-  if(!xi$result_cell) { # Result cells are not simplified
-    if(merge_trees) f <- medfate::forest_mergeTrees(f)
-    if(merge_shrubs) f <- medfate::forest_mergeShrubs(f)
-    if(reduce_to_dominant) f <- medfate::forest_reduceToDominant(f, SpParams)
-  }
-  if(model == "spwb") return(medfate::spwbInput(f, s, SpParams, local_control_i))
-  return(medfate::growthInput(f, s, SpParams, local_control_i))
+  tryCatch({
+    if(!xi$result_cell) { # Result cells are not simplified
+      if(merge_trees) f <- medfate::forest_mergeTrees(f)
+      if(merge_shrubs) f <- medfate::forest_mergeShrubs(f)
+      if(reduce_to_dominant) f <- medfate::forest_reduceToDominant(f, SpParams)
+    }
+    if(model == "spwb") medfate::spwbInput(f, s, SpParams, local_control_i)
+    else medfate::growthInput(f, s, SpParams, local_control_i)
+  }, error = function(e) {
+    msg <- conditionMessage(e)
+    # Errors of medfate input and merging functions caused by the values in forest objects (others are left unchanged)
+    if(!grepl("^Missing (or non-positive )?values in (forest object|DBH|N|Cover|Height)", msg)) stop(e)
+    cli::cli_abort(c("Wrong values in the 'forest' object of row #{xi$row}.",
+                     "x" = "{msg}",
+                     "i" = "Run {.fn check_forests} to find (and optionally filter) missing, zero or negative values in all 'forest' objects."),
+                   call = NULL)
+  })
 }
 
 # Creates the state objects of a list of stands, using cluster 'cl' if supplied
@@ -81,6 +91,9 @@
 #' Initialization is normally dealt automatically when calling simulation functions \code{\link{spwb_spatial}},  \code{\link{growth_spatial}},
 #' \code{\link{spwb_spatial_day}} or \code{\link{growth_spatial_day}}. However, function \code{initialize_landscape}  allows separating initialization from model simulations.
 #' 
+#' Initialization stops with an error if a \code{\link[medfate]{forest}} object contains missing, zero or negative values in the attributes of plant cohorts. The error message
+#' indicates the row of \code{x} where the problem was found. Function \code{\link{check_forests}} can be used to detect, and optionally filter, these values in all rows.
+#' 
 #' Options \code{merge_shrubs}, \code{merge_trees} and \code{reduce_to_dominant} have been implemented to allow simplification of forests during watershed simulations 
 #' where focus is on runoff (e.g. calibration of watershed parameters or burnin periods). Elements identified as \code{result_cell} will not be simplified.
 #' 
@@ -93,7 +106,7 @@
 #' 
 #' @seealso 
 #' \code{\link{spwb_spatial}}, \code{\link{spwb_spatial_day}}, 
-#' \code{\link{update_landscape}}
+#' \code{\link{update_landscape}}, \code{\link{check_forests}}
 #' 
 #' @examples
 #' # Load example landscape data
@@ -242,7 +255,7 @@ initialize_landscape<- function(x, SpParams, local_control, model = "spwb",
         if("local_control" %in% names(x)) {
           if(inherits(x$local_control[[i]], "list")) local_control_i <- x$local_control[[i]]
         }
-        XI[[w]] <- list(land_cover_type = landcover[i],
+        XI[[w]] <- list(row = i, land_cover_type = landcover[i],
                         forest = forestlist[[i]], soil = s,
                         crop_factor = cropfactor[i], snowpack = snowpack[i],
                         result_cell = result_cell[i],

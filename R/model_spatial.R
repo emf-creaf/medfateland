@@ -398,7 +398,7 @@
           if(inherits(y$local_control[[i]], "list")) local_control_i <- y$local_control[[i]]
         }
         if(!is.null(local_control_i)) local_control_i$verbose <- local_verbose
-        XI_init[[w]] <- list(land_cover_type = landcover[i],
+        XI_init[[w]] <- list(row = i, land_cover_type = landcover[i],
                              forest = forestlist[[i]], soil = soillist[[i]],
                              crop_factor = cropfactor[i], result_cell = FALSE,
                              local_control = local_control_i)

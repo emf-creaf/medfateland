@@ -71,3 +71,44 @@ test_that("Missing soil values are reported when initializing",{
                  paste0("soil #", i))
   }
 })
+
+test_that("Missing or zero forest values are reported when initializing",{
+  # Earlier versions of medfate do not check forest values
+  testthat::skip_if_not_installed("medfate", "5.3.0")
+  data("example_ifn")
+  data("examplemeteo")
+  data("SpParamsMED")
+  has_trees <- sapply(example_ifn$forest, function(f) nrow(f$treeData)>0)
+  i <- which(has_trees)[3]
+  for(value in c(0, NA)) {
+    x <- example_ifn
+    x$forest[[i]]$treeData$DBH[1] <- value
+    for(model in c("spwb", "growth")) {
+      err <- expect_error(initialize_landscape(x, SpParams = SpParamsMED, local_control = defaultControl(), 
+                                               model = model, progress = FALSE),
+                          paste0("row #", i, "\\."))
+      expect_match(conditionMessage(err), "treeData$DBH", fixed = TRUE)
+      expect_match(conditionMessage(err), "check_forests")
+    }
+  }
+  # Error raised when merging trees (x has a missing value)
+  expect_error(initialize_landscape(x, SpParams = SpParamsMED, local_control = defaultControl(), 
+                                    merge_trees = TRUE, progress = FALSE),
+               paste0("row #", i, "\\."))
+  # Error raised in parallel processes
+  expect_error(initialize_landscape(x, SpParams = SpParamsMED, local_control = defaultControl(), 
+                                    parallelize = TRUE, num_cores = 2, progress = FALSE),
+               paste0("row #", i, "\\..*check_forests"))
+  # Initialization within simulation functions
+  expect_error(spwb_spatial(x, SpParamsMED, examplemeteo, local_control = defaultControl(), progress = FALSE),
+               paste0("row #", i, "\\."))
+  expect_error(spwb_spatial_day(x, examplemeteo, date = "2001-01-01", SpParams = SpParamsMED, 
+                                local_control = defaultControl(), progress = FALSE),
+               paste0("row #", i, "\\."))
+  # Other errors are left unchanged
+  control <- defaultControl()
+  control$transpirationMode <- "wrong"
+  err <- expect_error(initialize_landscape(example_ifn, SpParams = SpParamsMED, local_control = control, progress = FALSE),
+                      "transpirationMode")
+  expect_no_match(conditionMessage(err), "check_forests")
+})
