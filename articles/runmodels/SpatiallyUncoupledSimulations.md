@@ -3,7 +3,7 @@
 ## Aim
 
 The aim of this vignette is to illustrate how to use **medfateland** (v.
-3.0.1) to carry out simulations of forest function and dynamics on a set
+3.0.2) to carry out simulations of forest function and dynamics on a set
 of spatial units, without taking into account spatial processes. This is
 done using functions
 [`spwb_spatial()`](https://emf-creaf.github.io/medfateland/reference/spwb_spatial.md),
@@ -240,31 +240,37 @@ res <- spwb_spatial(example_ifn, SpParamsMED, examplemeteo,
 
     ## ℹ Checking meteo object input
 
-    ## ✔ Checking meteo object input [9ms]
+    ## ✔ Checking meteo object input [15ms]
+
+    ## 
+
+    ## ℹ Launching 21 parallel processes
+
+    ## ✔ Launching 21 parallel processes [318ms]
 
     ## 
 
     ## ℹ Creating 100 input objects for model 'spwb'
 
-    ## ✔ Creating 100 input objects for model 'spwb' [1.2s]
+    ## ✔ Creating 100 input objects for model 'spwb' [9.4s]
 
     ## 
 
     ## ℹ Preparing data for parallelization
 
-    ## ✔ Preparing data for parallelization [14ms]
+    ## ✔ Preparing data for parallelization [8ms]
 
     ## 
 
     ## ℹ Launching parallel computation (cores = 21; chunk size = 4)
 
-    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [9.7s]
+    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [657ms]
 
     ## 
 
     ## ℹ Retrieval of results
 
-    ## ✔ Retrieval of results [15ms]
+    ## ✔ Retrieval of results [14ms]
 
     ## 
 
@@ -483,31 +489,37 @@ res_2 <- spwb_spatial(example_ifn, SpParamsMED, examplemeteo,
 
     ## ℹ Checking meteo object input
 
-    ## ✔ Checking meteo object input [8ms]
+    ## ✔ Checking meteo object input [19ms]
+
+    ## 
+
+    ## ℹ Launching 21 parallel processes
+
+    ## ✔ Launching 21 parallel processes [304ms]
 
     ## 
 
     ## ℹ Creating 100 input objects for model 'spwb'
 
-    ## ✔ Creating 100 input objects for model 'spwb' [1.2s]
+    ## ✔ Creating 100 input objects for model 'spwb' [9.5s]
 
     ## 
 
     ## ℹ Preparing data for parallelization
 
-    ## ✔ Preparing data for parallelization [13ms]
+    ## ✔ Preparing data for parallelization [9ms]
 
     ## 
 
     ## ℹ Launching parallel computation (cores = 21; chunk size = 4)
 
-    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [9.7s]
+    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [453ms]
 
     ## 
 
     ## ℹ Retrieval of results
 
-    ## ✔ Retrieval of results [13ms]
+    ## ✔ Retrieval of results [12ms]
 
     ## 
 
@@ -633,37 +645,43 @@ res_3 <- spwb_spatial(example_ifn, SpParamsMED, examplemeteo,
 
     ## ℹ Checking sf input
 
-    ## ✔ Checking sf input [5ms]
+    ## ✔ Checking sf input [7ms]
 
     ## 
 
     ## ℹ Checking meteo object input
 
-    ## ✔ Checking meteo object input [8ms]
+    ## ✔ Checking meteo object input [16ms]
+
+    ## 
+
+    ## ℹ Launching 21 parallel processes
+
+    ## ✔ Launching 21 parallel processes [333ms]
 
     ## 
 
     ## ℹ Creating 100 input objects for model 'spwb'
 
-    ## ✔ Creating 100 input objects for model 'spwb' [1.4s]
+    ## ✔ Creating 100 input objects for model 'spwb' [9.1s]
 
     ## 
 
     ## ℹ Preparing data for parallelization
 
-    ## ✔ Preparing data for parallelization [19ms]
+    ## ✔ Preparing data for parallelization [9ms]
 
     ## 
 
     ## ℹ Launching parallel computation (cores = 21; chunk size = 4)
 
-    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [10.8s]
+    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [413ms]
 
     ## 
 
     ## ℹ Retrieval of results
 
-    ## ✔ Retrieval of results [13ms]
+    ## ✔ Retrieval of results [11ms]
 
     ## 
 
@@ -747,18 +765,24 @@ res_3 <- spwb_spatial(example_ifn_mod, SpParamsMED, examplemeteo,
 
     ## ℹ Checking meteo object input
 
+    ## ✔ Checking meteo object input [16ms]
+
+    ## 
+
+    ## ℹ Launching 21 parallel processes
+
     ## ℹ All input objects are already available for 'spwb'
 
-    ## ℹ Checking meteo object input✔ Checking meteo object input [11ms]
+    ## ℹ Launching 21 parallel processes✔ Launching 21 parallel processes [308ms]
     ## 
     ## ℹ Preparing data for parallelization
-    ## ✔ Preparing data for parallelization [25ms]
+    ## ✔ Preparing data for parallelization [16ms]
     ## 
     ## ℹ Launching parallel computation (cores = 21; chunk size = 4)
-    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [10.5s]
+    ## ✔ Launching parallel computation (cores = 21; chunk size = 4) [9.6s]
     ## 
     ## ℹ Retrieval of results
-    ## ✔ Retrieval of results [20ms]
+    ## ✔ Retrieval of results [14ms]
     ## 
     ## ✔ No simulation errors detected
 
@@ -814,7 +838,7 @@ res_4 <- spwb_spatial(example_ifn_mod, SpParamsMED, meteo = interpolator,
 
     ## ℹ Checking sf input
 
-    ## ✔ Checking sf input [10ms]
+    ## ✔ Checking sf input [6ms]
 
     ## 
 
@@ -822,13 +846,13 @@ res_4 <- spwb_spatial(example_ifn_mod, SpParamsMED, meteo = interpolator,
 
     ## ℹ All input objects are already available for 'spwb'
 
-    ## ℹ Checking meteo object input✔ Checking meteo object input [17ms]
+    ## ℹ Checking meteo object input✔ Checking meteo object input [10ms]
     ## 
     ## ℹ Performing 'spwb' simulations on 100 locations
-    ## ✔ Performing 'spwb' simulations on 100 locations [11ms]
+    ## ✔ Performing 'spwb' simulations on 100 locations [8ms]
     ## 
-    ## Stands ■■■                                8% | ETA: 12s
-    ## Stands ■■■■■■■■■■■                       34% | ETA:  7s
-    ## Stands ■■■■■■■■■■■■■■■■■■■■■             67% | ETA:  3s
+    ## Stands ■■■■■                             14% | ETA:  8s
+    ## Stands ■■■■■■■■■■■■■■■■■                 52% | ETA:  4s
+    ## Stands ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  1s
     ## Stands ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
     ## ✔ No simulation errors detected

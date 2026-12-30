@@ -168,7 +168,9 @@ fordyn_spatial(
 
 - parallelize:
 
-  Boolean flag to try parallelization (will use all clusters minus one).
+  Boolean flag to try parallelization, both of the initialization of
+  missing state objects and of simulations (by default it will use all
+  cores minus one).
 
 - num_cores:
 
@@ -309,16 +311,16 @@ res <- spwb_spatial(example_subset, SpParamsMED, examplemeteo, dates = dates)
 #> 
 #> ── Simulation of model 'spwb' ──────────────────────────────────────────────────
 #> ℹ Checking sf input
-#> ✔ Checking sf input [6ms]
+#> ✔ Checking sf input [5ms]
 #> 
 #> ℹ Checking meteo object input
-#> ✔ Checking meteo object input [9ms]
+#> ✔ Checking meteo object input [17ms]
 #> 
 #> ℹ Creating 2 input objects for model 'spwb'
-#> ✔ Creating 2 input objects for model 'spwb' [38ms]
+#> ✔ Creating 2 input objects for model 'spwb' [37ms]
 #> 
 #> ℹ Performing 'spwb' simulations on 2 locations
-#> ✔ Performing 'spwb' simulations on 2 locations [4ms]
+#> ✔ Performing 'spwb' simulations on 2 locations [3ms]
 #> 
 #> ✔ No simulation errors detected
   
@@ -330,10 +332,10 @@ res_noman <- fordyn_spatial(example_subset, SpParamsMED, examplemeteo)
 #> ✔ Checking sf input [5ms]
 #> 
 #> ℹ Checking meteo object input
-#> ✔ Checking meteo object input [8ms]
+#> ✔ Checking meteo object input [7ms]
 #> 
 #> ℹ Creating 2 input objects for model 'fordyn'
-#> ✔ Creating 2 input objects for model 'fordyn' [216ms]
+#> ✔ Creating 2 input objects for model 'fordyn' [80ms]
 #> 
 #> ℹ Performing 'fordyn' simulations on 2 locations
 #> ✔ Performing 'fordyn' simulations on 2 locations [4ms]

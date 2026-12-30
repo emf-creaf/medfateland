@@ -65,7 +65,9 @@ growth_spatial_day(
 
 - parallelize:
 
-  Boolean flag to try parallelization (will use all clusters minus one).
+  Boolean flag to try parallelization, both of the initialization of
+  missing state objects and of simulations (by default it will use all
+  cores minus one).
 
 - num_cores:
 
@@ -131,10 +133,10 @@ res <- spwb_spatial_day(example_ifn, examplemeteo, date, SpParamsMED)
 #> 
 #> ── Simulation of model 'spwb' for date '2001-03-01' ────────────────────────────
 #> ℹ Checking sf input
-#> ✔ Checking sf input [6ms]
+#> ✔ Checking sf input [9ms]
 #> 
 #> ℹ Checking meteo object input
-#> ✔ Checking meteo object input [9ms]
+#> ✔ Checking meteo object input [13ms]
 #> 
 #> ℹ Creating '100' input objects.
 #> ✔ Creating '100' input objects. [1.2s]

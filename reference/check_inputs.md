@@ -25,7 +25,8 @@ check_forests(
   missing_action = "no_action",
   default_forest = NULL,
   progress = FALSE,
-  verbose = TRUE
+  verbose = TRUE,
+  zero_action = "no_action"
 )
 
 check_soils(
@@ -75,6 +76,12 @@ check_soils(
 
   A logical flag to print information about progress.
 
+- zero_action:
+
+  Action to perform for tree/shrub records with zero values in density,
+  diameter, height or cover, either "no_action" (for checks) or "filter"
+  (remove those records).
+
 - check_equal_layers:
 
   Logical flag to test whether soils have the same number of layers.
@@ -85,8 +92,10 @@ All functions return a modified
 [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object if
 `missing_action` is either `"filter"` or `"default"`. Otherwise, they
 return an invisible tibble with logical columns indicating where missing
-information is. In `check_forests()` the function will return a modified
-object if parameter `default_forest` is provided.
+information is. In `check_forests()` the function will also return a
+modified object if parameter `default_forest` is provided or if
+`zero_action = "filter"`. Otherwise, the tibble returned by
+`check_forests()` also indicates where zero values are.
 
 ## Details
 
@@ -102,7 +111,12 @@ objects are defined in "wildland" locations. Then, it looks for missing
 data in tree or shrub attributes required for simulations. If `SpParams`
 is provided, the function also checks whether species names are within
 the taxa represented in `SpParams`. If `default_forest` is provided, the
-function will use it to fill locations with missing forests objects.
+function will use it to fill locations with missing forests objects. The
+function also looks for zero values in tree density (`N`), diameter
+(`DBH`) and height (`Height`), and in shrub cover (`Cover`) and height
+(`Height`). Zero values are always reported, but the corresponding
+records are only removed if `zero_action = "filter"`. Locations are kept
+even if all their tree or shrub records are removed.
 
 Function `check_soils()` checks first that "wildland" and "agriculture"
 locations have a defined soil object. Then it looks for missing data in
@@ -121,6 +135,7 @@ check_forests(example_ifn)
 #> ✔ No wildland locations with NULL values in column 'forest'.
 #> ✔ All objects in column 'forest' have the right class.
 #> ✔ No missing/wrong values detected in key tree/shrub attributes of 'forest' objects.
+#> ✔ No zero values detected in key tree/shrub attributes of 'forest' objects.
 check_soils(example_ifn)
 #> ✔ No wildland/agriculture locations with NULL values in column 'soil'.
 #> ✔ No missing values detected in key soil attributes.

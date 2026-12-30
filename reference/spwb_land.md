@@ -230,8 +230,8 @@ summary(object, ...)
 
 - parallelize:
 
-  Boolean flag to try parallelization (only works with subwatersheds,
-  see details).
+  Boolean flag to try parallelization of state initialization and, if
+  subwatersheds are defined, of simulations (see details).
 
 - num_cores:
 
@@ -407,9 +407,9 @@ Universal Transverse Mercator (UTM) coordinate system (or any other
 projection using meters as length unit) for appropriate behavior of
 dispersal sub-model.
 
-Due to the large communication overload, parallel computation is only
-allowed for TETIS in combination with definition of subwatersheds (see
-flag of TETIS parameters in
+Due to the large communication overload, parallel computation of
+simulations is only allowed for TETIS in combination with definition of
+subwatersheds (see flag of TETIS parameters in
 [`default_watershed_control`](https://emf-creaf.github.io/medfateland/reference/default_watershed_control.md)).
 
 When dealing with large data sets, weather data included in the 'sf'
@@ -508,7 +508,7 @@ res <- spwb_land(r, example_watershed, SpParamsMED, examplemeteo,
 #> ✔ Checking raster topology [8ms]
 #> 
 #> ℹ Checking 'sf' data columns
-#> ✔ Checking 'sf' data columns [25ms]
+#> ✔ Checking 'sf' data columns [41ms]
 #> 
 #> ℹ Determining neighbors and overland routing for TETIS
 #> ✔ Determining neighbors and overland routing for TETIS [15ms]
@@ -527,7 +527,7 @@ res <- spwb_land(r, example_watershed, SpParamsMED, examplemeteo,
 #> ── INITIALISATION ──
 #> 
 #> ℹ Creating 66 state objects for model 'spwb'.
-#> ✔ Creating 66 state objects for model 'spwb'. [17ms]
+#> ✔ Creating 66 state objects for model 'spwb'. [4ms]
 #> 
 #> • Transpiration mode [Granier: 65, Sperry: 0, Sureau: 0]
 #> • Soil domains [buckets: 0, single: 65, dual: 0]
@@ -600,10 +600,10 @@ res_simplified <- spwb_land(r, example_simplified, SpParamsMED, examplemeteo,
 #> ✔ Checking raster topology [7ms]
 #> 
 #> ℹ Checking 'sf' data columns
-#> ✔ Checking 'sf' data columns [24ms]
+#> ✔ Checking 'sf' data columns [273ms]
 #> 
 #> ℹ Determining neighbors and overland routing for TETIS
-#> ✔ Determining neighbors and overland routing for TETIS [13ms]
+#> ✔ Determining neighbors and overland routing for TETIS [14ms]
 #> 
 #> • Hydrological model: TETIS
 #> • Number of grid cells: 120 Number of target cells: 66

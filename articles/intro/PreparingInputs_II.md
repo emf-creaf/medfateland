@@ -45,7 +45,7 @@ select our target watershed (Riera de Bianya \[river code “2005528”\]):
 
 ``` r
 
-dataset_path <- "/home/miquel/OneDrive/EMF_datasets/"
+dataset_path <- "~/emf_datasets/"
 scchh <- terra::vect(paste0(dataset_path, "Hydrography/Spain/CuencasSubcuencas/CuencasMedNorte_Pfafs/M_cuencas_rios_Med_Norte.shp"))
 watershed <-terra::project(scchh[scchh$pfafrio =="2005528",], "epsg:25831")
 watershed
@@ -65,7 +65,7 @@ using:
 
 ``` r
 
-dataset_path <- "/home/miquel/OneDrive/EMF_datasets/"
+dataset_path <- "~/emf_datasets/"
 counties <- terra::vect(paste0(dataset_path, "PoliticalBoundaries/Catalunya/Comarques/comarques.shp"))
 ggplot()+
   geom_spatvector(data = counties)+
@@ -122,8 +122,8 @@ gc()
 ```
 
     ##           used  (Mb) gc trigger  (Mb) max used  (Mb)
-    ## Ncells 2655971 141.9    4572465 244.2  4572465 244.2
-    ## Vcells 4367479  33.4   10146329  77.5  8388545  64.0
+    ## Ncells 2553660 136.4    4421687 236.2  4421687 236.2
+    ## Vcells 4158084  31.8   10146329  77.5  8385465  64.0
 
 ## Topography and land cover type
 
@@ -169,7 +169,7 @@ y_0 <- add_topography(x, dem = dem)
 
     ## ℹ Defining column 'id'
 
-    ## ✔ Defining column 'id' [8ms]
+    ## ✔ Defining column 'id' [9ms]
 
     ## 
 
@@ -193,7 +193,7 @@ y_0 <- add_topography(x, dem = dem)
 
     ## ℹ Extracting topography from 'dem'
 
-    ## ✔ Extracting topography from 'dem' [4s]
+    ## ✔ Extracting topography from 'dem' [4.2s]
 
     ## 
 
@@ -498,16 +498,6 @@ y_2$forest[[1]]
     ## 4 Rubus spp.         100     8    NA    NA
     ## 5 Daphne laureola     40     3    NA    NA
     ## 
-    ## $herbCover
-    ## [1] NA
-    ## 
-    ## $herbHeight
-    ## [1] NA
-    ## 
-    ## $seedBank
-    ## [1] Species Percent
-    ## <0 rows> (or 0-length row.names)
-    ## 
     ## attr(,"class")
     ## [1] "forest" "list"
 
@@ -525,6 +515,8 @@ check_forests(y_2)
     ## ✔ All objects in column 'forest' have the right class.
 
     ## ✔ No missing/wrong values detected in key tree/shrub attributes of 'forest' objects.
+
+    ## ✔ No zero values detected in key tree/shrub attributes of 'forest' objects.
 
 There are some *wildland* locations missing forest data. These
 correspond to shrublands or pastures, therefore not included in the
@@ -631,6 +623,8 @@ check_forests(y_3)
     ## ✔ All objects in column 'forest' have the right class.
 
     ## ✔ No missing/wrong values detected in key tree/shrub attributes of 'forest' objects.
+
+    ## ✔ No zero values detected in key tree/shrub attributes of 'forest' objects.
 
 ### Structure correction
 
@@ -745,16 +739,6 @@ y_4$forest[[1]]
     ## 4 Rubus spp.         100     8    NA    NA
     ## 5 Daphne laureola     40     3    NA    NA
     ## 
-    ## $herbCover
-    ## [1] NA
-    ## 
-    ## $herbHeight
-    ## [1] NA
-    ## 
-    ## $seedBank
-    ## [1] Species Percent
-    ## <0 rows> (or 0-length row.names)
-    ## 
     ## attr(,"class")
     ## [1] "forest" "list"
 
@@ -850,16 +834,6 @@ y_5$forest[[1]]
     ## 3 Prunus spinosa     150     7    NA    NA
     ## 4 Rubus spp.         100     8    NA    NA
     ## 5 Daphne laureola     40     3    NA    NA
-    ## 
-    ## $herbCover
-    ## [1] NA
-    ## 
-    ## $herbHeight
-    ## [1] NA
-    ## 
-    ## $seedBank
-    ## [1] Species Percent
-    ## <0 rows> (or 0-length row.names)
     ## 
     ## attr(,"class")
     ## [1] "forest" "list"
@@ -1037,6 +1011,13 @@ check_forests(y_5)
     ## ✔ All objects in column 'forest' have the right class.
 
     ## ✔ No missing/wrong values detected in key tree/shrub attributes of 'forest' objects.
+
+    ## ✔ No zero values detected in key tree/shrub attributes of 'forest' objects.
+
+If missing or zero values had been found, we should use
+[`check_forests()`](https://emf-creaf.github.io/medfateland/reference/check_inputs.md)
+with parameters `missing_action = "filter"` and `zero_action = "filter"`
+to remove them before starting simulations.
 
 ## Soil parameterization
 
@@ -1281,7 +1262,7 @@ crop_map <- sf::st_read(file_crop_map, options = "ENCODING=UTF-8")
 
     ## options:        ENCODING=UTF-8 
     ## Reading layer `Cultius_DUN2018' from data source 
-    ##   `/home/miquel/OneDrive/EMF_datasets/Agriculture/Catalunya/Cultius_DUN2018/Cultius_DUN2018.shp' 
+    ##   `/home/miquel/emf_datasets/Agriculture/Catalunya/Cultius_DUN2018/Cultius_DUN2018.shp' 
     ##   using driver `ESRI Shapefile'
     ## Simple feature collection with 638797 features and 9 fields
     ## Geometry type: MULTIPOLYGON

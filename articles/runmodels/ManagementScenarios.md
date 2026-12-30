@@ -3,7 +3,7 @@
 ## Aim
 
 The aim of this vignette is to illustrate how to use **medfateland** (v.
-3.0.1) to carry out simulations of forest dynamics on a set of forest
+3.0.2) to carry out simulations of forest dynamics on a set of forest
 stands while evaluating a demand-based management scenario. In
 particular, we will illustrate the use of functions
 [`create_management_scenario()`](https://emf-creaf.github.io/medfateland/reference/create_management_scenario.md)
@@ -129,8 +129,9 @@ data("defaultPrescriptionsBySpecies")
 ```
 
 The columns of this data frame are the same as the parameter names
-required by function `defaultManagementFunction()` of package
-**medfate**:
+required by function
+[`defaultManagementFunction()`](https://emf-creaf.github.io/medfate/reference/defaultManagementFunction.html)
+of package **medfate**:
 
 ``` r
 
@@ -339,13 +340,13 @@ fs_12 <- fordyn_scenario(example_subset, SpParamsMED, meteo = meteo_01_02,
 
     ## ℹ Checking sf input
 
-    ## ✔ Checking sf input [7ms]
+    ## ✔ Checking sf input [5ms]
 
     ## 
 
     ## ℹ Checking meteo object input
 
-    ## ✔ Checking meteo object input [10ms]
+    ## ✔ Checking meteo object input [9ms]
 
     ## 
 
@@ -391,31 +392,37 @@ fs_12 <- fordyn_scenario(example_subset, SpParamsMED, meteo = meteo_01_02,
 
     ## ℹ Checking sf input
 
-    ## ✔ Checking sf input [12ms]
+    ## ✔ Checking sf input [6ms]
 
     ## 
 
     ## ℹ Checking meteo object input
 
-    ## ✔ Checking meteo object input [10ms]
+    ## ✔ Checking meteo object input [13ms]
+
+    ## 
+
+    ## ℹ Launching 10 parallel processes
+
+    ## ✔ Launching 10 parallel processes [220ms]
 
     ## 
 
     ## ℹ Creating 10 input objects for model 'fordyn'
 
-    ## ✔ Creating 10 input objects for model 'fordyn' [430ms]
+    ## ✔ Creating 10 input objects for model 'fordyn' [5.6s]
 
     ## 
 
     ## ℹ Preparing data for parallelization
 
-    ## ✔ Preparing data for parallelization [15ms]
+    ## ✔ Preparing data for parallelization [5ms]
 
     ## 
 
     ## ℹ Launching parallel computation (cores = 10; chunk size = 2)
 
-    ## ✔ Launching parallel computation (cores = 10; chunk size = 2) [5.8s]
+    ## ✔ Launching parallel computation (cores = 10; chunk size = 2) [1.2s]
 
     ## 
 
@@ -427,7 +434,7 @@ fs_12 <- fordyn_scenario(example_subset, SpParamsMED, meteo = meteo_01_02,
 
     ## ✔ No simulation errors detected
 
-    ## • Final volume: 63731 m3
+    ## • Final volume: 63732 m3
 
     ## 
 
@@ -453,21 +460,27 @@ fs_12 <- fordyn_scenario(example_subset, SpParamsMED, meteo = meteo_01_02,
 
     ## ℹ Checking meteo object input
 
+    ## ✔ Checking meteo object input [9ms]
+
+    ## 
+
+    ## ℹ Launching 10 parallel processes
+
     ## ℹ All input objects are already available for 'fordyn'
 
-    ## ℹ Checking meteo object input✔ Checking meteo object input [14ms]
+    ## ℹ Launching 10 parallel processes✔ Launching 10 parallel processes [229ms]
     ## 
     ## ℹ Preparing data for parallelization
-    ## ✔ Preparing data for parallelization [10ms]
+    ## ✔ Preparing data for parallelization [12ms]
     ## 
     ## ℹ Launching parallel computation (cores = 10; chunk size = 2)
-    ## ✔ Launching parallel computation (cores = 10; chunk size = 2) [13.4s]
+    ## ✔ Launching parallel computation (cores = 10; chunk size = 2) [13.1s]
     ## 
     ## ℹ Retrieval of results
-    ## ✔ Retrieval of results [9ms]
+    ## ✔ Retrieval of results [14ms]
     ## 
     ## ✔ No simulation errors detected
-    ## • Final volume: 61583 m3
+    ## • Final volume: 61586 m3
     ## 
     ## ── Arranging output ──
     ## 
@@ -500,7 +513,9 @@ subsequent simulations (see next section).
 
 Stand-level results are available in element `result_sf`. The column
 names of this `sf` object should be easy to interpret if you have
-experience with functions `fordyn()` or
+experience with functions
+[`fordyn()`](https://emf-creaf.github.io/medfate/reference/fordyn.html)
+or
 [`fordyn_spatial()`](https://emf-creaf.github.io/medfateland/reference/spwb_spatial.md):
 
 ``` r
@@ -516,16 +531,16 @@ fs_12$result_sf
     ## # A tibble: 10 × 9
     ##               geometry id        tree_table         shrub_table dead_tree_table
     ##            <POINT [°]> <chr>     <list>             <list>      <list>         
-    ##  1 (1.901727 41.96974) 081047_A1 <tibble [50 × 13]> <tibble>    <tibble>       
-    ##  2 (1.925861 41.96997) 081048_A1 <tibble [45 × 13]> <tibble>    <tibble>       
-    ##  3 (1.937928 41.97008) 081049_A1 <tibble [15 × 13]> <tibble>    <tibble>       
-    ##  4 (1.949995 41.97019) 081050_A1 <tibble [47 × 13]> <tibble>    <tibble>       
-    ##  5  (1.962062 41.9703) 081051_A1 <tibble [35 × 13]> <tibble>    <tibble>       
-    ##  6 (1.974129 41.97041) 081052_A1 <tibble [56 × 13]> <tibble>    <tibble>       
-    ##  7 (1.986197 41.97052) 081053_A1 <tibble [61 × 13]> <tibble>    <tibble>       
-    ##  8 (1.998264 41.97062) 081054_A1 <tibble [71 × 13]> <tibble>    <tibble>       
-    ##  9 (2.010331 41.97073) 081055_A1 <tibble [39 × 13]> <tibble>    <tibble>       
-    ## 10 (2.022399 41.97083) 081056_A1 <tibble [64 × 13]> <tibble>    <tibble>       
+    ##  1 (1.901727 41.96974) 081047_A1 <tibble [50 × 15]> <tibble>    <tibble>       
+    ##  2 (1.925861 41.96997) 081048_A1 <tibble [45 × 15]> <tibble>    <tibble>       
+    ##  3 (1.937928 41.97008) 081049_A1 <tibble [15 × 15]> <tibble>    <tibble>       
+    ##  4 (1.949995 41.97019) 081050_A1 <tibble [47 × 15]> <tibble>    <tibble>       
+    ##  5  (1.962062 41.9703) 081051_A1 <tibble [35 × 15]> <tibble>    <tibble>       
+    ##  6 (1.974129 41.97041) 081052_A1 <tibble [56 × 15]> <tibble>    <tibble>       
+    ##  7 (1.986197 41.97052) 081053_A1 <tibble [63 × 15]> <tibble>    <tibble>       
+    ##  8 (1.998264 41.97062) 081054_A1 <tibble [73 × 15]> <tibble>    <tibble>       
+    ##  9 (2.010331 41.97073) 081055_A1 <tibble [39 × 15]> <tibble>    <tibble>       
+    ## 10 (2.022399 41.97083) 081056_A1 <tibble [64 × 15]> <tibble>    <tibble>       
     ## # ℹ 4 more variables: dead_shrub_table <list>, cut_tree_table <list>,
     ## #   cut_shrub_table <list>, summary <list>
 
@@ -545,8 +560,8 @@ fs_12$result_volumes[,1:7]
     ## # A tibble: 2 × 7
     ##    Year initial growth mortality extracted  final cumulative_growth
     ##   <dbl>   <dbl>  <dbl>     <dbl>     <dbl>  <dbl>             <dbl>
-    ## 1  2001  66449.   519.      51.4     3185. 63731.              519.
-    ## 2  2002  63731.   470.      47.0     2571. 61583.              989.
+    ## 1  2001  66449.   521.      51.6     3185. 63732.              521.
+    ## 2  2002  63732.   473.      47.0     2572. 61586.              993.
 
 The same figures can be inspected, but corresponding to those species
 for which demand has been defined:
@@ -559,8 +574,8 @@ fs_12$result_volumes[,c(1,8:11)]
     ## # A tibble: 2 × 5
     ##    Year cumulative_extraction initial_target growth_target mortality_target
     ##   <dbl>                 <dbl>          <dbl>         <dbl>            <dbl>
-    ## 1  2001                 3185.         62682.          494.             47.1
-    ## 2  2002                 5756.         62294.          452.             45.9
+    ## 1  2001                 3185.         62682.          495.             47.3
+    ## 2  2002                 5757.         62296.          455.             45.9
 
 Finally, we can display for each step what was the nominal demand
 (according to the input), the actual demand (once the offset of previous
@@ -578,8 +593,8 @@ fs_12$result_volumes[,c(1, 12:16)]
     ## # A tibble: 2 × 6
     ##    Year extracted_target final_target nominal_demand demand_offset actual_demand
     ##   <dbl>            <dbl>        <dbl>          <dbl>         <dbl>         <dbl>
-    ## 1  2001             835.       63731.           1800            0          1800 
-    ## 2  2002            2571.       61583.           1800          965.         2765.
+    ## 1  2001             835.       63732.           1800            0          1800 
+    ## 2  2002            2572.       61586.           1800          965.         2765.
 
 ### Continuing a previous simulation
 
@@ -626,10 +641,10 @@ fs_12$next_demand
 
     ## $offset
     ## Pinus nigra/Pinus sylvestris             Pinus halepensis 
-    ##                    -14.78572                    209.11912 
+    ##                    -15.76286                    209.39333 
     ## 
     ## $last_growth
-    ## [1] 452.1726
+    ## [1] 454.593
 
 In addition to the demand offset for each species or species group, note
 that `next_demand` also contains information about the last growth. This
@@ -667,7 +682,7 @@ fs_3 <- fordyn_scenario(fs_12, SpParamsMED, meteo = meteo_03,
 
     ## ℹ Checking meteo object input
 
-    ## ✔ Checking meteo object input [7ms]
+    ## ✔ Checking meteo object input [8ms]
 
     ## 
 
@@ -685,7 +700,7 @@ fs_3 <- fordyn_scenario(fs_12, SpParamsMED, meteo = meteo_03,
 
     ## • Default volume function
 
-    ## • Initial volume: 61583 m3
+    ## • Initial volume: 61586 m3
 
     ## • Seed dispersal process included.
 
@@ -717,21 +732,27 @@ fs_3 <- fordyn_scenario(fs_12, SpParamsMED, meteo = meteo_03,
 
     ## ℹ Checking meteo object input
 
+    ## ✔ Checking meteo object input [13ms]
+
+    ## 
+
+    ## ℹ Launching 10 parallel processes
+
     ## ℹ All input objects are already available for 'fordyn'
 
-    ## ℹ Checking meteo object input✔ Checking meteo object input [9ms]
+    ## ℹ Launching 10 parallel processes✔ Launching 10 parallel processes [203ms]
     ## 
     ## ℹ Preparing data for parallelization
-    ## ✔ Preparing data for parallelization [15ms]
+    ## ✔ Preparing data for parallelization [10ms]
     ## 
     ## ℹ Launching parallel computation (cores = 10; chunk size = 2)
     ## ✔ Launching parallel computation (cores = 10; chunk size = 2) [12.6s]
     ## 
     ## ℹ Retrieval of results
-    ## ✔ Retrieval of results [9ms]
+    ## ✔ Retrieval of results [13ms]
     ## 
     ## ✔ No simulation errors detected
-    ## • Final volume: 61962 m3
+    ## • Final volume: 61964 m3
     ## 
     ## ── Arranging output ──
     ## 

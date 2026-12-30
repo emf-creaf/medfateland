@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">medfateland</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,12 +47,28 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="3.0.2" id="medfateland-302">medfateland 3.0.2<a class="anchor" aria-label="anchor" href="#medfateland-302"></a></h2>
+<ul><li>New parameters ‘parallelize’, ‘num_cores’ and ‘chunk_size’ in function initialize_landscape(). Parallelization is also used for initialization in *_land functions if requested.</li>
+<li>Initialization of missing state objects is also parallelized in ’*_spatial’ and ’*_spatial_day’ functions, and in fordyn_scenario(), if requested.</li>
+<li>Bug correction: root depth parameters (Z50, Z95) of planted shrubs in fordyn_land</li>
+<li>Bug correction: updated state objects are now returned by *_spatial_day functions when using parallelization</li>
+<li>Bug correction: *_spatial_day functions no longer fail when some elements cannot be simulated (e.g. rock)</li>
+<li>Bug correction: control parameter ‘VG_PTF’ is now used in ’*_spatial’ and ’*_spatial_day’ functions when soils are data frames</li>
+<li>Functions update_landscape(), fordyn_scenario() and fordyn_land() are faster for large numbers of stands, because columns are no longer modified row by row.</li>
+<li>Function dispersal() is much faster, particularly for large numbers of stands. The dispersal kernel is now integrated exactly, which slightly modifies seed bank percentages, and results with ‘stochastic_resampling = TRUE’ differ from previous versions for the same random seed.</li>
+<li>Bug correction: dispersal() no longer fails when no stand produces seeds or when a single distance step is used</li>
+<li>Function check_forests() now reports zero values in tree density, diameter and height, and in shrub cover and height. New parameter ‘zero_action’ allows removing the corresponding records.</li>
+<li>Bug correction: check_forests() with missing_action = “filter” now removes the records with missing values, instead of the valid ones, and processes trees and shrubs independently</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="3.0.1" id="medfateland-301">medfateland 3.0.1<a class="anchor" aria-label="anchor" href="#medfateland-301"></a></h2>
 <ul><li>Allows parsing deadwood if present in forestable data</li>
 <li>Default rhizosphereOverlap set to total in watershed simulations</li>
 <li>Incorporation of mean soil porosity in interflow calculations</li>
 <li>Improvement of function update_landscape() to control updated columns</li>
 <li>Bug correction: plantation in fordyn_land</li>
+<li>Bug correction: leaf area of cut trees is now removed in fordyn_land</li>
+<li>Bug correction: shrub clearing in fordyn_land now reduces shrub density and leaf area in addition to cover, so that cover is not recovered the following year</li>
 <li>Bug correction: spwb-initialized objects in fordyn_spatial</li>
 </ul></div>
     <div class="section level2">

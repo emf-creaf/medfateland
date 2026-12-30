@@ -49,3 +49,63 @@ state variables.
 ## Author
 
 Miquel De Cáceres Ainsa, CREAF.
+
+## Examples
+
+``` r
+# \donttest{
+# Load example landscape data
+data("example_ifn")
+  
+# Load example meteo data frame from package meteoland
+data("examplemeteo")
+  
+# Load default medfate parameters
+data("SpParamsMED")
+
+# Select three stands
+x <- example_ifn[1:3, ]
+
+# Simulate water balance for the first ten days
+res1 <- spwb_spatial(x, SpParamsMED, examplemeteo[1:10, ])
+#> 
+#> ── Simulation of model 'spwb' ──────────────────────────────────────────────────
+#> ℹ Checking sf input
+#> ✔ Checking sf input [5ms]
+#> 
+#> ℹ Checking meteo object input
+#> ✔ Checking meteo object input [8ms]
+#> 
+#> ℹ Creating 3 input objects for model 'spwb'
+#> ✔ Creating 3 input objects for model 'spwb' [43ms]
+#> 
+#> ℹ Performing 'spwb' simulations on 3 locations
+#> ✔ Performing 'spwb' simulations on 3 locations [4ms]
+#> 
+#> ✔ No simulation errors detected
+
+# Update the landscape with the final state of the simulation
+x_updated <- update_landscape(x, res1)
+
+# Continue the simulation for the following ten days
+res2 <- spwb_spatial(x_updated, SpParamsMED, examplemeteo[11:20, ])
+#> 
+#> ── Simulation of model 'spwb' ──────────────────────────────────────────────────
+#> ℹ Checking sf input
+#> ✔ Checking sf input [5ms]
+#> 
+#> ℹ Checking meteo object input
+#> ℹ All input objects are already available for 'spwb'
+#> ℹ Checking meteo object input
+
+#> ✔ Checking meteo object input [9ms]
+#> 
+#> ℹ Performing 'spwb' simulations on 3 locations
+#> ✔ Performing 'spwb' simulations on 3 locations [41ms]
+#> 
+#> ✔ No simulation errors detected
+
+# Update soil only, leaving other columns unmodified
+x_soil <- update_landscape(x, res1, columns = "soil")
+# }
+```

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">medfateland</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -73,7 +73,8 @@
 <span>  missing_action <span class="op">=</span> <span class="st">"no_action"</span>,</span>
 <span>  default_forest <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  progress <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  zero_action <span class="op">=</span> <span class="st">"no_action"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">check_soils</span><span class="op">(</span></span>
@@ -118,6 +119,10 @@
 <dd><p>A logical flag to print information about progress.</p></dd>
 
 
+<dt id="arg-zero-action">zero_action<a class="anchor" aria-label="anchor" href="#arg-zero-action"></a></dt>
+<dd><p>Action to perform for tree/shrub records with zero values in density, diameter, height or cover, either "no_action" (for checks) or "filter" (remove those records).</p></dd>
+
+
 <dt id="arg-check-equal-layers">check_equal_layers<a class="anchor" aria-label="anchor" href="#arg-check-equal-layers"></a></dt>
 <dd><p>Logical flag to test whether soils have the same number of layers.</p></dd>
 
@@ -125,8 +130,8 @@
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>All functions return a modified <code><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a></code> object if <code>missing_action</code> is either <code>"filter"</code> or <code>"default"</code>. Otherwise,
-they return an invisible tibble with logical columns indicating where missing information is. In <code>check_forests()</code> the function will return a modified object if
-parameter <code>default_forest</code> is provided.</p>
+they return an invisible tibble with logical columns indicating where missing information is. In <code>check_forests()</code> the function will also return a modified object if
+parameter <code>default_forest</code> is provided or if <code>zero_action = "filter"</code>. Otherwise, the tibble returned by <code>check_forests()</code> also indicates where zero values are.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -134,7 +139,9 @@ parameter <code>default_forest</code> is provided.</p>
 <p>Function <code>check_land_cover()</code> checks that column <code>"land_cover_type"</code> does not contain missing values.</p>
 <p>Function <code>check_forests()</code> checks first that <code><a href="https://emf-creaf.github.io/medfate/reference/forest.html" class="external-link">forest</a></code> objects are defined in "wildland" locations. Then, it looks for missing
 data in tree or shrub attributes required for simulations. If <code>SpParams</code> is provided, the function also checks
-whether species names are within the taxa represented in <code>SpParams</code>. If <code>default_forest</code> is provided, the function will use it to fill locations with missing forests objects.</p>
+whether species names are within the taxa represented in <code>SpParams</code>. If <code>default_forest</code> is provided, the function will use it to fill locations with missing forests objects.
+The function also looks for zero values in tree density (<code>N</code>), diameter (<code>DBH</code>) and height (<code>Height</code>), and in shrub cover (<code>Cover</code>) and height (<code>Height</code>).
+Zero values are always reported, but the corresponding records are only removed if <code>zero_action = "filter"</code>. Locations are kept even if all their tree or shrub records are removed.</p>
 <p>Function <code>check_soils()</code> checks first that "wildland" and "agriculture" locations have a defined soil object. Then it looks for missing data in required
 soil physical parameters.</p>
     </div>
@@ -151,6 +158,7 @@ soil physical parameters.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> No wildland locations with NULL values in column 'forest'.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> All objects in column 'forest' have the right class.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> No missing/wrong values detected in key tree/shrub attributes of 'forest' objects.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> No zero values detected in key tree/shrub attributes of 'forest' objects.</span>
 <span class="r-in"><span><span class="fu">check_soils</span><span class="op">(</span><span class="va">example_ifn</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> No wildland/agriculture locations with NULL values in column 'soil'.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> No missing values detected in key soil attributes.</span>

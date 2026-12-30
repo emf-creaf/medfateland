@@ -49,11 +49,6 @@ library(forestables)
 
     ## Loading required package: dtplyr
 
-    ## Warning: ✖ mdbtools system utility not found.
-    ## ℹ mdbtools is needed to read Spanish inventory (IFN) data.
-    ## ℹ Please check your package manager (apt, brew, port...) to install it.
-    ## ℹ More info at https://github.com/mdbtools/mdbtools
-
 ## A. General procedure
 
 The functions introduced in this procedure are meant to be executed
@@ -114,7 +109,7 @@ raster for Catalonia at 30 m resolution, which we load using package
 
 ``` r
 
-dataset_path <- "~/OneDrive/EMF_datasets/"
+dataset_path <- "~/emf_datasets/"
 dem <- terra::rast(paste0(dataset_path,"Topography/Catalunya/MET30_ETRS89_ICGC/MET30m_ETRS89_UTM31_ICGC.tif"))
 dem
 ```
@@ -304,6 +299,8 @@ check_forests(y_2)
 
     ## ! Missing tree height values detected for 28 (100%) in 3 wildland locations (100%).
 
+    ## ✔ No zero values detected in key tree/shrub attributes of 'forest' objects.
+
 The function alerts us that height values are missing. Since they are
 required for simulations using **medfate**, we need to estimate them.
 While being overly simplistic, here we use one allometric equation for
@@ -335,6 +332,8 @@ check_forests(y_2)
     ## ✔ All objects in column 'forest' have the right class.
 
     ## ✔ No missing/wrong values detected in key tree/shrub attributes of 'forest' objects.
+
+    ## ✔ No zero values detected in key tree/shrub attributes of 'forest' objects.
 
 ### Soil parameterization
 
@@ -671,6 +670,8 @@ check_forests(y_1)
     ## ✔ All objects in column 'forest' have the right class.
 
     ## ✔ No missing/wrong values detected in key tree/shrub attributes of 'forest' objects.
+
+    ## ✔ No zero values detected in key tree/shrub attributes of 'forest' objects.
 
 ### Remaining steps
 

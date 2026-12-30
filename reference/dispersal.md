@@ -106,52 +106,52 @@ example_watershed_utm31 <- sf::st_transform(example_watershed, crs = 32631)
 # Estimate seed production and dispersal over the watershed
 seedbank_list <- dispersal(example_watershed_utm31, SpParamsMED)
 #> ℹ Seed bank mortality
-#> ✔ Seed bank mortality [15ms]
+#> ✔ Seed bank mortality [7ms]
 #> 
 #> ℹ Seed production
 #> ✔ Seed production [13ms]
 #> 
 #> ℹ Kernel estimation
-#> ✔ Kernel estimation [679ms]
+#> ✔ Kernel estimation [10ms]
 #> 
 #> ℹ Seed dispersal
-#> ✔ Seed dispersal [2.7s]
+#> ✔ Seed dispersal [18ms]
 #> 
 
 seedbank_list[[1]]
 #>                   Species   Percent
-#> 1          Acer campestre  2.608940
-#> 2     Colutea arborescens 12.593774
-#> 3     Coriaria myrtifolia  2.161164
-#> 4        Cornus sanguinea  1.779891
-#> 5        Corylus avellana  1.779891
-#> 6          Crataegus spp.  2.523497
-#> 7       Cytisus scoparius 11.281491
-#> 8             Daphne spp.  2.528290
-#> 9          Dorycnium spp. 32.933334
-#> 10           Genista spp. 53.627022
-#> 11           Hedera helix 17.491668
-#> 12     Juniperus communis 11.127593
-#> 13         Lavandula spp.  1.863512
-#> 14      Ligustrum vulgare 22.116229
-#> 15          Lonicera spp. 15.433666
-#> 16 Phillyrea angustifolia  5.497512
-#> 17       Pinus halepensis  4.348542
-#> 18            Pinus nigra 17.521331
-#> 19       Pinus sylvestris 28.486686
-#> 20     Pistacia lentiscus  5.098280
-#> 21           Populus spp.  1.779891
-#> 22      Quercus coccifera 34.397097
-#> 23        Quercus faginea 21.551717
-#> 24           Quercus ilex  6.274062
-#> 25           Rhamnus spp.  2.452979
-#> 26             Ribes spp. 10.298544
-#> 27              Rosa spp. 20.060708
-#> 28             Rubus spp. 64.958064
-#> 29             Salix spp.  1.779891
-#> 30      Salvia rosmarinus 48.519881
-#> 31              Ulex spp.  2.434644
-#> 32          Viburnum spp. 19.875410
+#> 1          Acer campestre  2.609467
+#> 2     Colutea arborescens 12.541382
+#> 3     Coriaria myrtifolia  2.160571
+#> 4        Cornus sanguinea  1.780572
+#> 5        Corylus avellana  1.780572
+#> 6          Crataegus spp.  2.523066
+#> 7       Cytisus scoparius 11.229625
+#> 8             Daphne spp.  2.528798
+#> 9          Dorycnium spp. 32.954534
+#> 10           Genista spp. 53.580031
+#> 11           Hedera helix 17.444832
+#> 12     Juniperus communis 11.075669
+#> 13         Lavandula spp.  1.862964
+#> 14      Ligustrum vulgare 22.069434
+#> 15          Lonicera spp. 15.387128
+#> 16 Phillyrea angustifolia  5.495999
+#> 17       Pinus halepensis  4.347152
+#> 18            Pinus nigra 17.525038
+#> 19       Pinus sylvestris 28.443155
+#> 20     Pistacia lentiscus  5.097218
+#> 21           Populus spp.  1.780572
+#> 22      Quercus coccifera 34.368861
+#> 23        Quercus faginea 21.501462
+#> 24           Quercus ilex  6.275634
+#> 25           Rhamnus spp.  2.452531
+#> 26             Ribes spp. 10.246775
+#> 27              Rosa spp. 20.012065
+#> 28             Rubus spp. 64.934388
+#> 29             Salix spp.  1.780572
+#> 30      Salvia rosmarinus 48.538792
+#> 31              Ulex spp.  2.434838
+#> 32          Viburnum spp. 19.826507
 
 # Transform to UTM31
 example_ifn_utm31 <- sf::st_transform(example_ifn, crs = 32631)
@@ -159,53 +159,53 @@ example_ifn_utm31 <- sf::st_transform(example_ifn, crs = 32631)
 # Estimate seed production and dispersal over the set of forest inventory plots
 seedbank_list <- dispersal(example_ifn_utm31, SpParamsMED)
 #> ℹ Seed bank mortality
-#> ✔ Seed bank mortality [22ms]
+#> ✔ Seed bank mortality [13ms]
 #> 
 #> ℹ Seed production
-#> ✔ Seed production [16ms]
+#> ✔ Seed production [15ms]
 #> 
 #> ℹ Kernel estimation
-#> ✔ Kernel estimation [781ms]
+#> ✔ Kernel estimation [9ms]
 #> 
 #> ℹ Seed dispersal
-#> ✔ Seed dispersal [10.2s]
+#> ✔ Seed dispersal [27ms]
 #> 
 
 seedbank_list[[1]]
 #>                   Species   Percent
-#> 1          Acer campestre  3.930318
-#> 2      Buxus sempervirens  1.105246
-#> 3     Colutea arborescens 63.099736
-#> 4     Coriaria myrtifolia  3.613453
-#> 5        Cornus sanguinea  2.423577
-#> 6        Corylus avellana  2.423577
-#> 7          Crataegus spp.  5.822714
-#> 8       Cytisus scoparius 65.683790
-#> 9             Daphne spp.  3.930318
-#> 10         Dorycnium spp.  2.176420
-#> 11           Genista spp. 78.548559
-#> 12           Hedera helix 71.033800
-#> 13     Juniperus communis 63.856709
-#> 14         Lavandula spp.  1.818856
-#> 15      Ligustrum vulgare 74.805260
-#> 16          Lonicera spp. 64.987150
-#> 17 Phillyrea angustifolia  3.687517
-#> 18       Pinus halepensis  8.234622
-#> 19            Pinus nigra 15.061614
-#> 20       Pinus sylvestris 84.642661
-#> 21     Pistacia lentiscus  3.101224
-#> 22           Populus spp.  2.991203
-#> 23      Quercus coccifera 77.907326
-#> 24        Quercus faginea 73.178480
-#> 25           Quercus ilex  4.735768
-#> 26           Rhamnus spp.  4.758933
-#> 27             Ribes spp. 64.087529
-#> 28              Rosa spp. 73.242211
-#> 29             Rubus spp. 90.007868
-#> 30             Salix spp.  2.423577
-#> 31      Salvia rosmarinus 14.565035
-#> 32             Tilia spp.  1.506741
-#> 33              Ulex spp.  2.847994
-#> 34          Viburnum spp. 76.993421
+#> 1          Acer campestre  3.940658
+#> 2      Buxus sempervirens  1.108031
+#> 3     Colutea arborescens 63.004756
+#> 4     Coriaria myrtifolia  3.622573
+#> 5        Cornus sanguinea  2.430009
+#> 6        Corylus avellana  2.430009
+#> 7          Crataegus spp.  5.838223
+#> 8       Cytisus scoparius 65.596057
+#> 9             Daphne spp.  3.940658
+#> 10         Dorycnium spp.  2.181873
+#> 11           Genista spp. 78.493276
+#> 12           Hedera helix 70.959889
+#> 13     Juniperus communis 63.763759
+#> 14         Lavandula spp.  1.823422
+#> 15      Ligustrum vulgare 74.740949
+#> 16          Lonicera spp. 64.897261
+#> 17 Phillyrea angustifolia  3.696767
+#> 18       Pinus halepensis  8.255366
+#> 19            Pinus nigra 15.099544
+#> 20       Pinus sylvestris 84.604044
+#> 21     Pistacia lentiscus  3.108995
+#> 22           Populus spp.  2.999072
+#> 23      Quercus coccifera 77.850391
+#> 24        Quercus faginea 73.109076
+#> 25           Quercus ilex  4.747686
+#> 26           Rhamnus spp.  4.771654
+#> 27             Ribes spp. 63.995074
+#> 28              Rosa spp. 73.173948
+#> 29             Rubus spp. 89.982653
+#> 30             Salix spp.  2.430009
+#> 31      Salvia rosmarinus 14.601603
+#> 32             Tilia spp.  1.510649
+#> 33              Ulex spp.  2.855175
+#> 34          Viburnum spp. 76.934317
 # }
 ```

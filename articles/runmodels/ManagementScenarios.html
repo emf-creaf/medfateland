@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../../index.html">medfateland</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,7 +79,7 @@
                         <h4 data-toc-skip class="author">Miquel De
 Caceres</h4>
             
-            <h4 data-toc-skip class="date">2026-12-01</h4>
+            <h4 data-toc-skip class="date">2026-12-30</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/emf-creaf/medfateland/blob/HEAD/vignettes/runmodels/ManagementScenarios.Rmd" class="external-link"><code>vignettes/runmodels/ManagementScenarios.Rmd</code></a></small>
       <div class="d-none name"><code>ManagementScenarios.Rmd</code></div>
@@ -91,7 +91,7 @@ Caceres</h4>
 <h2 id="aim">Aim<a class="anchor" aria-label="anchor" href="#aim"></a>
 </h2>
 <p>The aim of this vignette is to illustrate how to use
-<strong>medfateland</strong> (v. 3.0.1) to carry out simulations of
+<strong>medfateland</strong> (v. 3.0.2) to carry out simulations of
 forest dynamics on a set of forest stands while evaluating a
 demand-based management scenario. In particular, we will illustrate the
 use of functions <code><a href="../../reference/create_management_scenario.html">create_management_scenario()</a></code> and
@@ -198,7 +198,7 @@ prescription parameters for a set of species. This is loaded using:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"defaultPrescriptionsBySpecies"</span><span class="op">)</span></span></code></pre></div>
 <p>The columns of this data frame are the same as the parameter names
-required by function <code>defaultManagementFunction()</code> of package
+required by function <code><a href="https://emf-creaf.github.io/medfate/reference/defaultManagementFunction.html" class="external-link">defaultManagementFunction()</a></code> of package
 <strong>medfate</strong>:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">defaultPrescriptionsBySpecies</span><span class="op">)</span></span></code></pre></div>
@@ -358,10 +358,10 @@ simulations.</p>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Simulation of a management/fire scenario with fordyn</span> <span style="color: #00BBBB;">────────────────────────</span></span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Checking sf input</span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking sf input <span style="color: #B2B2B2;">[7ms]</span></span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking sf input <span style="color: #B2B2B2;">[5ms]</span></span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Checking meteo object input</span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking meteo object input <span style="color: #B2B2B2;">[10ms]</span></span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking meteo object input <span style="color: #B2B2B2;">[9ms]</span></span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## ── <span style="font-weight: bold;">Scenario parameters</span> ──</span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
@@ -384,25 +384,28 @@ simulations.</p>
 <pre><code><span><span class="co">## • Seed bank dynamics and seed dispersal...</span></span></code></pre>
 <pre><code><span><span class="co">## • Calling fordyn_spatial...</span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Checking sf input</span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking sf input <span style="color: #B2B2B2;">[12ms]</span></span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking sf input <span style="color: #B2B2B2;">[6ms]</span></span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Checking meteo object input</span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking meteo object input <span style="color: #B2B2B2;">[10ms]</span></span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking meteo object input <span style="color: #B2B2B2;">[13ms]</span></span></span></code></pre>
+<pre><code><span><span class="co">## </span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Launching 10 parallel processes</span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Launching 10 parallel processes <span style="color: #B2B2B2;">[220ms]</span></span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Creating 10 input objects for model 'fordyn'</span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Creating 10 input objects for model 'fordyn' <span style="color: #B2B2B2;">[430ms]</span></span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Creating 10 input objects for model 'fordyn' <span style="color: #B2B2B2;">[5.6s]</span></span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Preparing data for parallelization</span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Preparing data for parallelization <span style="color: #B2B2B2;">[15ms]</span></span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Preparing data for parallelization <span style="color: #B2B2B2;">[5ms]</span></span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Launching parallel computation (cores = 10; chunk size = 2)</span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Launching parallel computation (cores = 10; chunk size = 2) <span style="color: #B2B2B2;">[5.8s]</span></span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Launching parallel computation (cores = 10; chunk size = 2) <span style="color: #B2B2B2;">[1.2s]</span></span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Retrieval of results</span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Retrieval of results <span style="color: #B2B2B2;">[12ms]</span></span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> No simulation errors detected</span></span></code></pre>
-<pre><code><span><span class="co">## • Final volume: 63731 m3</span></span></code></pre>
+<pre><code><span><span class="co">## • Final volume: 63732 m3</span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## ──  [ Year 2002 (2/2) ]</span></span></code></pre>
 <pre><code><span><span class="co">## • Demand (incl. offset): 2765 m3</span></span></code></pre>
@@ -415,20 +418,23 @@ simulations.</p>
 <pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking sf input <span style="color: #B2B2B2;">[6ms]</span></span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Checking meteo object input</span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking meteo object input <span style="color: #B2B2B2;">[9ms]</span></span></span></code></pre>
+<pre><code><span><span class="co">## </span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Launching 10 parallel processes</span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> All input objects are already available for 'fordyn'</span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Checking meteo object input<span style="color: #00BB00;">✔</span> Checking meteo object input <span style="color: #B2B2B2;">[14ms]</span></span></span>
+<pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Launching 10 parallel processes<span style="color: #00BB00;">✔</span> Launching 10 parallel processes <span style="color: #B2B2B2;">[229ms]</span></span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Preparing data for parallelization</span></span>
-<span><span class="co">## <span style="color: #00BB00;">✔</span> Preparing data for parallelization <span style="color: #B2B2B2;">[10ms]</span></span></span>
+<span><span class="co">## <span style="color: #00BB00;">✔</span> Preparing data for parallelization <span style="color: #B2B2B2;">[12ms]</span></span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Launching parallel computation (cores = 10; chunk size = 2)</span></span>
-<span><span class="co">## <span style="color: #00BB00;">✔</span> Launching parallel computation (cores = 10; chunk size = 2) <span style="color: #B2B2B2;">[13.4s]</span></span></span>
+<span><span class="co">## <span style="color: #00BB00;">✔</span> Launching parallel computation (cores = 10; chunk size = 2) <span style="color: #B2B2B2;">[13.1s]</span></span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Retrieval of results</span></span>
-<span><span class="co">## <span style="color: #00BB00;">✔</span> Retrieval of results <span style="color: #B2B2B2;">[9ms]</span></span></span>
+<span><span class="co">## <span style="color: #00BB00;">✔</span> Retrieval of results <span style="color: #B2B2B2;">[14ms]</span></span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## <span style="color: #00BB00;">✔</span> No simulation errors detected</span></span>
-<span><span class="co">## • Final volume: 61583 m3</span></span>
+<span><span class="co">## • Final volume: 61586 m3</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## ── <span style="font-weight: bold;">Arranging output</span> ──</span></span>
 <span><span class="co">## </span></span>
@@ -443,7 +449,7 @@ first decides and reports how many forest stands will be simulated and,
 after these are completed, it summarizes the results.</p>
 <p>Function <code><a href="../../reference/fordyn_scenario.html">fordyn_scenario()</a></code> returns a list whose elements
 are:</p>
-<div class="sourceCode" id="cb90"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb96"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">fs_12</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "result_sf"             "result_volumes"        "result_volumes_spp"   </span></span>
 <span><span class="co">## [4] "result_volumes_demand" "next_demand"           "next_sf"</span></span></code></pre>
@@ -452,9 +458,9 @@ the actual simulation results, whereas the last two elements are used
 for subsequent simulations (see next section).</p>
 <p>Stand-level results are available in element <code>result_sf</code>.
 The column names of this <code>sf</code> object should be easy to
-interpret if you have experience with functions <code>fordyn()</code> or
+interpret if you have experience with functions <code><a href="https://emf-creaf.github.io/medfate/reference/fordyn.html" class="external-link">fordyn()</a></code> or
 <code><a href="../../reference/spwb_spatial.html">fordyn_spatial()</a></code>:</p>
-<div class="sourceCode" id="cb92"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb98"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fs_12</span><span class="op">$</span><span class="va">result_sf</span></span></code></pre></div>
 <pre><code><span><span class="co">## Simple feature collection with 10 features and 8 fields</span></span>
 <span><span class="co">## Geometry type: POINT</span></span>
@@ -464,16 +470,16 @@ interpret if you have experience with functions <code>fordyn()</code> or
 <span><span class="co">## <span style="color: #949494;"># A tibble: 10 × 9</span></span></span>
 <span><span class="co">##               geometry id        tree_table         shrub_table dead_tree_table</span></span>
 <span><span class="co">##            <span style="color: #949494; font-style: italic;">&lt;POINT [°]&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>         </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 1</span> (1.901727 41.96974) 081047_A1 <span style="color: #949494;">&lt;tibble [50 × 13]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 2</span> (1.925861 41.96997) 081048_A1 <span style="color: #949494;">&lt;tibble [45 × 13]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 3</span> (1.937928 41.97008) 081049_A1 <span style="color: #949494;">&lt;tibble [15 × 13]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 4</span> (1.949995 41.97019) 081050_A1 <span style="color: #949494;">&lt;tibble [47 × 13]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 5</span>  (1.962062 41.9703) 081051_A1 <span style="color: #949494;">&lt;tibble [35 × 13]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 6</span> (1.974129 41.97041) 081052_A1 <span style="color: #949494;">&lt;tibble [56 × 13]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 7</span> (1.986197 41.97052) 081053_A1 <span style="color: #949494;">&lt;tibble [61 × 13]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 8</span> (1.998264 41.97062) 081054_A1 <span style="color: #949494;">&lt;tibble [71 × 13]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 9</span> (2.010331 41.97073) 081055_A1 <span style="color: #949494;">&lt;tibble [39 × 13]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">10</span> (2.022399 41.97083) 081056_A1 <span style="color: #949494;">&lt;tibble [64 × 13]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 1</span> (1.901727 41.96974) 081047_A1 <span style="color: #949494;">&lt;tibble [50 × 15]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 2</span> (1.925861 41.96997) 081048_A1 <span style="color: #949494;">&lt;tibble [45 × 15]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 3</span> (1.937928 41.97008) 081049_A1 <span style="color: #949494;">&lt;tibble [15 × 15]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 4</span> (1.949995 41.97019) 081050_A1 <span style="color: #949494;">&lt;tibble [47 × 15]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 5</span>  (1.962062 41.9703) 081051_A1 <span style="color: #949494;">&lt;tibble [35 × 15]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 6</span> (1.974129 41.97041) 081052_A1 <span style="color: #949494;">&lt;tibble [56 × 15]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 7</span> (1.986197 41.97052) 081053_A1 <span style="color: #949494;">&lt;tibble [63 × 15]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 8</span> (1.998264 41.97062) 081054_A1 <span style="color: #949494;">&lt;tibble [73 × 15]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 9</span> (2.010331 41.97073) 081055_A1 <span style="color: #949494;">&lt;tibble [39 × 15]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">10</span> (2.022399 41.97083) 081056_A1 <span style="color: #949494;">&lt;tibble [64 × 15]&gt;</span> <span style="color: #949494;">&lt;tibble&gt;</span>    <span style="color: #949494;">&lt;tibble&gt;</span>       </span></span>
 <span><span class="co">## <span style="color: #949494;"># ℹ 4 more variables: dead_shrub_table &lt;list&gt;, cut_tree_table &lt;list&gt;,</span></span></span>
 <span><span class="co">## <span style="color: #949494;">#   cut_shrub_table &lt;list&gt;, summary &lt;list&gt;</span></span></span></code></pre>
 <p>Another important element of the results is
@@ -482,22 +488,22 @@ interpret if you have experience with functions <code>fordyn()</code> or
 <p>First, we can inspect for each year the volume corresponding to the
 initial and final standing stock, the forest growth and the extracted
 wood:</p>
-<div class="sourceCode" id="cb94"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb100"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fs_12</span><span class="op">$</span><span class="va">result_volumes</span><span class="op">[</span>,<span class="fl">1</span><span class="op">:</span><span class="fl">7</span><span class="op">]</span></span></code></pre></div>
 <pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 2 × 7</span></span></span>
 <span><span class="co">##    Year initial growth mortality extracted  final cumulative_growth</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">2</span>001  <span style="text-decoration: underline;">66</span>449.   519.      51.4     <span style="text-decoration: underline;">3</span>185. <span style="text-decoration: underline;">63</span>731.              519.</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span>  <span style="text-decoration: underline;">2</span>002  <span style="text-decoration: underline;">63</span>731.   470.      47.0     <span style="text-decoration: underline;">2</span>571. <span style="text-decoration: underline;">61</span>583.              989.</span></span></code></pre>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">2</span>001  <span style="text-decoration: underline;">66</span>449.   521.      51.6     <span style="text-decoration: underline;">3</span>185. <span style="text-decoration: underline;">63</span>732.              521.</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">2</span>  <span style="text-decoration: underline;">2</span>002  <span style="text-decoration: underline;">63</span>732.   473.      47.0     <span style="text-decoration: underline;">2</span>572. <span style="text-decoration: underline;">61</span>586.              993.</span></span></code></pre>
 <p>The same figures can be inspected, but corresponding to those species
 for which demand has been defined:</p>
-<div class="sourceCode" id="cb96"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb102"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fs_12</span><span class="op">$</span><span class="va">result_volumes</span><span class="op">[</span>,<span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">8</span><span class="op">:</span><span class="fl">11</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
 <pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 2 × 5</span></span></span>
 <span><span class="co">##    Year cumulative_extraction initial_target growth_target mortality_target</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">2</span>001                 <span style="text-decoration: underline;">3</span>185.         <span style="text-decoration: underline;">62</span>682.          494.             47.1</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span>  <span style="text-decoration: underline;">2</span>002                 <span style="text-decoration: underline;">5</span>756.         <span style="text-decoration: underline;">62</span>294.          452.             45.9</span></span></code></pre>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">2</span>001                 <span style="text-decoration: underline;">3</span>185.         <span style="text-decoration: underline;">62</span>682.          495.             47.3</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">2</span>  <span style="text-decoration: underline;">2</span>002                 <span style="text-decoration: underline;">5</span>757.         <span style="text-decoration: underline;">62</span>296.          455.             45.9</span></span></code></pre>
 <p>Finally, we can display for each step what was the nominal demand
 (according to the input), the actual demand (once the offset of previous
 years was included), as well as the cumulative nominal demand and
@@ -505,13 +511,13 @@ cumulative extracted volumes. While strong disagreements can exist
 between demand and extracted wood at the annual level, the cumulative
 columns mentioned are important to check whether simulations fulfilled
 the required demand in the long term.</p>
-<div class="sourceCode" id="cb98"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb104"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fs_12</span><span class="op">$</span><span class="va">result_volumes</span><span class="op">[</span>,<span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">12</span><span class="op">:</span><span class="fl">16</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
 <pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 2 × 6</span></span></span>
 <span><span class="co">##    Year extracted_target final_target nominal_demand demand_offset actual_demand</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">2</span>001             835.       <span style="text-decoration: underline;">63</span>731.           <span style="text-decoration: underline;">1</span>800            0          <span style="text-decoration: underline;">1</span>800 </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span>  <span style="text-decoration: underline;">2</span>002            <span style="text-decoration: underline;">2</span>571.       <span style="text-decoration: underline;">61</span>583.           <span style="text-decoration: underline;">1</span>800          965.         <span style="text-decoration: underline;">2</span>765.</span></span></code></pre>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">2</span>001             835.       <span style="text-decoration: underline;">63</span>732.           <span style="text-decoration: underline;">1</span>800            0          <span style="text-decoration: underline;">1</span>800 </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">2</span>  <span style="text-decoration: underline;">2</span>002            <span style="text-decoration: underline;">2</span>572.       <span style="text-decoration: underline;">61</span>586.           <span style="text-decoration: underline;">1</span>800          965.         <span style="text-decoration: underline;">2</span>765.</span></span></code></pre>
 <div class="section level3">
 <h3 id="continuing-a-previous-simulation">Continuing a previous simulation<a class="anchor" aria-label="anchor" href="#continuing-a-previous-simulation"></a>
 </h3>
@@ -520,7 +526,7 @@ the required demand in the long term.</p>
 simulation starting at the point where the previous one finished. The
 element <code>next_sf</code> contains the <code>sf</code> object
 corresponding to the final state of the simulation:</p>
-<div class="sourceCode" id="cb100"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb106"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fs_12</span><span class="op">$</span><span class="va">next_sf</span></span></code></pre></div>
 <pre><code><span><span class="co">## Simple feature collection with 10 features and 12 fields</span></span>
 <span><span class="co">## Geometry type: POINT</span></span>
@@ -545,14 +551,14 @@ corresponding to the final state of the simulation:</p>
 <span><span class="co">## <span style="color: #949494;">#   management_arguments &lt;list&gt;, state &lt;list&gt;</span></span></span></code></pre>
 <p>On the other hand, in demand-based scenarios there may be demand
 offsets that need to be carried on to the next simulations:</p>
-<div class="sourceCode" id="cb102"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb108"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fs_12</span><span class="op">$</span><span class="va">next_demand</span></span></code></pre></div>
 <pre><code><span><span class="co">## $offset</span></span>
 <span><span class="co">## Pinus nigra/Pinus sylvestris             Pinus halepensis </span></span>
-<span><span class="co">##                    -14.78572                    209.11912 </span></span>
+<span><span class="co">##                    -15.76286                    209.39333 </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## $last_growth</span></span>
-<span><span class="co">## [1] 452.1726</span></span></code></pre>
+<span><span class="co">## [1] 454.593</span></span></code></pre>
 <p>In addition to the demand offset for each species or species group,
 note that <code>next_demand</code> also contains information about the
 last growth. This is necessary for scenarios where demand is modulated
@@ -561,7 +567,7 @@ depending on intended extraction rates and past growth.</p>
 in our example), we can simply call <code><a href="../../reference/fordyn_scenario.html">fordyn_scenario()</a></code> along
 with the result of the previous simulation instead of the original
 <code>sf</code> object:</p>
-<div class="sourceCode" id="cb104"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb110"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fs_3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/fordyn_scenario.html">fordyn_scenario</a></span><span class="op">(</span><span class="va">fs_12</span>, <span class="va">SpParamsMED</span>, meteo <span class="op">=</span> <span class="va">meteo_03</span>, </span>
 <span>                        management_scenario <span class="op">=</span> <span class="va">scen</span>,</span>
 <span>                        parallelize <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
@@ -574,7 +580,7 @@ with the result of the previous simulation instead of the original
 <pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking sf input <span style="color: #B2B2B2;">[8ms]</span></span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Checking meteo object input</span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking meteo object input <span style="color: #B2B2B2;">[7ms]</span></span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking meteo object input <span style="color: #B2B2B2;">[8ms]</span></span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## ── <span style="font-weight: bold;">Scenario parameters</span> ──</span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
@@ -583,7 +589,7 @@ with the result of the previous simulation instead of the original
 <pre><code><span><span class="co">## • Number of years: 1</span></span></code></pre>
 <pre><code><span><span class="co">## • Management scenario type: input_demand</span></span></code></pre>
 <pre><code><span><span class="co">## • Default volume function</span></span></code></pre>
-<pre><code><span><span class="co">## • Initial volume: 61583 m3</span></span></code></pre>
+<pre><code><span><span class="co">## • Initial volume: 61586 m3</span></span></code></pre>
 <pre><code><span><span class="co">## • Seed dispersal process included.</span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## ── <span style="font-weight: bold;">Simulation</span> ──</span></span></code></pre>
@@ -599,20 +605,23 @@ with the result of the previous simulation instead of the original
 <pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking sf input <span style="color: #B2B2B2;">[5ms]</span></span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Checking meteo object input</span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Checking meteo object input <span style="color: #B2B2B2;">[13ms]</span></span></span></code></pre>
+<pre><code><span><span class="co">## </span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Launching 10 parallel processes</span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> All input objects are already available for 'fordyn'</span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Checking meteo object input<span style="color: #00BB00;">✔</span> Checking meteo object input <span style="color: #B2B2B2;">[9ms]</span></span></span>
+<pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Launching 10 parallel processes<span style="color: #00BB00;">✔</span> Launching 10 parallel processes <span style="color: #B2B2B2;">[203ms]</span></span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Preparing data for parallelization</span></span>
-<span><span class="co">## <span style="color: #00BB00;">✔</span> Preparing data for parallelization <span style="color: #B2B2B2;">[15ms]</span></span></span>
+<span><span class="co">## <span style="color: #00BB00;">✔</span> Preparing data for parallelization <span style="color: #B2B2B2;">[10ms]</span></span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Launching parallel computation (cores = 10; chunk size = 2)</span></span>
 <span><span class="co">## <span style="color: #00BB00;">✔</span> Launching parallel computation (cores = 10; chunk size = 2) <span style="color: #B2B2B2;">[12.6s]</span></span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Retrieval of results</span></span>
-<span><span class="co">## <span style="color: #00BB00;">✔</span> Retrieval of results <span style="color: #B2B2B2;">[9ms]</span></span></span>
+<span><span class="co">## <span style="color: #00BB00;">✔</span> Retrieval of results <span style="color: #B2B2B2;">[13ms]</span></span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## <span style="color: #00BB00;">✔</span> No simulation errors detected</span></span>
-<span><span class="co">## • Final volume: 61962 m3</span></span>
+<span><span class="co">## • Final volume: 61964 m3</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## ── <span style="font-weight: bold;">Arranging output</span> ──</span></span>
 <span><span class="co">## </span></span>

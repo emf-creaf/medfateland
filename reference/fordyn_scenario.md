@@ -299,7 +299,7 @@ fs_12 <- fordyn_scenario(example_subset, SpParamsMED, meteo = examplemeteo,
 #> ✔ Checking sf input [4ms]
 #> 
 #> ℹ Checking meteo object input
-#> ✔ Checking meteo object input [8ms]
+#> ✔ Checking meteo object input [9ms]
 #> 
 #> 
 #> ── Scenario parameters ──
@@ -326,10 +326,10 @@ fs_12 <- fordyn_scenario(example_subset, SpParamsMED, meteo = examplemeteo,
 #> ✔ Checking sf input [6ms]
 #> 
 #> ℹ Checking meteo object input
-#> ✔ Checking meteo object input [8ms]
+#> ✔ Checking meteo object input [9ms]
 #> 
 #> ℹ Creating 3 input objects for model 'fordyn'
-#> ✔ Creating 3 input objects for model 'fordyn' [109ms]
+#> ✔ Creating 3 input objects for model 'fordyn' [103ms]
 #> 
 #> ℹ Performing 'fordyn' simulations on 3 locations
 #> ✔ Performing 'fordyn' simulations on 3 locations [4ms]

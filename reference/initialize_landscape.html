@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">medfateland</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,6 +62,9 @@
 <span>  merge_shrubs <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  reduce_to_dominant <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  replace <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  parallelize <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  num_cores <span class="op">=</span> <span class="fu">detectCores</span><span class="op">(</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span>,</span>
+<span>  chunk_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  progress <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -109,6 +112,18 @@ See function <code><a href="https://emf-creaf.github.io/medfate/reference/forest
 <dd><p>Boolean flag to replace existing initialized states</p></dd>
 
 
+<dt id="arg-parallelize">parallelize<a class="anchor" aria-label="anchor" href="#arg-parallelize"></a></dt>
+<dd><p>Boolean flag to try parallelization of the creation of state objects (see details).</p></dd>
+
+
+<dt id="arg-num-cores">num_cores<a class="anchor" aria-label="anchor" href="#arg-num-cores"></a></dt>
+<dd><p>Integer with the number of cores to be used for parallel computation (by default it will use all cores minus one).</p></dd>
+
+
+<dt id="arg-chunk-size">chunk_size<a class="anchor" aria-label="anchor" href="#arg-chunk-size"></a></dt>
+<dd><p>Integer indicating the size of chunks to be sent to different processes (by default, chunks are defined so that each core processes around four of them).</p></dd>
+
+
 <dt id="arg-progress">progress<a class="anchor" aria-label="anchor" href="#arg-progress"></a></dt>
 <dd><p>Boolean flag to display progress information.</p></dd>
 
@@ -124,6 +139,8 @@ and returns the modified object of class 'sf'.</p>
 <code><a href="spwb_spatial_day.html">spwb_spatial_day</a></code> or <code><a href="spwb_spatial_day.html">growth_spatial_day</a></code>. However, function <code>initialize_landscape</code>  allows separating initialization from model simulations.</p>
 <p>Options <code>merge_shrubs</code>, <code>merge_trees</code> and <code>reduce_to_dominant</code> have been implemented to allow simplification of forests during watershed simulations
 where focus is on runoff (e.g. calibration of watershed parameters or burnin periods). Elements identified as <code>result_cell</code> will not be simplified.</p>
+<p>Parallelization is only advantageous when a large number of state objects (e.g. several hundreds) has to be created, because launching the parallel processes
+takes some seconds. Results are the same with or without parallelization.</p>
 <p>IMPORTANT: the control options in <code>local_control</code> will have a strong effect on computation time for watershed simulations  (e.g. <code><a href="spwb_land.html">spwb_land</a></code>)</p>
     </div>
     <div class="section level2">
@@ -148,7 +165,7 @@ where focus is on runoff (e.g. calibration of watershed parameters or burnin per
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"SpParamsMED"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Define local control parameters using function in medfate</span></span></span>
-<span class="r-in"><span><span class="va">local_control</span> <span class="op">&lt;-</span> <span class="fu">defaultControl</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">local_control</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://emf-creaf.github.io/medfate/reference/defaultControl.html" class="external-link">defaultControl</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># If necessary, change defaults</span></span></span>
 <span class="r-in"><span></span></span>

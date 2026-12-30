@@ -206,6 +206,7 @@ check_forests(y_2)
 #> ✔ No wildland locations with NULL values in column 'forest'.
 #> ✔ All objects in column 'forest' have the right class.
 #> ! Missing tree height values detected for 28 (100%) in 3 wildland locations (100%).
+#> ✔ No zero values detected in key tree/shrub attributes of 'forest' objects.
 
 # Estimate tree height using general allometric
 poblet_trees$Height.cm <- 100 * 1.806*poblet_trees$Diameter.cm^0.518
@@ -227,4 +228,5 @@ check_forests(y_3)
 #> ✔ No wildland locations with NULL values in column 'forest'.
 #> ✔ All objects in column 'forest' have the right class.
 #> ✔ No missing/wrong values detected in key tree/shrub attributes of 'forest' objects.
+#> ✔ No zero values detected in key tree/shrub attributes of 'forest' objects.
 ```

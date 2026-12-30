@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../../index.html">medfateland</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,7 +79,7 @@
                         <h4 data-toc-skip class="author">Miquel De
 Cáceres (EMF-CREAF)</h4>
             
-            <h4 data-toc-skip class="date">2026-12-01</h4>
+            <h4 data-toc-skip class="date">2026-12-30</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/emf-creaf/medfateland/blob/HEAD/vignettes/modelanalysis/ComputingTime.Rmd" class="external-link"><code>vignettes/modelanalysis/ComputingTime.Rmd</code></a></small>
       <div class="d-none name"><code>ComputingTime.Rmd</code></div>
@@ -97,7 +97,7 @@ of computing times for simulation models included in package
 simulation</strong> with the <strong>example watershed</strong> (66 grid
 cells) on a laptop (32 GiB memory and Intel® Core™ Ultra 9 185H × 22)
 with Ubuntu Linux OS 26.04.1 LTS.</p>
-<p>Both <code>spwb()</code> and <code>growth()</code> simulation
+<p>Both <code><a href="https://emf-creaf.github.io/medfate/reference/spwb.html" class="external-link">spwb()</a></code> and <code><a href="https://emf-creaf.github.io/medfate/reference/growth.html" class="external-link">growth()</a></code> simulation
 functions are tested. Combinations of submodel choices are tested for
 the bulk soil water movement (<code>single</code> or <code>dual</code>),
 the transpiration model (<code>Granier</code> or <code>Sureau</code>)
@@ -113,28 +113,42 @@ species.</p>
 <p>Computational times were estimated using <code><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time()</a></code>,
 are in <strong>seconds</strong> and are shown by
 <strong>medfate</strong> package version.</p>
+<pre><code><span><span class="co">## Warning in dplyr::left_join(df_res, df_res_i, by = c("model", "transpirationMode", : Detected an unexpected many-to-many relationship between `x` and `y`.</span></span>
+<span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Row 1 of `x` matches multiple rows in `y`.</span></span>
+<span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Row 1 of `y` matches multiple rows in `x`.</span></span>
+<span><span class="co">## <span style="color: #00BBBB;">ℹ</span> If a many-to-many relationship is expected, set `relationship =</span></span>
+<span><span class="co">##   "many-to-many"` to silence this warning.</span></span></code></pre>
 <table class="table table" style="margin-left: auto; margin-right: auto;">
 <thead><tr>
-<th style="text-align:left;">
+<th scope="col" style="text-align:left;">
 function
 </th>
-<th style="text-align:left;">
+<th scope="col" style="text-align:left;">
 transpirationMode
 </th>
-<th style="text-align:left;">
+<th scope="col" style="text-align:left;">
 soilDomains
 </th>
-<th style="text-align:left;">
+<th scope="col" style="text-align:left;">
 rhizosphereOverlap
 </th>
-<th style="text-align:left;">
-nput
+<th scope="col" style="text-align:left;">
+nput.x
 </th>
-<th style="text-align:right;">
-days
+<th scope="col" style="text-align:right;">
+days.x
 </th>
-<th style="text-align:right;">
+<th scope="col" style="text-align:right;">
 X5.2.1
+</th>
+<th scope="col" style="text-align:left;">
+nput.y
+</th>
+<th scope="col" style="text-align:right;">
+days.y
+</th>
+<th scope="col" style="text-align:right;">
+X5.3.0
 </th>
 </tr></thead>
 <tbody>
@@ -160,6 +174,79 @@ dominant species
 <td style="text-align:right;">
 0.395
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.455
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.395
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.330
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.395
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.346
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -182,6 +269,79 @@ dominant species
 </td>
 <td style="text-align:right;">
 0.446
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.305
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.446
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.359
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.446
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.345
 </td>
 </tr>
 <tr>
@@ -206,6 +366,79 @@ size classes
 <td style="text-align:right;">
 0.460
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.455
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.460
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.330
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.460
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.346
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -228,6 +461,79 @@ size classes
 </td>
 <td style="text-align:right;">
 0.520
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.305
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.520
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.359
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.520
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.345
 </td>
 </tr>
 <tr>
@@ -252,6 +558,79 @@ original inventory
 <td style="text-align:right;">
 0.556
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.455
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.556
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.330
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.556
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.346
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -274,6 +653,79 @@ original inventory
 </td>
 <td style="text-align:right;">
 0.522
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.305
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.522
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.359
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.522
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.345
 </td>
 </tr>
 <tr>
@@ -298,6 +750,79 @@ dominant species
 <td style="text-align:right;">
 0.495
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.327
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.495
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.773
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.495
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.081
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -320,6 +845,79 @@ dominant species
 </td>
 <td style="text-align:right;">
 0.574
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.355
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.574
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.884
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.574
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.232
 </td>
 </tr>
 <tr>
@@ -344,6 +942,79 @@ size classes
 <td style="text-align:right;">
 2.940
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.327
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+2.940
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.773
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+2.940
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.081
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -366,6 +1037,79 @@ size classes
 </td>
 <td style="text-align:right;">
 3.699
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.355
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.699
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.884
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.699
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.232
 </td>
 </tr>
 <tr>
@@ -390,6 +1134,79 @@ original inventory
 <td style="text-align:right;">
 3.105
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.327
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.105
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.773
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.105
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.081
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -412,6 +1229,79 @@ original inventory
 </td>
 <td style="text-align:right;">
 3.886
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.355
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.886
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.884
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.886
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.232
 </td>
 </tr>
 <tr>
@@ -436,6 +1326,79 @@ dominant species
 <td style="text-align:right;">
 1.769
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.234
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.769
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+6.010
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.769
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+9.000
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -458,6 +1421,79 @@ dominant species
 </td>
 <td style="text-align:right;">
 1.822
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.211
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.822
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+5.988
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.822
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+8.973
 </td>
 </tr>
 <tr>
@@ -482,6 +1518,79 @@ size classes
 <td style="text-align:right;">
 13.942
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.234
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+13.942
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+6.010
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+13.942
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+9.000
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -504,6 +1613,79 @@ size classes
 </td>
 <td style="text-align:right;">
 13.932
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.211
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+13.932
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+5.988
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+13.932
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+8.973
 </td>
 </tr>
 <tr>
@@ -528,6 +1710,79 @@ original inventory
 <td style="text-align:right;">
 13.982
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.234
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+13.982
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+6.010
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+13.982
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+9.000
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -550,6 +1805,79 @@ original inventory
 </td>
 <td style="text-align:right;">
 13.934
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.211
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+13.934
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+5.988
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+13.934
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+8.973
 </td>
 </tr>
 <tr>
@@ -574,6 +1902,79 @@ dominant species
 <td style="text-align:right;">
 1.865
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.211
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.865
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+8.807
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.865
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+17.049
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -596,6 +1997,79 @@ dominant species
 </td>
 <td style="text-align:right;">
 1.959
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.220
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.959
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+8.977
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.959
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+17.220
 </td>
 </tr>
 <tr>
@@ -620,6 +2094,79 @@ size classes
 <td style="text-align:right;">
 25.191
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.211
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+25.191
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+8.807
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+25.191
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+17.049
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -642,6 +2189,79 @@ size classes
 </td>
 <td style="text-align:right;">
 26.110
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.220
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+26.110
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+8.977
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+26.110
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+17.220
 </td>
 </tr>
 <tr>
@@ -666,6 +2286,79 @@ original inventory
 <td style="text-align:right;">
 25.285
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.211
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+25.285
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+8.807
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+25.285
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+17.049
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -688,6 +2381,79 @@ original inventory
 </td>
 <td style="text-align:right;">
 26.133
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.220
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+26.133
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+8.977
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+spwb
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+26.133
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+17.220
 </td>
 </tr>
 <tr>
@@ -712,6 +2478,79 @@ dominant species
 <td style="text-align:right;">
 0.485
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.307
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.485
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.396
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.485
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.451
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -734,6 +2573,79 @@ dominant species
 </td>
 <td style="text-align:right;">
 0.551
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.316
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.551
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.570
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.551
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.519
 </td>
 </tr>
 <tr>
@@ -758,6 +2670,79 @@ size classes
 <td style="text-align:right;">
 0.631
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.307
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.631
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.396
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.631
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.451
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -780,6 +2765,79 @@ size classes
 </td>
 <td style="text-align:right;">
 0.779
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.316
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.779
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.570
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.779
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.519
 </td>
 </tr>
 <tr>
@@ -804,6 +2862,79 @@ original inventory
 <td style="text-align:right;">
 0.717
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.307
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.717
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.396
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.717
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.451
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -826,6 +2957,79 @@ original inventory
 </td>
 <td style="text-align:right;">
 0.760
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.316
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.760
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.570
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.760
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.519
 </td>
 </tr>
 <tr>
@@ -850,6 +3054,79 @@ dominant species
 <td style="text-align:right;">
 0.611
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.347
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.611
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.816
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.611
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.152
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -872,6 +3149,79 @@ dominant species
 </td>
 <td style="text-align:right;">
 0.666
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.369
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.666
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.940
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.666
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.270
 </td>
 </tr>
 <tr>
@@ -896,6 +3246,79 @@ size classes
 <td style="text-align:right;">
 3.421
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.347
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.421
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.816
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.421
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.152
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -918,6 +3341,79 @@ size classes
 </td>
 <td style="text-align:right;">
 4.370
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.369
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+4.370
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.940
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+4.370
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.270
 </td>
 </tr>
 <tr>
@@ -942,6 +3438,79 @@ original inventory
 <td style="text-align:right;">
 3.654
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.347
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.654
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.816
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.654
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.152
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -964,6 +3533,79 @@ original inventory
 </td>
 <td style="text-align:right;">
 4.236
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.369
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+4.236
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+0.940
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Granier
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+4.236
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+1.270
 </td>
 </tr>
 <tr>
@@ -988,6 +3630,79 @@ dominant species
 <td style="text-align:right;">
 4.903
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.054
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+4.903
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+21.480
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+4.903
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+30.887
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -1010,6 +3725,79 @@ dominant species
 </td>
 <td style="text-align:right;">
 4.946
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.099
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+4.946
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+21.975
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+4.946
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+30.491
 </td>
 </tr>
 <tr>
@@ -1034,6 +3822,79 @@ size classes
 <td style="text-align:right;">
 48.862
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.054
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+48.862
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+21.480
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+48.862
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+30.887
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -1056,6 +3917,79 @@ size classes
 </td>
 <td style="text-align:right;">
 49.353
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.099
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+49.353
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+21.975
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+49.353
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+30.491
 </td>
 </tr>
 <tr>
@@ -1080,6 +4014,79 @@ original inventory
 <td style="text-align:right;">
 49.595
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.054
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+49.595
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+21.480
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+49.595
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+30.887
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -1102,6 +4109,79 @@ original inventory
 </td>
 <td style="text-align:right;">
 52.648
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.099
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+52.648
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+21.975
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+total
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+52.648
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+30.491
 </td>
 </tr>
 <tr>
@@ -1126,6 +4206,79 @@ dominant species
 <td style="text-align:right;">
 5.537
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.070
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+5.537
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+23.736
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+5.537
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+37.843
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -1148,6 +4301,79 @@ dominant species
 </td>
 <td style="text-align:right;">
 5.175
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.080
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+5.175
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+23.334
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+5.175
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+37.636
 </td>
 </tr>
 <tr>
@@ -1172,6 +4398,79 @@ size classes
 <td style="text-align:right;">
 56.697
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.070
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+56.697
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+23.736
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+56.697
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+37.843
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -1194,6 +4493,79 @@ size classes
 </td>
 <td style="text-align:right;">
 56.765
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.080
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+56.765
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+23.334
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+56.765
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+37.636
 </td>
 </tr>
 <tr>
@@ -1218,6 +4590,79 @@ original inventory
 <td style="text-align:right;">
 54.613
 </td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.070
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+54.613
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+23.736
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+single
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+54.613
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+37.843
+</td>
 </tr>
 <tr>
 <td style="text-align:left;">
@@ -1240,6 +4685,79 @@ original inventory
 </td>
 <td style="text-align:right;">
 58.200
+</td>
+<td style="text-align:left;">
+dominant species
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+3.080
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+58.200
+</td>
+<td style="text-align:left;">
+size classes
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+23.334
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+growth
+</td>
+<td style="text-align:left;">
+Sureau
+</td>
+<td style="text-align:left;">
+dual
+</td>
+<td style="text-align:left;">
+partial
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+58.200
+</td>
+<td style="text-align:left;">
+original inventory
+</td>
+<td style="text-align:right;">
+30
+</td>
+<td style="text-align:right;">
+37.636
 </td>
 </tr>
 </tbody>
