@@ -1460,9 +1460,11 @@ fordyn_land <- function(r, sf, SpParams, meteo = NULL, dates = NULL,
   }
   # Init growth 
   if(progress) cli::cli_h3(paste0("Initialisation"))
+  # Per-cell changes are made on lists and assigned to columns once (modifying 'sf' columns row by row is slow)
+  forest_list <- sf$forest
   for(i in 1:nCells) { 
     if(sf$land_cover_type[i] == "wildland")  {
-      forest <- sf$forest[[i]]
+      forest <- forest_list[[i]]
       if(is.numeric(forest$treeData$Species)) {
         forest$treeData$Species <- medfate:::.speciesCharacterParameterFromSpIndex(forest$treeData$Species, SpParams, "Name")
       }
@@ -1473,9 +1475,10 @@ fordyn_land <- function(r, sf, SpParams, meteo = NULL, dates = NULL,
         forest$treeData <- forest$treeData[,c("Species","DBH", "Height","N","Z50","Z95")]
         forest$shrubData <- forest$shrubData[,c("Species","Height","Cover", "Z50","Z95")]
       }
-      sf$forest[[i]] <- forest
+      forest_list[[i]] <- forest
     }
   }
+  sf$forest <- forest_list
   sf <- initialize_landscape(sf, SpParams, local_control = local_control, model = "growth", progress = progress,
                              parallelize = parallelize, num_cores = num_cores)
   
@@ -1565,33 +1568,38 @@ fordyn_land <- function(r, sf, SpParams, meteo = NULL, dates = NULL,
                                  min_percent = dispersal_control[["min_percent"]],
                                  stochastic_resampling = dispersal_control[["stochastic_resampling"]],
                                  progress = FALSE)
+      forest_list <- sf$forest
       for(i in 1:nCells) { 
         if(sf$land_cover_type[i] == "wildland")  {
-          sf$forest[[i]]$seedBank <- seedbank_list[[i]]
+          forest_list[[i]]$seedBank <- seedbank_list[[i]]
         }
       }
     } else {
       if(progress) cli::cli_li(paste0("Local seed dynamics"))
+      forest_list <- sf$forest
       for(i in 1:nCells) { 
         if(sf$land_cover_type[i] == "wildland")  {
           # Reduce seed bank according to longevity
-          sf$forest[[i]]$seedBank <- regeneration_seedmortality(sf$forest[[i]]$seedBank, SpParams)
+          forest_list[[i]]$seedBank <- regeneration_seedmortality(forest_list[[i]]$seedBank, SpParams)
           # Seed local production
-          seed_local <- regeneration_seedproduction(sf$forest[[i]], SpParams, local_control)
+          seed_local <- regeneration_seedproduction(forest_list[[i]], SpParams, local_control)
           # Seed rain from control
           seed_rain <- local_control$seedRain
           if(!is.null(seed_rain)) seed <- unique(c(seed_local, seed_rain)) 
           else seed <- seed_local
           # Refill seed bank with new seeds
-          sf$forest[[i]]$seedBank <- regeneration_seedrefill(sf$forest[[i]]$seedBank, seed)
+          forest_list[[i]]$seedBank <- regeneration_seedrefill(forest_list[[i]]$seedBank, seed)
         }
       }
     }
     
     if(progress) cli::cli_li(paste0("Management/recruitment/resprouting"))
+    state_list <- sf$state
+    has_management_arguments <- "management_arguments" %in% names(sf)
+    if(has_management_arguments) man_args_list <- sf$management_arguments
     for(i in 1:nCells) { 
       if(sf$land_cover_type[i] == "wildland")  {
-        forest <- sf$forest[[i]]
+        forest <- forest_list[[i]]
         # 1 Retrieve modified growth output
         xo <- GL$sf$state[[i]]
         # 2.1 Update dead tree/shrub tables
@@ -1612,8 +1620,8 @@ fordyn_land <- function(r, sf, SpParams, meteo = NULL, dates = NULL,
         cutShrubTableYear <- NULL
         management_result <- NULL
         planted_forest <- emptyforest()
-        if(!is.null(management_function) && ("management_arguments" %in% names(sf))) {
-          management_args <- sf$management_arguments[[i]]
+        if(!is.null(management_function) && has_management_arguments) {
+          management_args <- man_args_list[[i]]
           if(!is.null(management_args)) {
             management_result <- do.call(management_function, list(x = forest, args= management_args, verbose = FALSE))
             # Update forest and xo objects
@@ -1653,7 +1661,7 @@ fordyn_land <- function(r, sf, SpParams, meteo = NULL, dates = NULL,
             }
           
             # Store new management arguments (may have changed)
-            sf$management_arguments[[i]] <- management_result$management_args
+            man_args_list[i] <- list(management_result$management_args)
           }
         }
         # 3.1 Simulate species local recruitment
@@ -1684,8 +1692,8 @@ fordyn_land <- function(r, sf, SpParams, meteo = NULL, dates = NULL,
                                          planted_forest, recr_forest, resp_forest)
 
         # 5 Store current forest state
-        sf$forest[[i]] <- nyf$forest
-        sf$state[[i]] <- nyf$xi
+        forest_list[[i]] <- nyf$forest
+        state_list[[i]] <- nyf$xi
         
         
         # 6.1 Create tree/shrub table of final state (after management/recruitment/resprouting)
@@ -1702,6 +1710,10 @@ fordyn_land <- function(r, sf, SpParams, meteo = NULL, dates = NULL,
         
       }
     }
+    # Update columns for next year
+    sf$forest <- forest_list
+    sf$state <- state_list
+    if(has_management_arguments) sf$management_arguments <- man_args_list
   }
   out_sf <- sf::st_sf(geometry=sf::st_geometry(sf))
   out_sf$state <- sf$state

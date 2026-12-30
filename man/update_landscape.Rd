@@ -25,6 +25,34 @@ An object of class \code{\link[sf]{sf}} with modified state variables.
 \description{
 Updates the state of a spatial object 'x' according to the final state in simulation outcome 'y'
 }
+\examples{
+\donttest{
+# Load example landscape data
+data("example_ifn")
+  
+# Load example meteo data frame from package meteoland
+data("examplemeteo")
+  
+# Load default medfate parameters
+data("SpParamsMED")
+
+# Select three stands
+x <- example_ifn[1:3, ]
+
+# Simulate water balance for the first ten days
+res1 <- spwb_spatial(x, SpParamsMED, examplemeteo[1:10, ])
+
+# Update the landscape with the final state of the simulation
+x_updated <- update_landscape(x, res1)
+
+# Continue the simulation for the following ten days
+res2 <- spwb_spatial(x_updated, SpParamsMED, examplemeteo[11:20, ])
+
+# Update soil only, leaving other columns unmodified
+x_soil <- update_landscape(x, res1, columns = "soil")
+}
+
+}
 \seealso{
 \code{\link{spwb_spatial}}, \code{\link{spwb_spatial_day}}, \code{\link{spwb_land}}
 }

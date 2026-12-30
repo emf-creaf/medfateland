@@ -13,6 +13,33 @@
 #' 
 #' @seealso \code{\link{spwb_spatial}}, \code{\link{spwb_spatial_day}}, \code{\link{spwb_land}}
 #' 
+#' @examples
+#' \donttest{
+#' # Load example landscape data
+#' data("example_ifn")
+#'   
+#' # Load example meteo data frame from package meteoland
+#' data("examplemeteo")
+#'   
+#' # Load default medfate parameters
+#' data("SpParamsMED")
+#' 
+#' # Select three stands
+#' x <- example_ifn[1:3, ]
+#' 
+#' # Simulate water balance for the first ten days
+#' res1 <- spwb_spatial(x, SpParamsMED, examplemeteo[1:10, ])
+#' 
+#' # Update the landscape with the final state of the simulation
+#' x_updated <- update_landscape(x, res1)
+#' 
+#' # Continue the simulation for the following ten days
+#' res2 <- spwb_spatial(x_updated, SpParamsMED, examplemeteo[11:20, ])
+#' 
+#' # Update soil only, leaving other columns unmodified
+#' x_soil <- update_landscape(x, res1, columns = "soil")
+#' }
+#' 
 #' @export
 update_landscape<-function(x, y, columns = c("state", "soil", "forest", "management_arguments", "aquifer", "snowpack", "outlet_backlog")) {
   if(!inherits(x, "sf")) stop("'x' should be of class 'sf' ")
@@ -29,11 +56,9 @@ update_landscape<-function(x, y, columns = c("state", "soil", "forest", "managem
   if("soil" %in% columns) {
     if("state" %in% names(y)) {
       if(!("soil" %in% names(x))) x[["soil"]] <- vector("list", nrow(x)) # initialize soil column if necessary
-      for(i in 1:nrow(x)) {
-        if(!is.null(y$state[[i]])) {
-          if("soil" %in% names(y$state[[i]])) x$soil[[i]] <- y$state[[i]]$soil
-        }
-      }
+      # Assign the whole column at once (modifying 'sf' columns row by row is very slow for large data sets)
+      has_soil <- vapply(y$state, function(s) "soil" %in% names(s), logical(1))
+      x[["soil"]][has_soil] <- lapply(y$state[has_soil], function(s) s[["soil"]])
     } 
   }
   if("forest" %in% columns) if("forest" %in% names(y)) x$forest <- y$forest

@@ -1,3 +1,5 @@
+library(medfateland)
+
 test_that("Can build from forestables",{
   testthat::skip_on_ci()
   testthat::skip_on_cran()

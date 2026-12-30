@@ -295,13 +295,16 @@ fordyn_scenario<-function(sf, SpParams, meteo = NULL,
     if(progress) cli::cli_li(paste0("Adding column 'management_arguments'"))
     y$management_arguments = vector("list", n)
   }
+  # Modify a list and assign the column once (modifying 'sf' columns row by row is slow)
+  man_args_list <- y$management_arguments
   for(i in 1:n) {
     if(!is.na(y$management_unit[i])) {
-      if(is.null(y$management_arguments[[i]])) y$management_arguments[[i]] = as.list(management_scenario$units[y$management_unit[i],])
+      if(is.null(man_args_list[[i]])) man_args_list[[i]] <- as.list(management_scenario$units[y$management_unit[i],])
     } else { # If management unit is missing remove any previously-existing management argument
-      y$management_arguments[i] <- list(NULL)
+      man_args_list[i] <- list(NULL)
     }
   }
+  y$management_arguments <- man_args_list
   managed <- !is.na(y$management_unit)
   names(managed) <- y$id
   
@@ -529,9 +532,11 @@ fordyn_scenario<-function(sf, SpParams, meteo = NULL,
                                  min_percent = dispersal_control[["min_percent"]],
                                  stochastic_resampling = dispersal_control[["stochastic_resampling"]],
                                  progress = FALSE)
+      forest_list <- y$forest
       for(i in 1:n) { 
-        y$forest[[i]]$seedBank <- seedbank_list[[i]]
+        forest_list[[i]]$seedBank <- seedbank_list[[i]]
       }
+      y$forest <- forest_list
     }
     
     # B.2 Call fordyn_spatial()
@@ -579,12 +584,12 @@ fordyn_scenario<-function(sf, SpParams, meteo = NULL,
     
     # For those plots that were not managed but have prescriptions in a demand-based scenario, 
     # copy back management arguments and increase the variable years since thinning
-    y$management_arguments[managed & (!managed_step)] <- prev_management_args[managed & (!managed_step)]
-    for(i in 1:n){
-      if(managed[i] && (!managed_step[i])){
-        if(!is.na(y$management_arguments[[i]]$yearsSinceThinning)) y$management_arguments[[i]]$yearsSinceThinning = y$management_arguments[[i]]$yearsSinceThinning + 1
-      }
+    man_args_list <- y$management_arguments
+    for(i in which(managed & (!managed_step))){
+      man_args_list[i] <- prev_management_args[i]
+      if(!is.na(man_args_list[[i]]$yearsSinceThinning)) man_args_list[[i]]$yearsSinceThinning <- man_args_list[[i]]$yearsSinceThinning + 1
     }
+    y$management_arguments <- man_args_list
     # Move summary into results
     fds$result <- fds$summary 
     # Retrieve user-defined summaries (if existing)

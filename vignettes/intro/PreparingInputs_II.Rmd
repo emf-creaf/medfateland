@@ -39,7 +39,7 @@ Any spatial data set should begin with the definition of spatial elements. Here 
 
 First we load a polygon data set describing watersheds in Spain and select our target watershed (Riera de Bianya [river code "2005528"]):
 ```{r}
-dataset_path <- "/home/miquel/OneDrive/EMF_datasets/"
+dataset_path <- "~/emf_datasets/"
 scchh <- terra::vect(paste0(dataset_path, "Hydrography/Spain/CuencasSubcuencas/CuencasMedNorte_Pfafs/M_cuencas_rios_Med_Norte.shp"))
 watershed <-terra::project(scchh[scchh$pfafrio =="2005528",], "epsg:25831")
 watershed
@@ -48,7 +48,7 @@ watershed
 We can draw a map with the location of the watershed within Catalonia using:
 
 ```{r, fig.width=5, fig.height=5, fig.align="center", fig.alt="Location of the watershed within Catalonia"}
-dataset_path <- "/home/miquel/OneDrive/EMF_datasets/"
+dataset_path <- "~/emf_datasets/"
 counties <- terra::vect(paste0(dataset_path, "PoliticalBoundaries/Catalunya/Comarques/comarques.shp"))
 ggplot()+
   geom_spatvector(data = counties)+
@@ -452,6 +452,8 @@ Finally, we check again that forests are well-defined, using function `check_for
 ```{r}
 check_forests(y_5)
 ```
+
+If missing or zero values had been found, we should use `check_forests()` with parameters `missing_action = "filter"` and `zero_action = "filter"` to remove them before starting simulations.
 
 ```{r, include = FALSE}
 rm(basal_area_map_40)

@@ -5,6 +5,7 @@
 * Bug correction: updated state objects are now returned by *_spatial_day functions when using parallelization
 * Bug correction: *_spatial_day functions no longer fail when some elements cannot be simulated (e.g. rock)
 * Bug correction: control parameter 'VG_PTF' is now used in '*_spatial' and '*_spatial_day' functions when soils are data frames
+* Functions update_landscape(), fordyn_scenario() and fordyn_land() are faster for large numbers of stands, because columns are no longer modified row by row.
 * Function dispersal() is much faster, particularly for large numbers of stands. The dispersal kernel is now integrated exactly, which slightly modifies seed bank percentages, and results with 'stochastic_resampling = TRUE' differ from previous versions for the same random seed.
 * Bug correction: dispersal() no longer fails when no stand produces seeds or when a single distance step is used
 * Function check_forests() now reports zero values in tree density, diameter and height, and in shrub cover and height. New parameter 'zero_action' allows removing the corresponding records.

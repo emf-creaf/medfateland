@@ -67,7 +67,7 @@ where `POBL_CTL` is the control forest plot, `POBL_THI_BEF` is the managed plot 
 Once an object `sf` has been defined with target locations, we need to determine topographic features (elevation, slope, aspect) and land cover corresponding to those locations. You should have access to a Digital Elevation Model (DEM) at a desired resolution. Here we will use a DEM raster for Catalonia at 30 m resolution, which we load using package `terra`:
 
 ```{r}
-dataset_path <- "~/OneDrive/EMF_datasets/"
+dataset_path <- "~/emf_datasets/"
 dem <- terra::rast(paste0(dataset_path,"Topography/Catalunya/MET30_ETRS89_ICGC/MET30m_ETRS89_UTM31_ICGC.tif"))
 dem
 ```
