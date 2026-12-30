@@ -28,7 +28,8 @@ check_forests(
   missing_action = "no_action",
   default_forest = NULL,
   progress = FALSE,
-  verbose = TRUE
+  verbose = TRUE,
+  zero_action = "no_action"
 )
 
 check_soils(
@@ -55,12 +56,14 @@ check_soils(
 
 \item{progress}{A logical flag to print information about progress.}
 
+\item{zero_action}{Action to perform for tree/shrub records with zero values in density, diameter, height or cover, either "no_action" (for checks) or "filter" (remove those records).}
+
 \item{check_equal_layers}{Logical flag to test whether soils have the same number of layers.}
 }
 \value{
 All functions return a modified \code{\link[sf]{sf}} object if \code{missing_action} is either \code{"filter"} or \code{"default"}. Otherwise,
-they return an invisible tibble with logical columns indicating where missing information is. In \code{check_forests()} the function will return a modified object if
-parameter \code{default_forest} is provided.
+they return an invisible tibble with logical columns indicating where missing information is. In \code{check_forests()} the function will also return a modified object if
+parameter \code{default_forest} is provided or if \code{zero_action = "filter"}. Otherwise, the tibble returned by \code{check_forests()} also indicates where zero values are.
 }
 \description{
 Functions to check and correct spatial inputs for simulations
@@ -73,6 +76,8 @@ Function \code{check_land_cover()} checks that column \code{"land_cover_type"} d
 Function \code{check_forests()} checks first that \code{\link[medfate]{forest}} objects are defined in "wildland" locations. Then, it looks for missing
 data in tree or shrub attributes required for simulations. If \code{SpParams} is provided, the function also checks
 whether species names are within the taxa represented in \code{SpParams}. If \code{default_forest} is provided, the function will use it to fill locations with missing forests objects.
+The function also looks for zero values in tree density (\code{N}), diameter (\code{DBH}) and height (\code{Height}), and in shrub cover (\code{Cover}) and height (\code{Height}).
+Zero values are always reported, but the corresponding records are only removed if \code{zero_action = "filter"}. Locations are kept even if all their tree or shrub records are removed.
 
 Function \code{check_soils()} checks first that "wildland" and "agriculture" locations have a defined soil object. Then it looks for missing data in required
 soil physical parameters.

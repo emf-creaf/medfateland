@@ -17,13 +17,15 @@
 #' Function \code{check_forests()} checks first that \code{\link[medfate]{forest}} objects are defined in "wildland" locations. Then, it looks for missing
 #' data in tree or shrub attributes required for simulations. If \code{SpParams} is provided, the function also checks
 #' whether species names are within the taxa represented in \code{SpParams}. If \code{default_forest} is provided, the function will use it to fill locations with missing forests objects.
+#' The function also looks for zero values in tree density (\code{N}), diameter (\code{DBH}) and height (\code{Height}), and in shrub cover (\code{Cover}) and height (\code{Height}). 
+#' Zero values are always reported, but the corresponding records are only removed if \code{zero_action = "filter"}. Locations are kept even if all their tree or shrub records are removed.
 #' 
 #' Function \code{check_soils()} checks first that "wildland" and "agriculture" locations have a defined soil object. Then it looks for missing data in required
 #' soil physical parameters.
 #' 
 #' @return All functions return a modified \code{\link[sf]{sf}} object if \code{missing_action} is either \code{"filter"} or \code{"default"}. Otherwise,
-#' they return an invisible tibble with logical columns indicating where missing information is. In \code{check_forests()} the function will return a modified object if
-#' parameter \code{default_forest} is provided.
+#' they return an invisible tibble with logical columns indicating where missing information is. In \code{check_forests()} the function will also return a modified object if
+#' parameter \code{default_forest} is provided or if \code{zero_action = "filter"}. Otherwise, the tibble returned by \code{check_forests()} also indicates where zero values are.
 #'
 #' @export
 #'
@@ -109,14 +111,17 @@ check_land_cover<-function(x,
 
 #' @rdname check_inputs
 #' @param SpParams A data frame with species parameters (see \code{\link[medfate]{SpParamsMED}}).
+#' @param zero_action Action to perform for tree/shrub records with zero values in density, diameter, height or cover, either "no_action" (for checks) or "filter" (remove those records).
 #' @export
 check_forests <-function(x, SpParams = NULL,
                          missing_action = "no_action",
                          default_forest = NULL,
                          progress = FALSE, 
-                         verbose = TRUE) {
+                         verbose = TRUE,
+                         zero_action = "no_action") {
   if(!inherits(x, "sf")) cli::cli_abort("'x' should be of class 'sf' ")
   match.arg(missing_action, c("no_action", "filter"))
+  match.arg(zero_action, c("no_action", "filter"))
   accepted_tree_names <- NULL
   accepted_shrub_names <- NULL
   if(!is.null(SpParams)) {
@@ -147,6 +152,11 @@ check_forests <-function(x, SpParams = NULL,
   mis_shrub_height <- rep(FALSE, npoints)
   mis_shrub_species <- rep(FALSE, npoints)
   wrong_shrub_species <- rep(FALSE, npoints)
+  # Number of records with zero values, by location and attribute
+  tree_zero_vars <- c("N", "DBH", "Height")
+  shrub_zero_vars <- c("Cover", "Height")
+  n_zero_tree <- matrix(0, nrow = npoints, ncol = 3, dimnames = list(NULL, tree_zero_vars))
+  n_zero_shrub <- matrix(0, nrow = npoints, ncol = 2, dimnames = list(NULL, shrub_zero_vars))
   
   nr_tree <- 0
   nr_mis_tree_height <- 0
@@ -175,6 +185,7 @@ check_forests <-function(x, SpParams = NULL,
             mis_tree_height[i] <- any(is.na(f$treeData$Height))
             nr_mis_tree_species <- nr_mis_tree_species + sum(is.na(f$treeData$Species))
             mis_tree_species[i] <- any(is.na(f$treeData$Species))
+            for(v in tree_zero_vars) n_zero_tree[i, v] <- sum(f$treeData[[v]] == 0, na.rm = TRUE)
             if(!is.null(accepted_tree_names)) {
               wrong_spp  <- !(f$treeData$Species[!is.na(f$treeData$Species)] %in% accepted_tree_names)
               nr_wrong_tree_species <- nr_wrong_tree_species + sum(wrong_spp)
@@ -189,6 +200,7 @@ check_forests <-function(x, SpParams = NULL,
             mis_shrub_height[i] <- any(is.na(f$shrubData$Height))
             nr_mis_shrub_species <- nr_mis_shrub_species + sum(is.na(f$shrubData$Species))
             mis_shrub_species[i] <- any(is.na(f$shrubData$Species))
+            for(v in shrub_zero_vars) n_zero_shrub[i, v] <- sum(f$shrubData[[v]] == 0, na.rm = TRUE)
             if(!is.null(accepted_shrub_names)) {
               wrong_spp <- !(f$shrubData$Species[!is.na(f$shrubData$Species)] %in% accepted_shrub_names)
               nr_wrong_shrub_species <- nr_wrong_shrub_species + sum(wrong_spp)
@@ -225,7 +237,20 @@ check_forests <-function(x, SpParams = NULL,
   error_any <- mis_tree_any | wrong_tree_species | mis_shrub_any | wrong_shrub_species
   if(sum(error_any)==0) if(verbose) cli::cli_alert_success("No missing/wrong values detected in key tree/shrub attributes of 'forest' objects.")
 
-  if(is.null(default_forest) && missing_action=="no_action") {
+  warn_zero <- function(n_zero, label, nr) {
+    if(sum(n_zero)>0) cli::cli_alert_warning(paste0("Zero ", label, " values detected for ", sum(n_zero), " records (", round(100*sum(n_zero)/nr,1) ,"%) in ", sum(n_zero>0), " wildland locations (", round(100*sum(n_zero>0)/nwildland ,1) ,"%)."))
+  }
+  warn_zero(n_zero_tree[, "N"], "tree density", nr_tree)
+  warn_zero(n_zero_tree[, "Height"], "tree height", nr_tree)
+  warn_zero(n_zero_tree[, "DBH"], "tree dbh", nr_tree)
+  warn_zero(n_zero_shrub[, "Cover"], "shrub cover", nr_shrub)
+  warn_zero(n_zero_shrub[, "Height"], "shrub height", nr_shrub)
+  zero_tree_any <- rowSums(n_zero_tree)>0
+  zero_shrub_any <- rowSums(n_zero_shrub)>0
+  zero_any <- zero_tree_any | zero_shrub_any
+  if(!any(zero_any)) if(verbose) cli::cli_alert_success("No zero values detected in key tree/shrub attributes of 'forest' objects.")
+  
+  if(is.null(default_forest) && missing_action=="no_action" && zero_action=="no_action") {
     out <- data.frame(missing_forest = mis_forest,
                       wrong_forest_class = wrong_class,
                       tree_species = mis_tree_species,
@@ -236,7 +261,12 @@ check_forests <-function(x, SpParams = NULL,
                       shrub_species = mis_shrub_species,
                       wrong_shrub_species = wrong_shrub_species,
                       shrub_cover = mis_shrub_cover,
-                      shrub_height = mis_shrub_height)
+                      shrub_height = mis_shrub_height,
+                      zero_tree_dbh = n_zero_tree[, "DBH"]>0,
+                      zero_tree_height = n_zero_tree[, "Height"]>0,
+                      zero_tree_density = n_zero_tree[, "N"]>0,
+                      zero_shrub_cover = n_zero_shrub[, "Cover"]>0,
+                      zero_shrub_height = n_zero_shrub[, "Height"]>0)
     return(invisible(tibble::as_tibble(out)))
   } else {
     if(!is.null(default_forest) && (sum(mis_forest)>0)) {
@@ -266,10 +296,11 @@ check_forests <-function(x, SpParams = NULL,
                 } else {
                   if(mis_tree_any [i]) {
                     f$treeData <- f$treeData |>
-                      dplyr::filter(is.na(.data$Species) & is.na(.data$DBH) & is.na(.data$Height) & is.na(.data$N))
-                  } else if(mis_shrub_any [i]) {
+                      dplyr::filter(!is.na(.data$Species) & !is.na(.data$DBH) & !is.na(.data$Height) & !is.na(.data$N))
+                  }
+                  if(mis_shrub_any [i]) {
                     f$shrubData <- f$shrubData |>
-                      dplyr::filter(is.na(.data$Species) & is.na(.data$Cover) & is.na(.data$Height))
+                      dplyr::filter(!is.na(.data$Species) & !is.na(.data$Cover) & !is.na(.data$Height))
                   }
                   if(wrong_tree_species[i]) {
                     f$treeData <- f$treeData |>
@@ -288,6 +319,22 @@ check_forests <-function(x, SpParams = NULL,
         if(progress) cli::cli_progress_done()
       }
     } 
+    if(zero_action=="filter" && any(zero_any)) {
+      if(verbose) cli::cli_alert_info(paste0("Filtering out tree/shrub records with zero values in ", sum(zero_any), " locations (",round(100*sum(zero_any)/npoints,1),"%)."))
+      # Missing values are not considered zeros (see 'missing_action')
+      for(i in which(zero_any)) {
+        f <- x$forest[[i]]
+        if(zero_tree_any[i]) {
+          f$treeData <- f$treeData |>
+            dplyr::filter(!(.data$N %in% 0) & !(.data$DBH %in% 0) & !(.data$Height %in% 0))
+        }
+        if(zero_shrub_any[i]) {
+          f$shrubData <- f$shrubData |>
+            dplyr::filter(!(.data$Cover %in% 0) & !(.data$Height %in% 0))
+        }
+        x$forest[[i]] <- f
+      }
+    }
   } 
   return(x)
 }
