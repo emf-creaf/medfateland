@@ -157,7 +157,7 @@ dfshcov_plot<- bind_rows(dfshcov_plot_vec) |> sf::st_as_sf()
 dfshheight_plot<- bind_rows(dfshheight_plot_vec) |> sf::st_as_sf()
 dflai_allom_plot<- bind_rows(dflai_allom_plot_vec) |> sf::st_as_sf()
 dflai_state_plot<- bind_rows(dflai_state_plot_vec) |> sf::st_as_sf()
-dataset_path <- "~/OneDrive/EMF_datasets/"
+dataset_path <- "~/emf_datasets/"
 cat_sfc <- sf::st_as_sf(terra::vect(paste0(dataset_path, "PoliticalBoundaries/Catalunya/Comarques/comarques.shp")))
 ```
 
